@@ -13575,11 +13575,22 @@ declare namespace Enum {
          * @deprecated renamed to OAuth
          */
         export const OAUTH: OAuth;
+        /**
+         * Reserved for Roblox. Game scripts can't create `User` values with this domain type.
+         *
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/DomainType#Global)
+         */
+        export interface Global extends globalThis.EnumItem {
+            Name: "Global";
+            Value: 4;
+            EnumType: typeof globalThis.Enum.DomainType;
+        }
+        export const Global: Global;
         export function GetEnumItems(this: globalThis.Enum): Array<globalThis.Enum.DomainType>;
         export function FromName(this: globalThis.Enum, name: string): globalThis.Enum.DomainType | undefined;
         export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.DomainType | undefined;
     }
-    export type DomainType = DomainType.Experience | DomainType.Group | DomainType.OAuth;
+    export type DomainType = DomainType.Experience | DomainType.Group | DomainType.OAuth | DomainType.Global;
     /**
      * Used by `UIAspectRatioConstraint.DominantAxis` for resizing the object to maintain the aspect ratio.
      *
@@ -20903,11 +20914,20 @@ declare namespace Enum {
             EnumType: typeof globalThis.Enum.InputActionType;
         }
         export const ViewportPosition: ViewportPosition;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/InputActionType#CFrame)
+         */
+        export interface CFrame extends globalThis.EnumItem {
+            Name: "CFrame";
+            Value: 5;
+            EnumType: typeof globalThis.Enum.InputActionType;
+        }
+        export const CFrame: CFrame;
         export function GetEnumItems(this: globalThis.Enum): Array<globalThis.Enum.InputActionType>;
         export function FromName(this: globalThis.Enum, name: string): globalThis.Enum.InputActionType | undefined;
         export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.InputActionType | undefined;
     }
-    export type InputActionType = InputActionType.Bool | InputActionType.Direction1D | InputActionType.Direction2D | InputActionType.Direction3D | InputActionType.ViewportPosition;
+    export type InputActionType = InputActionType.Bool | InputActionType.Direction1D | InputActionType.Direction2D | InputActionType.Direction3D | InputActionType.ViewportPosition | InputActionType.CFrame;
     /**
      * This enum is used by `InputBinding.Type` to determine whether the binding responds to hardware input or is driven programmatically.
      *
@@ -21201,11 +21221,20 @@ declare namespace Enum {
             EnumType: typeof globalThis.Enum.InternalVideoUsage;
         }
         export const FeatureTileAd: FeatureTileAd;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/InternalVideoUsage#InterstitialAd)
+         */
+        export interface InterstitialAd extends globalThis.EnumItem {
+            Name: "InterstitialAd";
+            Value: 4;
+            EnumType: typeof globalThis.Enum.InternalVideoUsage;
+        }
+        export const InterstitialAd: InterstitialAd;
         export function GetEnumItems(this: globalThis.Enum): Array<globalThis.Enum.InternalVideoUsage>;
         export function FromName(this: globalThis.Enum, name: string): globalThis.Enum.InternalVideoUsage | undefined;
         export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.InternalVideoUsage | undefined;
     }
-    export type InternalVideoUsage = InternalVideoUsage.Default | InternalVideoUsage.WatchPage | InternalVideoUsage.HomeCarousel | InternalVideoUsage.FeatureTileAd;
+    export type InternalVideoUsage = InternalVideoUsage.Default | InternalVideoUsage.WatchPage | InternalVideoUsage.HomeCarousel | InternalVideoUsage.FeatureTileAd | InternalVideoUsage.InterstitialAd;
     /**
      * Controls whether the engine reduces the physics interpolation update rate for distant assemblies when the client is under load. Used by the deprecated `Workspace.InterpolationThrottling` property.
      *
@@ -24754,11 +24783,92 @@ declare namespace Enum {
             EnumType: typeof globalThis.Enum.KeyCode;
         }
         export const ButtonRight: ButtonRight;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/KeyCode#RotationRate)
+         */
+        export interface RotationRate extends globalThis.EnumItem {
+            Name: "RotationRate";
+            Value: 1061;
+            EnumType: typeof globalThis.Enum.KeyCode;
+        }
+        export const RotationRate: RotationRate;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/KeyCode#PitchRate)
+         */
+        export interface PitchRate extends globalThis.EnumItem {
+            Name: "PitchRate";
+            Value: 1062;
+            EnumType: typeof globalThis.Enum.KeyCode;
+        }
+        export const PitchRate: PitchRate;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/KeyCode#YawRate)
+         */
+        export interface YawRate extends globalThis.EnumItem {
+            Name: "YawRate";
+            Value: 1063;
+            EnumType: typeof globalThis.Enum.KeyCode;
+        }
+        export const YawRate: YawRate;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/KeyCode#RollRate)
+         */
+        export interface RollRate extends globalThis.EnumItem {
+            Name: "RollRate";
+            Value: 1064;
+            EnumType: typeof globalThis.Enum.KeyCode;
+        }
+        export const RollRate: RollRate;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/KeyCode#LinearAcceleration)
+         */
+        export interface LinearAcceleration extends globalThis.EnumItem {
+            Name: "LinearAcceleration";
+            Value: 1070;
+            EnumType: typeof globalThis.Enum.KeyCode;
+        }
+        export const LinearAcceleration: LinearAcceleration;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/KeyCode#Gravity)
+         */
+        export interface Gravity extends globalThis.EnumItem {
+            Name: "Gravity";
+            Value: 1075;
+            EnumType: typeof globalThis.Enum.KeyCode;
+        }
+        export const Gravity: Gravity;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/KeyCode#PitchTilt)
+         */
+        export interface PitchTilt extends globalThis.EnumItem {
+            Name: "PitchTilt";
+            Value: 1080;
+            EnumType: typeof globalThis.Enum.KeyCode;
+        }
+        export const PitchTilt: PitchTilt;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/KeyCode#RollTilt)
+         */
+        export interface RollTilt extends globalThis.EnumItem {
+            Name: "RollTilt";
+            Value: 1081;
+            EnumType: typeof globalThis.Enum.KeyCode;
+        }
+        export const RollTilt: RollTilt;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/KeyCode#SpatialOrientation)
+         */
+        export interface SpatialOrientation extends globalThis.EnumItem {
+            Name: "SpatialOrientation";
+            Value: 1082;
+            EnumType: typeof globalThis.Enum.KeyCode;
+        }
+        export const SpatialOrientation: SpatialOrientation;
         export function GetEnumItems(this: globalThis.Enum): Array<globalThis.Enum.KeyCode>;
         export function FromName(this: globalThis.Enum, name: string): globalThis.Enum.KeyCode | undefined;
         export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.KeyCode | undefined;
     }
-    export type KeyCode = KeyCode.None | KeyCode.Backspace | KeyCode.Tab | KeyCode.Clear | KeyCode.Return | KeyCode.Pause | KeyCode.Escape | KeyCode.Space | KeyCode.QuotedDouble | KeyCode.Hash | KeyCode.Dollar | KeyCode.Percent | KeyCode.Ampersand | KeyCode.Quote | KeyCode.LeftParenthesis | KeyCode.RightParenthesis | KeyCode.Asterisk | KeyCode.Plus | KeyCode.Comma | KeyCode.Minus | KeyCode.Period | KeyCode.Slash | KeyCode.Zero | KeyCode.One | KeyCode.Two | KeyCode.Three | KeyCode.Four | KeyCode.Five | KeyCode.Six | KeyCode.Seven | KeyCode.Eight | KeyCode.Nine | KeyCode.Colon | KeyCode.Semicolon | KeyCode.LessThan | KeyCode.Equals | KeyCode.GreaterThan | KeyCode.Question | KeyCode.At | KeyCode.LeftBracket | KeyCode.BackSlash | KeyCode.RightBracket | KeyCode.Caret | KeyCode.Underscore | KeyCode.Backquote | KeyCode.A | KeyCode.B | KeyCode.C | KeyCode.D | KeyCode.E | KeyCode.F | KeyCode.G | KeyCode.H | KeyCode.I | KeyCode.J | KeyCode.K | KeyCode.L | KeyCode.M | KeyCode.N | KeyCode.O | KeyCode.P | KeyCode.Q | KeyCode.R | KeyCode.S | KeyCode.T | KeyCode.U | KeyCode.V | KeyCode.W | KeyCode.X | KeyCode.Y | KeyCode.Z | KeyCode.LeftCurly | KeyCode.Pipe | KeyCode.RightCurly | KeyCode.Tilde | KeyCode.Delete | KeyCode.World0 | KeyCode.World1 | KeyCode.World2 | KeyCode.World3 | KeyCode.World4 | KeyCode.World5 | KeyCode.World6 | KeyCode.World7 | KeyCode.World8 | KeyCode.World9 | KeyCode.World10 | KeyCode.World11 | KeyCode.World12 | KeyCode.World13 | KeyCode.World14 | KeyCode.World15 | KeyCode.World16 | KeyCode.World17 | KeyCode.World18 | KeyCode.World19 | KeyCode.World20 | KeyCode.World21 | KeyCode.World22 | KeyCode.World23 | KeyCode.World24 | KeyCode.World25 | KeyCode.World26 | KeyCode.World27 | KeyCode.World28 | KeyCode.World29 | KeyCode.World30 | KeyCode.World31 | KeyCode.World32 | KeyCode.World33 | KeyCode.World34 | KeyCode.World35 | KeyCode.World36 | KeyCode.World37 | KeyCode.World38 | KeyCode.World39 | KeyCode.World40 | KeyCode.World41 | KeyCode.World42 | KeyCode.World43 | KeyCode.World44 | KeyCode.World45 | KeyCode.World46 | KeyCode.World47 | KeyCode.World48 | KeyCode.World49 | KeyCode.World50 | KeyCode.World51 | KeyCode.World52 | KeyCode.World53 | KeyCode.World54 | KeyCode.World55 | KeyCode.World56 | KeyCode.World57 | KeyCode.World58 | KeyCode.World59 | KeyCode.World60 | KeyCode.World61 | KeyCode.World62 | KeyCode.World63 | KeyCode.World64 | KeyCode.World65 | KeyCode.World66 | KeyCode.World67 | KeyCode.World68 | KeyCode.World69 | KeyCode.World70 | KeyCode.World71 | KeyCode.World72 | KeyCode.World73 | KeyCode.World74 | KeyCode.World75 | KeyCode.World76 | KeyCode.World77 | KeyCode.World78 | KeyCode.World79 | KeyCode.World80 | KeyCode.World81 | KeyCode.World82 | KeyCode.World83 | KeyCode.World84 | KeyCode.World85 | KeyCode.World86 | KeyCode.World87 | KeyCode.World88 | KeyCode.World89 | KeyCode.World90 | KeyCode.World91 | KeyCode.World92 | KeyCode.World93 | KeyCode.World94 | KeyCode.World95 | KeyCode.KeypadZero | KeyCode.KeypadOne | KeyCode.KeypadTwo | KeyCode.KeypadThree | KeyCode.KeypadFour | KeyCode.KeypadFive | KeyCode.KeypadSix | KeyCode.KeypadSeven | KeyCode.KeypadEight | KeyCode.KeypadNine | KeyCode.KeypadPeriod | KeyCode.KeypadDivide | KeyCode.KeypadMultiply | KeyCode.KeypadMinus | KeyCode.KeypadPlus | KeyCode.KeypadEnter | KeyCode.KeypadEquals | KeyCode.Up | KeyCode.Down | KeyCode.Right | KeyCode.Left | KeyCode.Insert | KeyCode.Home | KeyCode.End | KeyCode.PageUp | KeyCode.PageDown | KeyCode.F1 | KeyCode.F2 | KeyCode.F3 | KeyCode.F4 | KeyCode.F5 | KeyCode.F6 | KeyCode.F7 | KeyCode.F8 | KeyCode.F9 | KeyCode.F10 | KeyCode.F11 | KeyCode.F12 | KeyCode.F13 | KeyCode.F14 | KeyCode.F15 | KeyCode.NumLock | KeyCode.CapsLock | KeyCode.ScrollLock | KeyCode.RightShift | KeyCode.LeftShift | KeyCode.RightControl | KeyCode.LeftControl | KeyCode.RightAlt | KeyCode.LeftAlt | KeyCode.RightMeta | KeyCode.LeftMeta | KeyCode.LeftSuper | KeyCode.RightSuper | KeyCode.Mode | KeyCode.Compose | KeyCode.Help | KeyCode.Print | KeyCode.SysReq | KeyCode.Break | KeyCode.Menu | KeyCode.Power | KeyCode.Euro | KeyCode.Undo | KeyCode.ButtonX | KeyCode.ButtonY | KeyCode.ButtonA | KeyCode.ButtonB | KeyCode.ButtonR1 | KeyCode.ButtonL1 | KeyCode.ButtonR2 | KeyCode.ButtonL2 | KeyCode.ButtonR3 | KeyCode.ButtonL3 | KeyCode.ButtonStart | KeyCode.ButtonSelect | KeyCode.DPadLeft | KeyCode.DPadRight | KeyCode.DPadUp | KeyCode.DPadDown | KeyCode.Thumbstick1 | KeyCode.Thumbstick2 | KeyCode.Thumbstick1Up | KeyCode.Thumbstick1Down | KeyCode.Thumbstick1Left | KeyCode.Thumbstick1Right | KeyCode.Thumbstick2Up | KeyCode.Thumbstick2Down | KeyCode.Thumbstick2Left | KeyCode.Thumbstick2Right | KeyCode.MouseLeftButton | KeyCode.MouseRightButton | KeyCode.MouseMiddleButton | KeyCode.MouseBackButton | KeyCode.MouseNoButton | KeyCode.MouseX | KeyCode.MouseY | KeyCode.MousePosition | KeyCode.TouchPosition | KeyCode.MouseWheel | KeyCode.TrackpadPan | KeyCode.TrackpadPinch | KeyCode.MouseDelta | KeyCode.TouchDelta | KeyCode.TouchPinch | KeyCode.ButtonCenter | KeyCode.ButtonBack | KeyCode.ButtonUp | KeyCode.ButtonDown | KeyCode.ButtonLeft | KeyCode.ButtonRight;
+    export type KeyCode = KeyCode.None | KeyCode.Backspace | KeyCode.Tab | KeyCode.Clear | KeyCode.Return | KeyCode.Pause | KeyCode.Escape | KeyCode.Space | KeyCode.QuotedDouble | KeyCode.Hash | KeyCode.Dollar | KeyCode.Percent | KeyCode.Ampersand | KeyCode.Quote | KeyCode.LeftParenthesis | KeyCode.RightParenthesis | KeyCode.Asterisk | KeyCode.Plus | KeyCode.Comma | KeyCode.Minus | KeyCode.Period | KeyCode.Slash | KeyCode.Zero | KeyCode.One | KeyCode.Two | KeyCode.Three | KeyCode.Four | KeyCode.Five | KeyCode.Six | KeyCode.Seven | KeyCode.Eight | KeyCode.Nine | KeyCode.Colon | KeyCode.Semicolon | KeyCode.LessThan | KeyCode.Equals | KeyCode.GreaterThan | KeyCode.Question | KeyCode.At | KeyCode.LeftBracket | KeyCode.BackSlash | KeyCode.RightBracket | KeyCode.Caret | KeyCode.Underscore | KeyCode.Backquote | KeyCode.A | KeyCode.B | KeyCode.C | KeyCode.D | KeyCode.E | KeyCode.F | KeyCode.G | KeyCode.H | KeyCode.I | KeyCode.J | KeyCode.K | KeyCode.L | KeyCode.M | KeyCode.N | KeyCode.O | KeyCode.P | KeyCode.Q | KeyCode.R | KeyCode.S | KeyCode.T | KeyCode.U | KeyCode.V | KeyCode.W | KeyCode.X | KeyCode.Y | KeyCode.Z | KeyCode.LeftCurly | KeyCode.Pipe | KeyCode.RightCurly | KeyCode.Tilde | KeyCode.Delete | KeyCode.World0 | KeyCode.World1 | KeyCode.World2 | KeyCode.World3 | KeyCode.World4 | KeyCode.World5 | KeyCode.World6 | KeyCode.World7 | KeyCode.World8 | KeyCode.World9 | KeyCode.World10 | KeyCode.World11 | KeyCode.World12 | KeyCode.World13 | KeyCode.World14 | KeyCode.World15 | KeyCode.World16 | KeyCode.World17 | KeyCode.World18 | KeyCode.World19 | KeyCode.World20 | KeyCode.World21 | KeyCode.World22 | KeyCode.World23 | KeyCode.World24 | KeyCode.World25 | KeyCode.World26 | KeyCode.World27 | KeyCode.World28 | KeyCode.World29 | KeyCode.World30 | KeyCode.World31 | KeyCode.World32 | KeyCode.World33 | KeyCode.World34 | KeyCode.World35 | KeyCode.World36 | KeyCode.World37 | KeyCode.World38 | KeyCode.World39 | KeyCode.World40 | KeyCode.World41 | KeyCode.World42 | KeyCode.World43 | KeyCode.World44 | KeyCode.World45 | KeyCode.World46 | KeyCode.World47 | KeyCode.World48 | KeyCode.World49 | KeyCode.World50 | KeyCode.World51 | KeyCode.World52 | KeyCode.World53 | KeyCode.World54 | KeyCode.World55 | KeyCode.World56 | KeyCode.World57 | KeyCode.World58 | KeyCode.World59 | KeyCode.World60 | KeyCode.World61 | KeyCode.World62 | KeyCode.World63 | KeyCode.World64 | KeyCode.World65 | KeyCode.World66 | KeyCode.World67 | KeyCode.World68 | KeyCode.World69 | KeyCode.World70 | KeyCode.World71 | KeyCode.World72 | KeyCode.World73 | KeyCode.World74 | KeyCode.World75 | KeyCode.World76 | KeyCode.World77 | KeyCode.World78 | KeyCode.World79 | KeyCode.World80 | KeyCode.World81 | KeyCode.World82 | KeyCode.World83 | KeyCode.World84 | KeyCode.World85 | KeyCode.World86 | KeyCode.World87 | KeyCode.World88 | KeyCode.World89 | KeyCode.World90 | KeyCode.World91 | KeyCode.World92 | KeyCode.World93 | KeyCode.World94 | KeyCode.World95 | KeyCode.KeypadZero | KeyCode.KeypadOne | KeyCode.KeypadTwo | KeyCode.KeypadThree | KeyCode.KeypadFour | KeyCode.KeypadFive | KeyCode.KeypadSix | KeyCode.KeypadSeven | KeyCode.KeypadEight | KeyCode.KeypadNine | KeyCode.KeypadPeriod | KeyCode.KeypadDivide | KeyCode.KeypadMultiply | KeyCode.KeypadMinus | KeyCode.KeypadPlus | KeyCode.KeypadEnter | KeyCode.KeypadEquals | KeyCode.Up | KeyCode.Down | KeyCode.Right | KeyCode.Left | KeyCode.Insert | KeyCode.Home | KeyCode.End | KeyCode.PageUp | KeyCode.PageDown | KeyCode.F1 | KeyCode.F2 | KeyCode.F3 | KeyCode.F4 | KeyCode.F5 | KeyCode.F6 | KeyCode.F7 | KeyCode.F8 | KeyCode.F9 | KeyCode.F10 | KeyCode.F11 | KeyCode.F12 | KeyCode.F13 | KeyCode.F14 | KeyCode.F15 | KeyCode.NumLock | KeyCode.CapsLock | KeyCode.ScrollLock | KeyCode.RightShift | KeyCode.LeftShift | KeyCode.RightControl | KeyCode.LeftControl | KeyCode.RightAlt | KeyCode.LeftAlt | KeyCode.RightMeta | KeyCode.LeftMeta | KeyCode.LeftSuper | KeyCode.RightSuper | KeyCode.Mode | KeyCode.Compose | KeyCode.Help | KeyCode.Print | KeyCode.SysReq | KeyCode.Break | KeyCode.Menu | KeyCode.Power | KeyCode.Euro | KeyCode.Undo | KeyCode.ButtonX | KeyCode.ButtonY | KeyCode.ButtonA | KeyCode.ButtonB | KeyCode.ButtonR1 | KeyCode.ButtonL1 | KeyCode.ButtonR2 | KeyCode.ButtonL2 | KeyCode.ButtonR3 | KeyCode.ButtonL3 | KeyCode.ButtonStart | KeyCode.ButtonSelect | KeyCode.DPadLeft | KeyCode.DPadRight | KeyCode.DPadUp | KeyCode.DPadDown | KeyCode.Thumbstick1 | KeyCode.Thumbstick2 | KeyCode.Thumbstick1Up | KeyCode.Thumbstick1Down | KeyCode.Thumbstick1Left | KeyCode.Thumbstick1Right | KeyCode.Thumbstick2Up | KeyCode.Thumbstick2Down | KeyCode.Thumbstick2Left | KeyCode.Thumbstick2Right | KeyCode.MouseLeftButton | KeyCode.MouseRightButton | KeyCode.MouseMiddleButton | KeyCode.MouseBackButton | KeyCode.MouseNoButton | KeyCode.MouseX | KeyCode.MouseY | KeyCode.MousePosition | KeyCode.TouchPosition | KeyCode.MouseWheel | KeyCode.TrackpadPan | KeyCode.TrackpadPinch | KeyCode.MouseDelta | KeyCode.TouchDelta | KeyCode.TouchPinch | KeyCode.ButtonCenter | KeyCode.ButtonBack | KeyCode.ButtonUp | KeyCode.ButtonDown | KeyCode.ButtonLeft | KeyCode.ButtonRight | KeyCode.RotationRate | KeyCode.PitchRate | KeyCode.YawRate | KeyCode.RollRate | KeyCode.LinearAcceleration | KeyCode.Gravity | KeyCode.PitchTilt | KeyCode.RollTilt | KeyCode.SpatialOrientation;
     /**
      * Determines the string format returned by `UserInputService:GetStringForKeyCode()`.
      *
@@ -27695,91 +27805,14 @@ declare namespace Enum {
     }
     export type ModerationResultCategory = ModerationResultCategory.ViolationDetected | ModerationResultCategory.Borderline | ModerationResultCategory.NoViolationDetected;
     /**
+     * Identifies the policy category a moderation violation falls under.
+     *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ModerationResultLabel)
      */
     export namespace ModerationResultLabel {
         /**
-         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ModerationResultLabel#ChildExploitation)
-         */
-        export interface ChildExploitation extends globalThis.EnumItem {
-            Name: "ChildExploitation";
-            Value: 0;
-            EnumType: typeof globalThis.Enum.ModerationResultLabel;
-        }
-        export const ChildExploitation: ChildExploitation;
-        /**
-         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ModerationResultLabel#SuicideSelfInjuryAndHarmfulBehavior)
-         */
-        export interface SuicideSelfInjuryAndHarmfulBehavior extends globalThis.EnumItem {
-            Name: "SuicideSelfInjuryAndHarmfulBehavior";
-            Value: 1;
-            EnumType: typeof globalThis.Enum.ModerationResultLabel;
-        }
-        export const SuicideSelfInjuryAndHarmfulBehavior: SuicideSelfInjuryAndHarmfulBehavior;
-        /**
-         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ModerationResultLabel#ThreatsBullyingAndHarassment)
-         */
-        export interface ThreatsBullyingAndHarassment extends globalThis.EnumItem {
-            Name: "ThreatsBullyingAndHarassment";
-            Value: 2;
-            EnumType: typeof globalThis.Enum.ModerationResultLabel;
-        }
-        export const ThreatsBullyingAndHarassment: ThreatsBullyingAndHarassment;
-        /**
-         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ModerationResultLabel#TerrorismAndViolentExtremism)
-         */
-        export interface TerrorismAndViolentExtremism extends globalThis.EnumItem {
-            Name: "TerrorismAndViolentExtremism";
-            Value: 3;
-            EnumType: typeof globalThis.Enum.ModerationResultLabel;
-        }
-        export const TerrorismAndViolentExtremism: TerrorismAndViolentExtremism;
-        /**
-         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ModerationResultLabel#DiscriminationSlursAndHateSpeech)
-         */
-        export interface DiscriminationSlursAndHateSpeech extends globalThis.EnumItem {
-            Name: "DiscriminationSlursAndHateSpeech";
-            Value: 4;
-            EnumType: typeof globalThis.Enum.ModerationResultLabel;
-        }
-        export const DiscriminationSlursAndHateSpeech: DiscriminationSlursAndHateSpeech;
-        /**
-         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ModerationResultLabel#RealWorldSensitiveEvents)
-         */
-        export interface RealWorldSensitiveEvents extends globalThis.EnumItem {
-            Name: "RealWorldSensitiveEvents";
-            Value: 5;
-            EnumType: typeof globalThis.Enum.ModerationResultLabel;
-        }
-        export const RealWorldSensitiveEvents: RealWorldSensitiveEvents;
-        /**
-         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ModerationResultLabel#ViolentContentAndGore)
-         */
-        export interface ViolentContentAndGore extends globalThis.EnumItem {
-            Name: "ViolentContentAndGore";
-            Value: 6;
-            EnumType: typeof globalThis.Enum.ModerationResultLabel;
-        }
-        export const ViolentContentAndGore: ViolentContentAndGore;
-        /**
-         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ModerationResultLabel#RomanticAndSexualContent)
-         */
-        export interface RomanticAndSexualContent extends globalThis.EnumItem {
-            Name: "RomanticAndSexualContent";
-            Value: 7;
-            EnumType: typeof globalThis.Enum.ModerationResultLabel;
-        }
-        export const RomanticAndSexualContent: RomanticAndSexualContent;
-        /**
-         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ModerationResultLabel#IllegalAndRegulatedGoodsAndActivities)
-         */
-        export interface IllegalAndRegulatedGoodsAndActivities extends globalThis.EnumItem {
-            Name: "IllegalAndRegulatedGoodsAndActivities";
-            Value: 8;
-            EnumType: typeof globalThis.Enum.ModerationResultLabel;
-        }
-        export const IllegalAndRegulatedGoodsAndActivities: IllegalAndRegulatedGoodsAndActivities;
-        /**
+         * Profane content.
+         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ModerationResultLabel#Profanity)
          */
         export interface Profanity extends globalThis.EnumItem {
@@ -27789,6 +27822,63 @@ declare namespace Enum {
         }
         export const Profanity: Profanity;
         /**
+         * High-severity harm.
+         *
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ModerationResultLabel#HighSeverity)
+         */
+        export interface HighSeverity extends globalThis.EnumItem {
+            Name: "HighSeverity";
+            Value: 10;
+            EnumType: typeof globalThis.Enum.ModerationResultLabel;
+        }
+        export const HighSeverity: HighSeverity;
+        /**
+         * Bullying content.
+         *
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ModerationResultLabel#Bullying)
+         */
+        export interface Bullying extends globalThis.EnumItem {
+            Name: "Bullying";
+            Value: 11;
+            EnumType: typeof globalThis.Enum.ModerationResultLabel;
+        }
+        export const Bullying: Bullying;
+        /**
+         * Discriminatory content.
+         *
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ModerationResultLabel#Discrimination)
+         */
+        export interface Discrimination extends globalThis.EnumItem {
+            Name: "Discrimination";
+            Value: 12;
+            EnumType: typeof globalThis.Enum.ModerationResultLabel;
+        }
+        export const Discrimination: Discrimination;
+        /**
+         * Violent content.
+         *
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ModerationResultLabel#Violence)
+         */
+        export interface Violence extends globalThis.EnumItem {
+            Name: "Violence";
+            Value: 13;
+            EnumType: typeof globalThis.Enum.ModerationResultLabel;
+        }
+        export const Violence: Violence;
+        /**
+         * Romantic or sexual content.
+         *
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ModerationResultLabel#RomanticOrSexual)
+         */
+        export interface RomanticOrSexual extends globalThis.EnumItem {
+            Name: "RomanticOrSexual";
+            Value: 14;
+            EnumType: typeof globalThis.Enum.ModerationResultLabel;
+        }
+        export const RomanticOrSexual: RomanticOrSexual;
+        /**
+         * Any other policy violation.
+         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ModerationResultLabel#Other)
          */
         export interface Other extends globalThis.EnumItem {
@@ -27801,7 +27891,7 @@ declare namespace Enum {
         export function FromName(this: globalThis.Enum, name: string): globalThis.Enum.ModerationResultLabel | undefined;
         export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.ModerationResultLabel | undefined;
     }
-    export type ModerationResultLabel = ModerationResultLabel.ChildExploitation | ModerationResultLabel.SuicideSelfInjuryAndHarmfulBehavior | ModerationResultLabel.ThreatsBullyingAndHarassment | ModerationResultLabel.TerrorismAndViolentExtremism | ModerationResultLabel.DiscriminationSlursAndHateSpeech | ModerationResultLabel.RealWorldSensitiveEvents | ModerationResultLabel.ViolentContentAndGore | ModerationResultLabel.RomanticAndSexualContent | ModerationResultLabel.IllegalAndRegulatedGoodsAndActivities | ModerationResultLabel.Profanity | ModerationResultLabel.Other;
+    export type ModerationResultLabel = ModerationResultLabel.Profanity | ModerationResultLabel.HighSeverity | ModerationResultLabel.Bullying | ModerationResultLabel.Discrimination | ModerationResultLabel.Violence | ModerationResultLabel.RomanticOrSexual | ModerationResultLabel.Other;
     /**
      * Indicates the moderation review state of an avatar outfit or asset.
      *
@@ -28940,10 +29030,14 @@ declare namespace Enum {
     }
     export type PartType = PartType.Ball | PartType.Block | PartType.Cylinder | PartType.Wedge | PartType.CornerWedge | PartType.Capsule;
     /**
+     * Determines the region of a `ParticleEmitter2D` object's parent `GuiObject` that particles emit from.
+     *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ParticleEmitter2DEmissionMode)
      */
     export namespace ParticleEmitter2DEmissionMode {
         /**
+         * Particles emit from a single point at the center of the parent `GuiObject`, or from an ellipse around it if `EmissionSpread` is increased.
+         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ParticleEmitter2DEmissionMode#Point)
          */
         export interface Point extends globalThis.EnumItem {
@@ -28953,6 +29047,8 @@ declare namespace Enum {
         }
         export const Point: Point;
         /**
+         * Particles emit from anywhere within the bounds of the parent `GuiObject`.
+         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ParticleEmitter2DEmissionMode#BoundingBox)
          */
         export interface BoundingBox extends globalThis.EnumItem {
@@ -42072,10 +42168,14 @@ declare namespace Enum {
     }
     export type TerrainSolidMergeOperation = TerrainSolidMergeOperation.None | TerrainSolidMergeOperation.Paint | TerrainSolidMergeOperation.Source | TerrainSolidMergeOperation.Union | TerrainSolidMergeOperation.Dig | TerrainSolidMergeOperation.Difference | TerrainSolidMergeOperation.Intersect | TerrainSolidMergeOperation.Cut | TerrainSolidMergeOperation.Place;
     /**
+     * How a test ended in a run started by `TestService:RunTestsAsync()`.
+     *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/TestCaseStatus)
      */
     export namespace TestCaseStatus {
         /**
+         * The test's callback returned and none of its checks failed.
+         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/TestCaseStatus#Pass)
          */
         export interface Pass extends globalThis.EnumItem {
@@ -42085,6 +42185,8 @@ declare namespace Enum {
         }
         export const Pass: Pass;
         /**
+         * A check in the test failed, or the test's callback threw an error.
+         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/TestCaseStatus#Fail)
          */
         export interface Fail extends globalThis.EnumItem {
@@ -42094,6 +42196,8 @@ declare namespace Enum {
         }
         export const Fail: Fail;
         /**
+         * The test ran past its `TestCase.TimeoutSec`, or the place's script timeout stopped it. Counts as a failure.
+         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/TestCaseStatus#TimedOut)
          */
         export interface TimedOut extends globalThis.EnumItem {
@@ -42103,6 +42207,8 @@ declare namespace Enum {
         }
         export const TimedOut: TimedOut;
         /**
+         * The test didn't produce a result, for example because it called `TestExecutionContext:Skip()`. Doesn't count as a failure.
+         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/TestCaseStatus#Skipped)
          */
         export interface Skipped extends globalThis.EnumItem {
@@ -42117,10 +42223,14 @@ declare namespace Enum {
     }
     export type TestCaseStatus = TestCaseStatus.Pass | TestCaseStatus.Fail | TestCaseStatus.TimedOut | TestCaseStatus.Skipped;
     /**
+     * The outcome of a run started by `TestService:RunTestsAsync()`.
+     *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/TestRunStatus)
      */
     export namespace TestRunStatus {
         /**
+         * At least one test passed, and no test failed or timed out.
+         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/TestRunStatus#Pass)
          */
         export interface Pass extends globalThis.EnumItem {
@@ -42130,6 +42240,8 @@ declare namespace Enum {
         }
         export const Pass: Pass;
         /**
+         * At least one test failed or timed out.
+         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/TestRunStatus#Fail)
          */
         export interface Fail extends globalThis.EnumItem {
@@ -42139,6 +42251,8 @@ declare namespace Enum {
         }
         export const Fail: Fail;
         /**
+         * No registered test matched the run's filter, so nothing ran.
+         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/TestRunStatus#NoTests)
          */
         export interface NoTests extends globalThis.EnumItem {
@@ -42148,6 +42262,8 @@ declare namespace Enum {
         }
         export const NoTests: NoTests;
         /**
+         * Tests were selected, but every one was skipped.
+         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/TestRunStatus#Skipped)
          */
         export interface Skipped extends globalThis.EnumItem {
@@ -42188,6 +42304,50 @@ declare namespace Enum {
         export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.TextChannelDisplayMode | undefined;
     }
     export type TextChannelDisplayMode = TextChannelDisplayMode.AllTextChannels | TextChannelDisplayMode.DefaultTextChannels;
+    /**
+     * How `TextChatCommand` compares a message to its aliases.
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/TextChatCommandMatchMode)
+     */
+    export namespace TextChatCommandMatchMode {
+        /**
+         * The message begins with the alias, then ends or continues with a space. With the alias `/wave`, `/wave` and `/wave hi` match, while `/waves` and `Hi /wave` do not.
+         *
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/TextChatCommandMatchMode#StartsWith)
+         */
+        export interface StartsWith extends globalThis.EnumItem {
+            Name: "StartsWith";
+            Value: 0;
+            EnumType: typeof globalThis.Enum.TextChatCommandMatchMode;
+        }
+        export const StartsWith: StartsWith;
+        /**
+         * The whole message equals the alias. With the alias `wave`, `wave` matches, while `wave hi` and `Hi wave` do not.
+         *
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/TextChatCommandMatchMode#Exact)
+         */
+        export interface Exact extends globalThis.EnumItem {
+            Name: "Exact";
+            Value: 1;
+            EnumType: typeof globalThis.Enum.TextChatCommandMatchMode;
+        }
+        export const Exact: Exact;
+        /**
+         * The alias occurs as its own word. The byte before it is the start of the message or whitespace, and the byte after it is the end, whitespace, or punctuation. `wave` matches inside `Hello wave!` and `wave hi`, but not `waves`.
+         *
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/TextChatCommandMatchMode#WholeWord)
+         */
+        export interface WholeWord extends globalThis.EnumItem {
+            Name: "WholeWord";
+            Value: 2;
+            EnumType: typeof globalThis.Enum.TextChatCommandMatchMode;
+        }
+        export const WholeWord: WholeWord;
+        export function GetEnumItems(this: globalThis.Enum): Array<globalThis.Enum.TextChatCommandMatchMode>;
+        export function FromName(this: globalThis.Enum, name: string): globalThis.Enum.TextChatCommandMatchMode | undefined;
+        export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.TextChatCommandMatchMode | undefined;
+    }
+    export type TextChatCommandMatchMode = TextChatCommandMatchMode.StartsWith | TextChatCommandMatchMode.Exact | TextChatCommandMatchMode.WholeWord;
     /**
      * Indicates the status of a `TextChatMessage`.
      *
@@ -44379,6 +44539,42 @@ declare namespace Enum {
         export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.UIFlexMode | undefined;
     }
     export type UIFlexMode = UIFlexMode.None | UIFlexMode.Grow | UIFlexMode.Shrink | UIFlexMode.Fill | UIFlexMode.Custom;
+    /**
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/UIInteractionMode)
+     */
+    export namespace UIInteractionMode {
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/UIInteractionMode#AllowUserChoice)
+         */
+        export interface AllowUserChoice extends globalThis.EnumItem {
+            Name: "AllowUserChoice";
+            Value: 0;
+            EnumType: typeof globalThis.Enum.UIInteractionMode;
+        }
+        export const AllowUserChoice: AllowUserChoice;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/UIInteractionMode#FocusSelection)
+         */
+        export interface FocusSelection extends globalThis.EnumItem {
+            Name: "FocusSelection";
+            Value: 1;
+            EnumType: typeof globalThis.Enum.UIInteractionMode;
+        }
+        export const FocusSelection: FocusSelection;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/UIInteractionMode#VirtualCursor)
+         */
+        export interface VirtualCursor extends globalThis.EnumItem {
+            Name: "VirtualCursor";
+            Value: 2;
+            EnumType: typeof globalThis.Enum.UIInteractionMode;
+        }
+        export const VirtualCursor: VirtualCursor;
+        export function GetEnumItems(this: globalThis.Enum): Array<globalThis.Enum.UIInteractionMode>;
+        export function FromName(this: globalThis.Enum, name: string): globalThis.Enum.UIInteractionMode | undefined;
+        export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.UIInteractionMode | undefined;
+    }
+    export type UIInteractionMode = UIInteractionMode.AllowUserChoice | UIInteractionMode.FocusSelection | UIInteractionMode.VirtualCursor;
     /**
      * Deprecated Studio UI color theme (`Light` or `Dark`).
      *
@@ -47326,6 +47522,60 @@ declare namespace Enum {
         export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.WindSoundProfile | undefined;
     }
     export type WindSoundProfile = WindSoundProfile.Turbulence | WindSoundProfile.Whistle | WindSoundProfile.Foliage;
+    /**
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/WindowFullscreenMethod)
+     */
+    export namespace WindowFullscreenMethod {
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/WindowFullscreenMethod#OsWindowControl)
+         */
+        export interface OsWindowControl extends globalThis.EnumItem {
+            Name: "OsWindowControl";
+            Value: 0;
+            EnumType: typeof globalThis.Enum.WindowFullscreenMethod;
+        }
+        export const OsWindowControl: OsWindowControl;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/WindowFullscreenMethod#KeyboardShortcut)
+         */
+        export interface KeyboardShortcut extends globalThis.EnumItem {
+            Name: "KeyboardShortcut";
+            Value: 1;
+            EnumType: typeof globalThis.Enum.WindowFullscreenMethod;
+        }
+        export const KeyboardShortcut: KeyboardShortcut;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/WindowFullscreenMethod#InGameMenu)
+         */
+        export interface InGameMenu extends globalThis.EnumItem {
+            Name: "InGameMenu";
+            Value: 2;
+            EnumType: typeof globalThis.Enum.WindowFullscreenMethod;
+        }
+        export const InGameMenu: InGameMenu;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/WindowFullscreenMethod#TitleBar)
+         */
+        export interface TitleBar extends globalThis.EnumItem {
+            Name: "TitleBar";
+            Value: 3;
+            EnumType: typeof globalThis.Enum.WindowFullscreenMethod;
+        }
+        export const TitleBar: TitleBar;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/WindowFullscreenMethod#Programmatic)
+         */
+        export interface Programmatic extends globalThis.EnumItem {
+            Name: "Programmatic";
+            Value: 4;
+            EnumType: typeof globalThis.Enum.WindowFullscreenMethod;
+        }
+        export const Programmatic: Programmatic;
+        export function GetEnumItems(this: globalThis.Enum): Array<globalThis.Enum.WindowFullscreenMethod>;
+        export function FromName(this: globalThis.Enum, name: string): globalThis.Enum.WindowFullscreenMethod | undefined;
+        export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.WindowFullscreenMethod | undefined;
+    }
+    export type WindowFullscreenMethod = WindowFullscreenMethod.OsWindowControl | WindowFullscreenMethod.KeyboardShortcut | WindowFullscreenMethod.InGameMenu | WindowFullscreenMethod.TitleBar | WindowFullscreenMethod.Programmatic;
     /**
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/WindowState)
      */
