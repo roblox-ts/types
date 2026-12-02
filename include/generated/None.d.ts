@@ -61,6 +61,7 @@ interface Services {
     CreationDBService: CreationDBService;
     CreatorStoreService: CreatorStoreService;
     CrossDMScriptChangeListener: CrossDMScriptChangeListener;
+    DataModelChangeLogService: DataModelChangeLogService;
     DataStoreService: DataStoreService;
     Debris: Debris;
     DebuggablePluginWatcher: DebuggablePluginWatcher;
@@ -152,6 +153,7 @@ interface Services {
     ModelInfoService: ModelInfoService;
     ModerationService: ModerationService;
     MomentsService: MomentsService;
+    NavigationService: NavigationService;
     OmniRecommendationsService: OmniRecommendationsService;
     OpenCloudService: OpenCloudService;
     Packages: Packages;
@@ -209,6 +211,7 @@ interface Services {
     ScriptCommitService: ScriptCommitService;
     ScriptContext: ScriptContext;
     ScriptDebuggerService: ScriptDebuggerService;
+    ScriptDiagnosticsService: ScriptDiagnosticsService;
     ScriptProfilerService: ScriptProfilerService;
     ScriptRegistrationService: ScriptRegistrationService;
     ScriptScannerService: ScriptScannerService;
@@ -398,6 +401,7 @@ interface CreatableInstances {
     ControlState: ControlState;
     CornerWedgePart: CornerWedgePart;
     CurveAnimation: CurveAnimation;
+    CustomFaceControls: CustomFaceControls;
     CustomLog: CustomLog;
     CylinderHandleAdornment: CylinderHandleAdornment;
     CylinderMesh: CylinderMesh;
@@ -480,6 +484,9 @@ interface CreatableInstances {
     Motor: Motor;
     Motor6D: Motor6D;
     MotorFeature: MotorFeature;
+    NavigationGenerator: NavigationGenerator;
+    NavigationLink: NavigationLink;
+    NavigationModifier: NavigationModifier;
     NegateOperation: NegateOperation;
     NoCollisionConstraint: NoCollisionConstraint;
     Noise: Noise;
@@ -754,6 +761,7 @@ interface Instances extends Services, CreatableInstances {
     PostEffect: PostEffect;
     PVAdornment: PVAdornment;
     PVInstance: PVInstance;
+    QueueMessage: QueueMessage;
     RecommendationPages: RecommendationPages;
     RobloxSerializableInstance: RobloxSerializableInstance;
     RolloutValidation: RolloutValidation;
@@ -1209,10 +1217,10 @@ interface EditableImage extends RBXObject {
      * @param center Center of the circle, relative to the top-left corner of the `EditableImage`. Positions outside the canvas bounds are allowed.
      * @param radius Radius of the circle in pixels.
      * @param color Color of the circle.
-     * @param transparency Transparency of the circle with 0 being fully opaque and 1 being fully transparent.
-     * @param combineType How the drawn pixels (source) are combined with the existing pixels of this image (destination).
+     * @param transparency Transparency of the circle with 0 being fully opaque and 1 being fully transparent. Default is `0`.
+     * @param combineType How the drawn pixels (source) are combined with the existing pixels of this image (destination). Default is `ImageCombineType.Overwrite`.
      * @param antiAliasing Determines whether anti-aliasing is applied to the circle. When set to `AntiAliasing.Enabled`, circle edges are soft. When set to `AntiAliasing.Disabled`, circle edges are hard.
-     * @param alphaBlendType Determines how this draw will blend alpha values. This parameter is not yet available; values other than `ImageAlphaType.Default` are not supported.
+     * @param alphaBlendType Determines how this draw will blend alpha values.
      */
     DrawCircle(this: EditableImage, center: Vector2, radius: number, color: Color3, transparency?: number, combineType?: CastsToEnum<Enum.ImageCombineType>, antiAliasing?: CastsToEnum<Enum.AntiAliasing>, alphaBlendType?: CastsToEnum<Enum.ImageAlphaType>): void;
     /**
@@ -1224,8 +1232,8 @@ interface EditableImage extends RBXObject {
      * @param this Object which allows for the runtime creation and manipulation of images.
      * @param position Position at which the top-left corner of the source image will be drawn.
      * @param image The source `EditableImage` to draw into this `EditableImage`.
-     * @param combineType How the pixels of the source image are combined with the existing pixels of this image (destination).
-     * @param alphaBlendType Determines how this draw will blend alpha values. This parameter is not yet available; values other than `ImageAlphaType.Default` are not supported.
+     * @param combineType How the pixels of the source image are combined with the existing pixels of this image (destination). Default is `ImageCombineType.AlphaBlend`.
+     * @param alphaBlendType Determines how this draw will blend alpha values.
      */
     DrawImage(this: EditableImage, position: Vector2, image: EditableImage, combineType?: CastsToEnum<Enum.ImageCombineType>, alphaBlendType?: CastsToEnum<Enum.ImageAlphaType>): void;
     /**
@@ -1263,7 +1271,7 @@ interface EditableImage extends RBXObject {
      * @param options Optional dictionary for additional configuration: - `CombineType`: Specifies how the pixels of the source image blend   with those of the destination. Default is   `ImageCombineType.AlphaBlend`.
      * - `SamplingMode`: Specifies the sampling method (e.g. `Default` for   bilinear or `Pixelated` for nearest neighbor). Default is   `ResamplerMode.Default`.
      * - `PivotPoint`: Specifies the pivot point within the source image for   scaling and rotation. Default is the center of the source image   (i.e. `Size / 2`).
-     * - `AlphaBlendType`: Determines how this draw will blend alpha values.   Default is `ImageAlphaType.Default`. This option is not yet   available; values other than `ImageAlphaType.Default` are not   supported.
+     * - `AlphaBlendType`: Determines how this draw will blend alpha values.   Default is `ImageAlphaType.Default`.
      */
     DrawImageTransformed(this: EditableImage, position: Vector2, scale: Vector2, rotation: number, image: EditableImage, options: DrawImageTransformedOptions): void;
     /**
@@ -1276,10 +1284,10 @@ interface EditableImage extends RBXObject {
      * @param p1 Start point of the line.
      * @param p2 End point of the line.
      * @param color Color of the line.
-     * @param transparency Transparency of the line.
-     * @param combineType How the drawn pixels (source) are combined with the existing pixels of this image (destination).
+     * @param transparency Transparency of the line. Default is `0`.
+     * @param combineType How the drawn pixels (source) are combined with the existing pixels of this image (destination). Default is `ImageCombineType.Overwrite`.
      * @param antiAliasing Determines whether anti-aliasing is applied to the line. When set to `AntiAliasing.Enabled`, line edges are soft. When set to `AntiAliasing.Disabled`, line edges are hard.
-     * @param alphaBlendType Determines how this draw will blend alpha values. This parameter is not yet available; values other than `ImageAlphaType.Default` are not supported.
+     * @param alphaBlendType Determines how this draw will blend alpha values.
      */
     DrawLine(this: EditableImage, p1: Vector2, p2: Vector2, color: Color3, transparency?: number, combineType?: CastsToEnum<Enum.ImageCombineType>, antiAliasing?: CastsToEnum<Enum.AntiAliasing>, alphaBlendType?: CastsToEnum<Enum.ImageAlphaType>): void;
     /**
@@ -1292,9 +1300,9 @@ interface EditableImage extends RBXObject {
      * @param position Position of the top-left of the rectangle. Unlike other drawing methods, this cannot be outside the canvas bounds of the `EditableImage`.
      * @param size Size of the rectangle to draw, in pixels.
      * @param color Color of the rectangle.
-     * @param transparency Transparency of the rectangle.
-     * @param combineType How the drawn pixels (source) are combined with the existing pixels of this image (destination).
-     * @param alphaBlendType Determines how this draw will blend alpha values. This parameter is not yet available; values other than `ImageAlphaType.Default` are not supported.
+     * @param transparency Transparency of the rectangle. Default is `0`.
+     * @param combineType How the drawn pixels (source) are combined with the existing pixels of this image (destination). Default is `ImageCombineType.Overwrite`.
+     * @param alphaBlendType Determines how this draw will blend alpha values.
      */
     DrawRectangle(this: EditableImage, position: Vector2, size: Vector2, color: Color3, transparency?: number, combineType?: CastsToEnum<Enum.ImageCombineType>, alphaBlendType?: CastsToEnum<Enum.ImageAlphaType>): void;
     /**
@@ -4076,6 +4084,12 @@ interface AnimationClipProvider extends Instance {
      */
     readonly _nominal_AnimationClipProvider: unique symbol;
     /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AnimationClipProvider#GetAnimatedImageClipsChangedSignal)
+     */
+    GetAnimatedImageClipsChangedSignal(this: AnimationClipProvider, content: Content): RBXScriptSignal;
+    /**
      * Generates a temporary asset ID from a `AnimationClip` that can be used for localized testing of an animation.
      *
      * - **ThreadSafety**: Unsafe
@@ -4097,6 +4111,34 @@ interface AnimationClipProvider extends Instance {
      * @returns A temporary asset ID generated for localized animation playback.
      */
     RegisterAnimationClip(this: AnimationClipProvider, animationClip: AnimationClip): ContentId;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AnimationClipProvider#AddAnimatedImageClipAsync)
+     */
+    AddAnimatedImageClipAsync(this: AnimationClipProvider, content: Content, clipName: string, frames: Array<unknown>): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AnimationClipProvider#GetAnimatedImageClipFramesAsync)
+     */
+    GetAnimatedImageClipFramesAsync(this: AnimationClipProvider, content: Content, clipName: string): Array<unknown>;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AnimationClipProvider#GetAnimatedImageClipsAsync)
+     */
+    GetAnimatedImageClipsAsync(this: AnimationClipProvider, content: Content): Array<unknown>;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AnimationClipProvider#GetAnimatedImageFrameIndexAtTimeAsync)
+     */
+    GetAnimatedImageFrameIndexAtTimeAsync(this: AnimationClipProvider, content: Content, clipName: string, timePosition: number): number;
     /**
      * Returns a `AnimationClip` based on the specified assetId asynchronously.
      *
@@ -4329,6 +4371,92 @@ interface AnimationPlayer extends Instance {
      * @deprecated
      */
     readonly _nominal_AnimationPlayer: unique symbol;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AnimationPlayer#AnimationContent)
+     */
+    AnimationContent: Content;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AnimationPlayer#AutoPlay)
+     */
+    AutoPlay: boolean;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AnimationPlayer#Enabled)
+     */
+    Enabled: boolean;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AnimationPlayer#IsPlaying)
+     */
+    readonly IsPlaying: boolean;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AnimationPlayer#Loop)
+     */
+    Loop: boolean;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AnimationPlayer#Speed)
+     */
+    Speed: number;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AnimationPlayer#TimePosition)
+     */
+    TimePosition: number;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AnimationPlayer#GetParameter)
+     */
+    GetParameter(this: AnimationPlayer, name: string): unknown;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AnimationPlayer#Pause)
+     */
+    Pause(this: AnimationPlayer): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AnimationPlayer#Play)
+     */
+    Play(this: AnimationPlayer): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AnimationPlayer#SetParameter)
+     */
+    SetParameter(this: AnimationPlayer, name: string, value: unknown): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AnimationPlayer#Stop)
+     */
+    Stop(this: AnimationPlayer): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AnimationPlayer#Ended)
+     */
+    readonly Ended: RBXScriptSignal<() => void>;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AnimationPlayer#Stopped)
+     */
+    readonly Stopped: RBXScriptSignal<() => void>;
 }
 /**
  * Used to store information regarding the model an animation was authored for.
@@ -4532,6 +4660,12 @@ interface AnimationTrack extends Instance {
      * @param fadeTime The duration of time that the animation will fade between the old weight and the new weight for.
      */
     AdjustWeight(this: AnimationTrack, weight?: number, fadeTime?: number): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AnimationTrack#GetInternalDebugData)
+     */
+    GetInternalDebugData(this: AnimationTrack): object;
     /**
      * Returns an `RBXScriptSignal` (event) that fires when a specified `KeyframeMarker` has been hit in an `animation`.
      *
@@ -5103,6 +5237,17 @@ interface AssetService extends Instance {
      */
     CreateEditableMesh(this: AssetService, editableMeshOptions?: object): EditableMesh;
     /**
+     * Returns the layers that `AssetService:ComposeDecalAsync()` composed onto a `Decal`.
+     *
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AssetService#GetComposedDecalLayers)
+     * @param this A non-replicated service that handles asset-related queries to the Roblox web API.
+     * @param decal The `Decal` to read the composed layers from.
+     * @returns An array of layer dictionaries in the format `AssetService:ComposeDecalAsync()` accepts, or an empty array if the decal isn't composed.
+     */
+    GetComposedDecalLayers(this: AssetService, decal: Decal): Array<unknown>;
+    /**
      * Modifies an existing `Decal` to contain a composite PBR textures created by layering the provided textures in the order they are provided in the `layers` array. Textures layer based on the alpha value of the color map.
      *
      * - **ThreadSafety**: Unsafe
@@ -5540,6 +5685,13 @@ interface Atmosphere extends Instance {
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/Atmosphere#Offset)
      */
     Offset: number;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotBrowsable
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/Atmosphere#StartDistance)
+     */
+    StartDistance: number;
 }
 /**
  * Defines a point and orientation relative to an ancestor `PVInstance`, `Bone`, or another `Attachment`.
@@ -7802,6 +7954,12 @@ interface AudioRecorder extends Instance {
      */
     get IsRecording(): boolean;
     /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AudioRecorder#Layout)
+     */
+    Layout: Enum.AudioChannelLayout;
+    /**
      * The current length of the recording in seconds.
      *
      * - **ThreadSafety**: ReadSafe
@@ -9153,6 +9311,7 @@ interface AvatarAccessoryRules extends Instance {
     AccessoryMode: Enum.AvatarSettingsAccessoryMode;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarAccessoryRules#BackAccessoryOverride)
      */
@@ -9183,24 +9342,28 @@ interface AvatarAccessoryRules extends Instance {
     EnableVFX: boolean;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarAccessoryRules#FaceAccessoryOverride)
      */
     FaceAccessoryOverride: number;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarAccessoryRules#FrontAccessoryOverride)
      */
     FrontAccessoryOverride: number;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarAccessoryRules#HairAccessoryOverride)
      */
     HairAccessoryOverride: number;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarAccessoryRules#HeadAccessoryOverride)
      */
@@ -9219,18 +9382,21 @@ interface AvatarAccessoryRules extends Instance {
     LimitMethod: Enum.AvatarSettingsAccessoryLimitMethod;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarAccessoryRules#NeckAccessoryOverride)
      */
     NeckAccessoryOverride: number;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarAccessoryRules#ShoulderAccessoryOverride)
      */
     ShoulderAccessoryOverride: number;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarAccessoryRules#WaistAccessoryOverride)
      */
@@ -9256,60 +9422,70 @@ interface AvatarAnimationRules extends Instance {
     AnimationPacksMode: Enum.AvatarSettingsAnimationPacksMode;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules#ClimbAnimationOverride)
      */
     ClimbAnimationOverride: number;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules#FallAnimationOverride)
      */
     FallAnimationOverride: number;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules#IdleAltAnimationOverride)
      */
     IdleAltAnimationOverride: number;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules#IdleAnimationOverride)
      */
     IdleAnimationOverride: number;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules#JumpAnimationOverride)
      */
     JumpAnimationOverride: number;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules#MoodAnimationOverride)
      */
     MoodAnimationOverride: number;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules#RunAnimationOverride)
      */
     RunAnimationOverride: number;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules#SwimAnimationOverride)
      */
     SwimAnimationOverride: number;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules#SwimIdleAnimationOverride)
      */
     SwimIdleAnimationOverride: number;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules#WalkAnimationOverride)
      */
@@ -9377,30 +9553,35 @@ interface AvatarBodyRules extends Instance {
     CustomWorldHeight: NumberRange;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarBodyRules#HeadOverride)
      */
     HeadOverride: number;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarBodyRules#LeftArmOverride)
      */
     LeftArmOverride: number;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarBodyRules#LeftLegOverride)
      */
     LeftLegOverride: number;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarBodyRules#RightArmOverride)
      */
     RightArmOverride: number;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarBodyRules#RightLegOverride)
      */
@@ -9413,6 +9594,7 @@ interface AvatarBodyRules extends Instance {
     ScaleMode: Enum.AvatarSettingsScaleMode;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarBodyRules#TorsoOverride)
      */
@@ -9447,18 +9629,21 @@ interface AvatarClothingRules extends Instance {
     readonly _nominal_AvatarClothingRules: unique symbol;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarClothingRules#ClassicPantsOverride)
      */
     ClassicPantsOverride: number;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarClothingRules#ClassicShirtOverride)
      */
     ClassicShirtOverride: number;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarClothingRules#ClassicTShirtOverride)
      */
@@ -9471,18 +9656,21 @@ interface AvatarClothingRules extends Instance {
     ClothingMode: Enum.AvatarSettingsClothingMode;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarClothingRules#DressSkirtAccessoryOverride)
      */
     DressSkirtAccessoryOverride: number;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarClothingRules#JacketAccessoryOverride)
      */
     JacketAccessoryOverride: number;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarClothingRules#LeftShoeAccessoryOverride)
      */
@@ -9495,36 +9683,42 @@ interface AvatarClothingRules extends Instance {
     LimitBounds: Vector3;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarClothingRules#PantsAccessoryOverride)
      */
     PantsAccessoryOverride: number;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarClothingRules#RightShoeAccessoryOverride)
      */
     RightShoeAccessoryOverride: number;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarClothingRules#ShirtAccessoryOverride)
      */
     ShirtAccessoryOverride: number;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarClothingRules#ShortsAccessoryOverride)
      */
     ShortsAccessoryOverride: number;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarClothingRules#SweaterAccessoryOverride)
      */
     SweaterAccessoryOverride: number;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarClothingRules#TShirtAccessoryOverride)
      */
@@ -9590,6 +9784,12 @@ interface AvatarCreationService extends Instance {
      */
     readonly _nominal_AvatarCreationService: unique symbol;
     /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarCreationService#ClearMockSelfieInput)
+     */
+    ClearMockSelfieInput(this: AvatarCreationService): void;
+    /**
      * Gets data regarding rules that assets must abide by to pass UGC validation.
      *
      * - **ThreadSafety**: Unsafe
@@ -9600,6 +9800,12 @@ interface AvatarCreationService extends Instance {
      * @returns Dictionary of validation rules as detailed above.
      */
     GetValidationRules(this: AvatarCreationService): object;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarCreationService#SetMockSelfieInput)
+     */
+    SetMockSelfieInput(this: AvatarCreationService, mockImage: EditableImage): void;
     /**
      * Automatically sets up a custom `Model` and/or avatar accessories.
      *
@@ -9779,7 +9985,7 @@ interface AvatarCreationService extends Instance {
      * @returns A tuple containing, in order: - A boolean indicating if validation was successful for the accessory.
      * - An optional table of strings. This includes failure reasons if   validation was unsuccessful; otherwise `nil` if validation was   successful.
      */
-    ValidateUGCAccessoryAsync(this: AvatarCreationService, player: Player, accessory: Instance, accessoryType: CastsToEnum<Enum.AccessoryType>): unknown;
+    ValidateUGCAccessoryAsync(this: AvatarCreationService, player?: Player, accessory?: Instance, accessoryType?: CastsToEnum<Enum.AccessoryType>): unknown;
     /**
      * Studio only. Runs UGC validation for an `BodyPart`.
      *
@@ -9794,7 +10000,7 @@ interface AvatarCreationService extends Instance {
      * @returns A tuple containing, in order: - A boolean indicating if validation was successful for the body part.
      * - An optional table of strings. This includes failure reasons if   validation was unsuccessful; otherwise `nil` if validation was   successful.
      */
-    ValidateUGCBodyPartAsync(this: AvatarCreationService, player: Player, instance: Instance, bodyPart: CastsToEnum<Enum.BodyPart>): unknown;
+    ValidateUGCBodyPartAsync(this: AvatarCreationService, player?: Player, instance?: Instance, bodyPart?: CastsToEnum<Enum.BodyPart>): unknown;
     /**
      * Studio only. Runs UGC validation for a whole body.
      *
@@ -9808,7 +10014,7 @@ interface AvatarCreationService extends Instance {
      * @returns A tuple containing, in order: - A boolean indicating if validation was successful for the body.
      * - An optional table of strings. This includes failure reasons if   validation was unsuccessful; otherwise `nil` if validation was   successful.
      */
-    ValidateUGCFullBodyAsync(this: AvatarCreationService, player: Player, humanoidDescription: HumanoidDescription): unknown;
+    ValidateUGCFullBodyAsync(this: AvatarCreationService, player?: Player, humanoidDescription?: HumanoidDescription): unknown;
     /**
      * Fires when an in-experience-created avatar asset's moderation status has been updated from pending.
      *
@@ -11418,6 +11624,12 @@ interface StarterGui extends BasePlayerGui {
      * @deprecated
      */
     readonly _nominal_StarterGui: unique symbol;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/StarterGui#InteractionMode)
+     */
+    InteractionMode: Enum.UIInteractionMode;
     /**
      * **Deprecated:** This property is deprecated. Use `LayerCollector.ResetOnSpawn` to control the resetting behavior for individual `LayerCollector` objects.
      *
@@ -17443,6 +17655,21 @@ interface CustomLog extends Instance {
     WriteAppend(this: CustomLog, append: string): void;
 }
 /**
+ * - **Tags**: NotCreatable, Service, NotReplicated
+ *
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/DataModelChangeLogService)
+ */
+interface DataModelChangeLogService extends Instance {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_DataModelChangeLogService: unique symbol;
+}
+/**
  * The DataModelMesh is an abstract class from which mesh classes descend.
  *
  * - **Tags**: NotCreatable, NotBrowsable
@@ -20004,6 +20231,19 @@ interface FaceControls extends Instance {
     UpperLipSuck: number;
 }
 /**
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/CustomFaceControls)
+ */
+interface CustomFaceControls extends FaceControls {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_CustomFaceControls: unique symbol;
+}
+/**
  * An abstract class from which the `Decal` and `Texture` classes inherit.
  *
  * - **Tags**: NotCreatable, NotBrowsable
@@ -20144,6 +20384,8 @@ interface Decal extends FaceInstance {
      */
     NormalMapContent: Content;
     /**
+     * Selects the texture resampling mode used for the decal's texture maps.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/Decal#ResampleMode)
@@ -25344,6 +25586,8 @@ interface BoxHandleAdornment extends HandleAdornment {
      */
     readonly _nominal_BoxHandleAdornment: unique symbol;
     /**
+     * Determines whether to render both faces of polygons in the adornment.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/BoxHandleAdornment#DoubleSided)
@@ -25381,6 +25625,8 @@ interface ConeHandleAdornment extends HandleAdornment {
      */
     readonly _nominal_ConeHandleAdornment: unique symbol;
     /**
+     * Determines whether to render both faces of polygons in the adornment.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ConeHandleAdornment#DoubleSided)
@@ -25442,6 +25688,8 @@ interface CylinderHandleAdornment extends HandleAdornment {
      */
     Angle: number;
     /**
+     * Determines whether to render both faces of polygons in the adornment.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/CylinderHandleAdornment#DoubleSided)
@@ -25495,6 +25743,8 @@ interface ImageHandleAdornment extends HandleAdornment {
      */
     readonly _nominal_ImageHandleAdornment: unique symbol;
     /**
+     * Determines whether to render both faces of polygons in the adornment.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ImageHandleAdornment#DoubleSided)
@@ -25571,6 +25821,8 @@ interface PyramidHandleAdornment extends HandleAdornment {
      */
     readonly _nominal_PyramidHandleAdornment: unique symbol;
     /**
+     * Determines whether to render both faces of polygons in the adornment.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PyramidHandleAdornment#DoubleSided)
@@ -25624,6 +25876,8 @@ interface SphereHandleAdornment extends HandleAdornment {
      */
     readonly _nominal_SphereHandleAdornment: unique symbol;
     /**
+     * Determines whether to render both faces of polygons in the adornment.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/SphereHandleAdornment#DoubleSided)
@@ -27408,6 +27662,8 @@ interface Humanoid extends Instance {
      */
     UseJumpPower: boolean;
     /**
+     * Whether an avatar collider applied by Avatar Settings does all of the character's colliding.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: Hidden
      *
@@ -27541,9 +27797,15 @@ interface Humanoid extends Instance {
      */
     GetBodyPartR15(this: Humanoid, part: Instance): Enum.BodyPartR15;
     /**
+     * Returns the `CanCollide` value that a part of this humanoid's character should have when the humanoid dies, under the character's Avatar Settings rules.
+     *
      * - **ThreadSafety**: Safe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/Humanoid#GetCanCollideOnDeath)
+     * @param this A special object that gives models the functionality of a character.
+     * @param part A part of the character.
+     * @param fallback The value to return when the Avatar Settings rules don't decide the part's death collision.
+     * @returns The part's `CanCollide` on death, or `fallback`.
      */
     GetCanCollideOnDeath(this: Humanoid, part: BasePart, fallback: boolean): boolean;
     /**
@@ -30155,6 +30417,12 @@ interface InputBinding extends Instance {
      * @param state The state value to apply; must match the parent action's `Type`.
      */
     Fire(this: InputBinding, state: unknown): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/InputBinding#Recalibrate)
+     */
+    Recalibrate(this: InputBinding): void;
 }
 /**
  * Collection of actions which holds related actions and defines how they interact with other contexts/actions.
@@ -32418,10 +32686,15 @@ interface LogService extends Instance {
      */
     Warn(this: LogService, message: string, context?: object): void;
     /**
+     * Returns the log history of another participant's client, or of the server, during a Team Test session.
+     *
      * - **ThreadSafety**: Unsafe
      * - **Tags**: Yields
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/LogService#GetLogHistoryAsync)
+     * @param this A service that allows you to read outputted text.
+     * @param user The `Player.User` of the Team Test participant whose log history to read. Pass `User.fromId(0)` to read the Team Test server's log history.
+     * @returns An array of tables, each containing `message` (string), `messageType` (`MessageType`), and `timestamp` (number, in seconds), in the same format as `LogService:GetLogHistory()`.
      */
     GetLogHistoryAsync(this: LogService, user: User): Array<unknown>;
     /**
@@ -33023,9 +33296,13 @@ interface MarketplaceService extends Instance {
      */
     PromptSubscriptionPurchase(this: MarketplaceService, user: Player, subscriptionId: string): void;
     /**
+     * Prompts a user to purchase a VIP server for the current experience.
+     *
      * - **ThreadSafety**: Unsafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/MarketplaceService#PromptVIPServerPurchase)
+     * @param this The service responsible for in-experience transactions.
+     * @param player The `Player` to be prompted to purchase a private server.
      */
     PromptVIPServerPurchase(this: MarketplaceService, player: Player): void;
     /**
@@ -34406,6 +34683,60 @@ interface PlayerMouse extends Mouse {
      * @deprecated
      */
     readonly _nominal_PlayerMouse: unique symbol;
+}
+/**
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationGenerator)
+ */
+interface NavigationGenerator extends Instance {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_NavigationGenerator: unique symbol;
+}
+/**
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationLink)
+ */
+interface NavigationLink extends Instance {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_NavigationLink: unique symbol;
+}
+/**
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationModifier)
+ */
+interface NavigationModifier extends Instance {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_NavigationModifier: unique symbol;
+}
+/**
+ * - **Tags**: NotCreatable, Service, NotReplicated
+ *
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationService)
+ */
+interface NavigationService extends Instance {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_NavigationService: unique symbol;
 }
 /**
  * The NetworkMarker is used to tell the client when the server has finished loading the world for the client.
@@ -39160,7 +39491,19 @@ interface ParticleEmitter extends Instance {
      */
     Acceleration: Vector3;
     /**
-     * Scales the light emitted from the emitter when `ParticleEmitter.LightInfluence` is 0.
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter#AlphaErosion)
+     */
+    AlphaErosion: NumberSequence;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter#BaseWarpStrength)
+     */
+    BaseWarpStrength: NumberSequence;
+    /**
+     * Scales the light emitted from the emitter when `ParticleEmitter.LightInfluence` is `0`.
      *
      * - **ThreadSafety**: ReadSafe
      *
@@ -39175,6 +39518,60 @@ interface ParticleEmitter extends Instance {
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter#Color)
      */
     Color: ColorSequence;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter#DetailContent)
+     */
+    DetailContent: Content;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter#DetailEnabled)
+     */
+    DetailEnabled: boolean;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter#DetailRotSpeed)
+     */
+    DetailRotSpeed: NumberRange;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter#DetailRotation)
+     */
+    DetailRotation: NumberRange;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter#DetailScrollSpeedX)
+     */
+    DetailScrollSpeedX: NumberSequence;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter#DetailScrollSpeedY)
+     */
+    DetailScrollSpeedY: NumberSequence;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter#DetailSize)
+     */
+    DetailSize: NumberSequence;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter#DetailSquash)
+     */
+    DetailSquash: NumberSequence;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter#DetailWarpStrength)
+     */
+    DetailWarpStrength: NumberSequence;
     /**
      * Determines the rate at which particles will lose half their speed through exponential decay.
      *
@@ -39224,7 +39621,7 @@ interface ParticleEmitter extends Instance {
      */
     FlipbookIncompatible: string;
     /**
-     * Determines the layout of the flipbook texture. Must be None, Grid2x2, Grid4x4, Grid8x8 or Custom.
+     * Determines the layout of the flipbook texture.
      *
      * - **ThreadSafety**: ReadSafe
      *
@@ -39232,7 +39629,7 @@ interface ParticleEmitter extends Instance {
      */
     FlipbookLayout: Enum.ParticleFlipbookLayout;
     /**
-     * Determines the type of the flipbook animation. Must be Loop, OneShot, PingPong, or Random.
+     * Determines the type of the flipbook animation.
      *
      * - **ThreadSafety**: ReadSafe
      *
@@ -39417,7 +39814,7 @@ interface ParticleEmitter extends Instance {
      */
     TextureContent: Content;
     /**
-     * Value between 0 and 1 that controls the speed of the particle effect.
+     * Value between `0` and `1` that controls the speed of the particle effect.
      *
      * - **ThreadSafety**: ReadSafe
      *
@@ -39453,6 +39850,54 @@ interface ParticleEmitter extends Instance {
      * @deprecated SpreadAngle
      */
     VelocitySpread: number;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter#WarpContent)
+     */
+    WarpContent: Content;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter#WarpEnabled)
+     */
+    WarpEnabled: boolean;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter#WarpRotSpeed)
+     */
+    WarpRotSpeed: NumberRange;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter#WarpRotation)
+     */
+    WarpRotation: NumberRange;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter#WarpScrollSpeedX)
+     */
+    WarpScrollSpeedX: NumberSequence;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter#WarpScrollSpeedY)
+     */
+    WarpScrollSpeedY: NumberSequence;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter#WarpSize)
+     */
+    WarpSize: NumberSequence;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter#WarpSquash)
+     */
+    WarpSquash: NumberSequence;
     /**
      * Whether emitted particles follow the `Workspace.GlobalWind` vector.
      *
@@ -39504,6 +39949,8 @@ interface ParticleEmitter extends Instance {
     readonly OnEmitRequested: RBXScriptSignal<(particleCount: number) => void>;
 }
 /**
+ * A special object that emits customizable 2D particles from a `GuiObject`.
+ *
  * - **Tags**: NotBrowsable
  *
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D)
@@ -39518,6 +39965,8 @@ interface ParticleEmitter2D extends Instance {
      */
     readonly _nominal_ParticleEmitter2D: unique symbol;
     /**
+     * Determines the canvas-axis acceleration of all active particles, measured in offset units per second squared.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Acceleration)
@@ -39525,17 +39974,37 @@ interface ParticleEmitter2D extends Instance {
     Acceleration: Vector2;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotBrowsable
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#AlphaErosion)
+     */
+    AlphaErosion: NumberSequence;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotBrowsable
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#BaseWarpStrength)
+     */
+    BaseWarpStrength: NumberSequence;
+    /**
+     * Determines the blending of particle colors with the colors behind them.
+     *
+     * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Blend)
      */
     Blend: number;
     /**
+     * Scales the brightness of all active particles.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Brightness)
      */
     Brightness: number;
     /**
+     * Determines the color of all active particles over their individual lifetimes.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Color)
@@ -39543,155 +40012,270 @@ interface ParticleEmitter2D extends Instance {
     Color: ColorSequence;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotBrowsable
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#DetailContent)
+     */
+    DetailContent: Content;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotBrowsable
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#DetailEnabled)
+     */
+    DetailEnabled: boolean;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotBrowsable
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#DetailRotSpeed)
+     */
+    DetailRotSpeed: NumberRange;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotBrowsable
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#DetailRotation)
+     */
+    DetailRotation: NumberRange;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotBrowsable
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#DetailScrollSpeedX)
+     */
+    DetailScrollSpeedX: NumberSequence;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotBrowsable
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#DetailScrollSpeedY)
+     */
+    DetailScrollSpeedY: NumberSequence;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotBrowsable
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#DetailSize)
+     */
+    DetailSize: NumberSequence;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotBrowsable
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#DetailSquash)
+     */
+    DetailSquash: NumberSequence;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotBrowsable
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#DetailWarpStrength)
+     */
+    DetailWarpStrength: NumberSequence;
+    /**
+     * Determines the rate at which particles will lose half their speed through exponential decay.
+     *
+     * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Drag)
      */
     Drag: number;
     /**
+     * Determines the canvas-space angle, in degrees, that particles are emitted towards.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#EmissionAngle)
      */
     EmissionAngle: number;
     /**
+     * Determines whether particles emit from a single point or from the bounds of the parent `GuiObject`.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#EmissionMode)
      */
     EmissionMode: Enum.ParticleEmitter2DEmissionMode;
     /**
+     * Determines the scalar translation of the particle emission region from the center of the parent `GuiObject`.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#EmissionOffset)
      */
     EmissionOffset: Vector2;
     /**
+     * Determines the size of the particle emission region, in addition to the `GuiObject` parent's bounds.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#EmissionSpread)
      */
     EmissionSpread: Vector2;
     /**
+     * Determines if particles emit from the emitter.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Enabled)
      */
     Enabled: boolean;
     /**
+     * Determines whether the flipbook frames are blended between.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#FlipbookBlendFrames)
      */
     FlipbookBlendFrames: boolean;
     /**
+     * Determines how fast the flipbook texture animates in frames per second.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#FlipbookFramerate)
      */
     FlipbookFramerate: NumberRange;
     /**
+     * Determines the layout of the flipbook texture.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#FlipbookLayout)
      */
     FlipbookLayout: Enum.ParticleFlipbookLayout;
     /**
+     * Determines the type of the flipbook animation.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#FlipbookMode)
      */
     FlipbookMode: Enum.ParticleFlipbookMode;
     /**
+     * Defines the number of horizontal frames in a custom flipbook layout.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#FlipbookSizeX)
      */
     FlipbookSizeX: number;
     /**
+     * Defines the number of vertical frames in a custom flipbook layout.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#FlipbookSizeY)
      */
     FlipbookSizeY: number;
     /**
+     * Determines whether the animation starts at a random frame chosen per particle instead of always starting at frame zero.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#FlipbookStartRandom)
      */
     FlipbookStartRandom: boolean;
     /**
+     * Defines a random range of ages for newly emitted particles.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Lifetime)
      */
     Lifetime: NumberRange;
     /**
+     * Determines how much particles are influenced by environmental light. Has no effect on emitters that render on top of the UI.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#LightInfluence)
      */
     LightInfluence: number;
     /**
+     * Determines whether the particles rigidly move with the `GuiObject` they're being emitted from.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#LockedToParent)
      */
     LockedToParent: boolean;
     /**
+     * Determines the number of particles emitted per second.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Rate)
      */
     Rate: number;
     /**
+     * Determines the range of angular speeds of emitted particles, measured in degrees per second.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#RotSpeed)
      */
     RotSpeed: NumberRange;
     /**
+     * Determines the range of rotations in degrees for newly emitted particles.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Rotation)
      */
     Rotation: NumberRange;
     /**
+     * Determines the half-size, in offset units, over individual particles' lifetimes.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Size)
      */
     Size: NumberSequence;
     /**
+     * Determines a random range of velocities (minimum to maximum) at which new particles will emit, measured in offset units per second.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Speed)
      */
     Speed: NumberRange;
     /**
+     * Determines the angle, in degrees, over which particles may be randomly emitted around `ParticleEmitter2D.EmissionAngle`.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#SpreadAngle)
      */
     SpreadAngle: number;
     /**
+     * Allows for non-uniform scaling of particles, curve-controlled over their lifetime.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Squash)
      */
     Squash: NumberSequence;
     /**
+     * The image rendered on particles. Supports [asset URIs](../../../projects/assets/index.md#asset-uris).
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#TextureContent)
      */
     TextureContent: Content;
     /**
+     * Value between `0` and `1` that controls the speed of the particle effect.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#TimeScale)
      */
     TimeScale: number;
     /**
+     * Determines the transparency of particles over their individual lifetimes.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Transparency)
@@ -39699,20 +40283,85 @@ interface ParticleEmitter2D extends Instance {
     Transparency: NumberSequence;
     /**
      * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotBrowsable
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#WarpContent)
+     */
+    WarpContent: Content;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotBrowsable
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#WarpEnabled)
+     */
+    WarpEnabled: boolean;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotBrowsable
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#WarpRotSpeed)
+     */
+    WarpRotSpeed: NumberRange;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotBrowsable
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#WarpRotation)
+     */
+    WarpRotation: NumberRange;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotBrowsable
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#WarpScrollSpeedX)
+     */
+    WarpScrollSpeedX: NumberSequence;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotBrowsable
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#WarpScrollSpeedY)
+     */
+    WarpScrollSpeedY: NumberSequence;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotBrowsable
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#WarpSize)
+     */
+    WarpSize: NumberSequence;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotBrowsable
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#WarpSquash)
+     */
+    WarpSquash: NumberSequence;
+    /**
+     * Determines the render order of particles relative to other `ParticleEmitter2D` objects on the same parent `GuiObject`.
+     *
+     * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#ZIndex)
      */
     ZIndex: number;
     /**
+     * Clears all particles that have been emitted.
+     *
      * - **ThreadSafety**: Unsafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Clear)
+     * @param this A special object that emits customizable 2D particles from a `GuiObject`.
      */
     Clear(this: ParticleEmitter2D): void;
     /**
+     * Emits a given number of particles.
+     *
      * - **ThreadSafety**: Unsafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D#Emit)
+     * @param this A special object that emits customizable 2D particles from a `GuiObject`.
+     * @param particleCount The number of particles to emit.
      */
     Emit(this: ParticleEmitter2D, particleCount?: number): void;
 }
@@ -40357,6 +41006,8 @@ interface PlaceAssetIdsService extends Instance {
     readonly _nominal_PlaceAssetIdsService: unique symbol;
 }
 /**
+ * A service that reads and sets temporary rollout settings that stage engine behavior changes in a place.
+ *
  * - **Tags**: NotCreatable, Service, NotReplicated
  *
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings)
@@ -40371,21 +41022,35 @@ interface PlaceSettings extends Instance {
      */
     readonly _nominal_PlaceSettings: unique symbol;
     /**
+     * Returns the names of the rollout settings that can currently be read and set.
+     *
      * - **ThreadSafety**: Unsafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetActiveRollouts)
+     * @param this A service that reads and sets temporary rollout settings that stage engine behavior changes in a place.
+     * @returns An array of rollout setting names. Pass any of these names to `PlaceSettings:GetRolloutState()` or `PlaceSettings:SetRolloutState()`.
      */
     GetActiveRollouts(this: PlaceSettings): Array<unknown>;
     /**
+     * Returns the current value of the named rollout setting.
+     *
      * - **ThreadSafety**: Unsafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetRolloutState)
+     * @param this A service that reads and sets temporary rollout settings that stage engine behavior changes in a place.
+     * @param rolloutName The name of the rollout setting, as returned by `PlaceSettings:GetActiveRollouts()`.
+     * @returns The stored value of the setting, typically an `EnumItem`.
      */
     GetRolloutState(this: PlaceSettings, rolloutName: string): unknown;
     /**
+     * Sets the value of the named rollout setting.
+     *
      * - **ThreadSafety**: Unsafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetRolloutState)
+     * @param this A service that reads and sets temporary rollout settings that stage engine behavior changes in a place.
+     * @param rolloutName The name of the rollout setting, as returned by `PlaceSettings:GetActiveRollouts()`.
+     * @param state The new value, which must be the same type as the setting's current value.
      */
     SetRolloutState(this: PlaceSettings, rolloutName: string, state: unknown): void;
 }
@@ -42920,6 +43585,48 @@ interface PublishService extends Instance {
     readonly _nominal_PublishService: unique symbol;
 }
 /**
+ * - **Tags**: NotCreatable, NotReplicated
+ *
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/QueueMessage)
+ */
+interface QueueMessage extends Instance {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_QueueMessage: unique symbol;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/QueueMessage#Id)
+     */
+    readonly Id: string;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/QueueMessage#Key)
+     */
+    readonly Key: string;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/QueueMessage#PublishedAt)
+     */
+    readonly PublishedAt: number;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/QueueMessage#GetValue)
+     */
+    GetValue(this: QueueMessage): unknown;
+}
+/**
  * - **Tags**: NotCreatable, Service, NotReplicated
  *
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/QueueService)
@@ -44489,6 +45196,21 @@ interface ScriptDebuggerService extends Instance {
     readonly _nominal_ScriptDebuggerService: unique symbol;
 }
 /**
+ * - **Tags**: NotCreatable, Service, NotReplicated
+ *
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ScriptDiagnosticsService)
+ */
+interface ScriptDiagnosticsService extends Instance {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_ScriptDiagnosticsService: unique symbol;
+}
+/**
  * A service that captures sampling-based profiles of Luau script execution on the server or on a client.
  *
  * - **Tags**: NotCreatable, Service
@@ -45857,6 +46579,8 @@ interface Smoke extends Instance {
     TimeScale: number;
 }
 /**
+ * A service that converts a place's legacy smooth terrain voxels into the newer signed-distance-field (SDF) representation.
+ *
  * - **Tags**: NotCreatable, Service, NotReplicated
  *
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/SmoothVoxelsUpgraderService)
@@ -45922,11 +46646,14 @@ interface SocialService extends Instance {
      * Prompts the given `Player` with the phone book.
      *
      * - **ThreadSafety**: Unsafe
+     * - **Tags**:
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/SocialService#PromptPhoneBook)
      * @param this Facilitates social functions that impact relationships made on the Roblox platform.
      * @param player The player to prompt with the phone book.
      * @param tag String to help differentiate between various phone book "entry points" or similar. For example, you can pass a string defining what region of an experience the calling player's character is currently in.
+     *
+     * @deprecated
      */
     PromptPhoneBook(this: SocialService, player: Player, tag: string): void;
     /**
@@ -45949,6 +46676,8 @@ interface SocialService extends Instance {
      * @param this Facilitates social functions that impact relationships made on the Roblox platform.
      * @param player The `Player` instance of the player potentially sending a call invite.
      * @returns Whether the specified player can send a call invite.
+     *
+     * @deprecated
      */
     CanSendCallInviteAsync(this: SocialService, player: Player): boolean;
     /**
@@ -46087,8 +46816,11 @@ interface SocialService extends Instance {
      * Fires when a player's call invite state changes.
      *
      * - **ThreadSafety**: Unsafe
+     * - **Tags**:
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/SocialService#CallInviteStateChanged)
+     *
+     * @deprecated
      */
     readonly CallInviteStateChanged: RBXScriptSignal<(player: Player, inviteState: Enum.InviteState) => void>;
     /**
@@ -46103,8 +46835,11 @@ interface SocialService extends Instance {
      * Fires when a player closes the phone book prompt.
      *
      * - **ThreadSafety**: Unsafe
+     * - **Tags**:
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/SocialService#PhoneBookPromptClosed)
+     *
+     * @deprecated
      */
     readonly PhoneBookPromptClosed: RBXScriptSignal<(player: Player) => void>;
     /**
@@ -46119,11 +46854,14 @@ interface SocialService extends Instance {
      * Callback for when a call is placed from the phone book.
      *
      * - **ThreadSafety**: Unsafe
+     * - **Tags**:
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/SocialService#OnCallInviteInvoked)
      * @param tag String to help differentiate between various phone book entry points.
      * @param callParticipantIds Array containing all of the players involved in the call. The caller will always be the first player in the array.
      * @returns Table including the `PlaceId` and `ReservedServerAccessCode` keys whose values are the `DataModel.PlaceId` and the server access code returned by `TeleportService:ReserveServerAsync()`, respectively.
+     *
+     * @deprecated
      */
     OnCallInviteInvoked: ((tag: string, callParticipantIds: Array<unknown>) => Instance) | undefined;
 }
@@ -47242,7 +47980,7 @@ interface StandardQueue extends Instance {
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/StandardQueue#PublishAsync)
      */
-    PublishAsync(this: StandardQueue, data: unknown, messageKey?: string): void;
+    PublishAsync(this: StandardQueue, messageValue: unknown, messageKey?: string): void;
     /**
      * - **ThreadSafety**: Unsafe
      * - **Tags**: Yields
@@ -47520,6 +48258,18 @@ interface StarterPlayer extends Instance {
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/StarterPlayer#UserEmotesEnabled)
      */
     UserEmotesEnabled: boolean;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/StarterPlayer#GetLoadCharacterLayeredClothing)
+     */
+    GetLoadCharacterLayeredClothing(this: StarterPlayer): Enum.LoadCharacterLayeredClothing;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/StarterPlayer#SetLoadCharacterLayeredClothing)
+     */
+    SetLoadCharacterLayeredClothing(this: StarterPlayer, mode: CastsToEnum<Enum.LoadCharacterLayeredClothing>): void;
 }
 /**
  * A container for objects to be copied to a Player's PlayerScripts when they join a game.
@@ -48585,7 +49335,7 @@ interface StyleQuery extends Instance {
      */
     GetCondition(this: StyleQuery, name: string): unknown;
     /**
-     * Returns a dictionary of key-value pairs describing the conditoins set on the `StyleQuery`.
+     * Returns a dictionary of key-value pairs describing the conditions set on the `StyleQuery`.
      *
      * - **ThreadSafety**: Unsafe
      *
@@ -48979,6 +49729,8 @@ interface TeleportOptions extends Instance {
      */
     readonly _nominal_TeleportOptions: unique symbol;
     /**
+     * Guarantees the teleport destination will be a public server, preventing a player from automatically being placed in their private (VIP) server.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TeleportOptions#ForcePublicServer)
@@ -49284,7 +50036,7 @@ interface TeleportService extends Instance {
      * @param placeId The place ID the player(s) should be teleported to.
      * @param players An array of the player(s) to teleport.
      * @param teleportOptions An optional `TeleportOptions` object containing additional arguments to the `TeleportService:TeleportAsync()` call. If this is not passed, no result will be returned.
-     * @returns If a `TeleportOptions` parameter is passed, this will be a `TeleportAsyncResult` object that provides information about the final teleport destination.
+     * @returns If a `TeleportOptions` parameter is passed with a VIP or reserved server destination, this will be a `TeleportAsyncResult` object that provides information about the final teleport destination.
      */
     TeleportAsync(this: TeleportService, placeId: number, players: ReadonlyArray<Player>, options?: TeleportOptions): TeleportAsyncResult;
     /**
@@ -49501,7 +50253,7 @@ interface TestCoordinatorService extends Instance {
     BarrierAsync(this: TestCoordinatorService, name: string, participantIds: Array<unknown>): void;
 }
 /**
- * A service used by Roblox to run controlled tests of the engine. It is available for developers to use, to a limited degree.
+ * Registers and runs automated tests written in Luau while playtesting your experience.
  *
  * - **Tags**: Service
  *
@@ -49517,22 +50269,20 @@ interface TestService extends Instance {
      */
     readonly _nominal_TestService: unique symbol;
     /**
-     * If set to `true`, the game will start running when the service's `TestService:RunAsync()` method is called.
-     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestService#AutoRuns)
      */
     AutoRuns: boolean;
     /**
-     * A description of the test being executed.
-     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestService#Description)
      */
     Description: string;
     /**
+     * Whether tests can be registered and run in the current session.
+     *
      * - **ThreadSafety**: Unsafe
      * - **Tags**: NotReplicated
      *
@@ -49540,8 +50290,6 @@ interface TestService extends Instance {
      */
     readonly Enabled: boolean;
     /**
-     * Measures how many errors have been recorded in the test session.
-     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -49549,18 +50297,12 @@ interface TestService extends Instance {
      */
     readonly ErrorCount: number;
     /**
-     * When set to `true`, `TestService` will be executed when using the **Run** action in Roblox Studio.
-     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestService#ExecuteWithStudioRun)
      */
     ExecuteWithStudioRun: boolean;
     /**
-     * **Deprecated:** This has been deprecated and directly renamed to `ThrottlePhysicsToRealtime` to better reflect its practical use.
-     *
-     * Sets whether or not the physics engine should be throttled to 30 FPS while the test is being ran.
-     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -49570,40 +50312,30 @@ interface TestService extends Instance {
      */
     Is30FpsThrottleEnabled: boolean;
     /**
-     * Sets whether or not the physics environment should be throttled while running this test.
-     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestService#IsPhysicsEnvironmentalThrottled)
      */
     IsPhysicsEnvironmentalThrottled: boolean;
     /**
-     * Sets whether or not physics objects will be allowed to fall asleep while the test simulation is running.
-     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestService#IsSleepAllowed)
      */
     IsSleepAllowed: boolean;
     /**
-     * The number of players expected in this test, if any.
-     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestService#NumberOfPlayers)
      */
     NumberOfPlayers: number;
     /**
-     * Sets a specific amount of additional latency experienced by players during the test session.
-     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestService#SimulateSecondsLag)
      */
     SimulateSecondsLag: number;
     /**
-     * Measures how many test calls have been recorded in the test session.
-     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -49611,24 +50343,18 @@ interface TestService extends Instance {
      */
     readonly TestCount: number;
     /**
-     * Sets whether the test should be throttled to simulate time according to real world time or as fast as possible.
-     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestService#ThrottlePhysicsToRealtime)
      */
     ThrottlePhysicsToRealtime: boolean;
     /**
-     * The maximum amount of time that tests are allowed to run for.
-     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestService#Timeout)
      */
     Timeout: number;
     /**
-     * Measures how many warning calls have been recorded in the test session.
-     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -49636,61 +50362,33 @@ interface TestService extends Instance {
      */
     readonly WarnCount: number;
     /**
-     * Prints result of a condition to the output.
-     *
      * - **ThreadSafety**: Unsafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestService#Check)
-     * @param this A service used by Roblox to run controlled tests of the engine. It is available for developers to use, to a limited degree.
-     * @param condition The boolean expression to evaluate as the test assertion.
-     * @param description A label that identifies this check in the test output.
-     * @param source The script instance that invoked the check, used for output attribution. Defaults to `nil`.
-     * @param line The line number in the source script where the check was called. Defaults to `0`.
      */
     Check(this: TestService, condition: boolean, description: string, source?: Instance, line?: number): void;
     /**
-     * Prints `Test checkpoint:` followed by a string to the output in blue text.
-     *
      * - **ThreadSafety**: Unsafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestService#Checkpoint)
-     * @param this A service used by Roblox to run controlled tests of the engine. It is available for developers to use, to a limited degree.
-     * @param text The message to print alongside the checkpoint label.
-     * @param source The script instance that invoked the checkpoint, used for output attribution. Defaults to `nil`.
-     * @param line The line number in the source script where the checkpoint was called. Defaults to `0`.
      */
     Checkpoint(this: TestService, text: string, source?: Instance, line?: number): void;
     /**
-     * Prints `Testing Done` to the output in blue text.
-     *
      * - **ThreadSafety**: Unsafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestService#Done)
-     * @param this A service used by Roblox to run controlled tests of the engine. It is available for developers to use, to a limited degree.
      */
     Done(this: TestService): void;
     /**
-     * Prints a red error message to the output, prefixed by `TestService:`.
-     *
      * - **ThreadSafety**: Unsafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestService#Error)
-     * @param this A service used by Roblox to run controlled tests of the engine. It is available for developers to use, to a limited degree.
-     * @param description The error message text to display.
-     * @param source The script instance that raised the error, used for output attribution. Defaults to `nil`.
-     * @param line The line number in the source script where the error was raised. Defaults to `0`.
      */
     Error(this: TestService, description: string, source?: Instance, line?: number): void;
     /**
-     * Indicates a fatal error in a `TestService` run.
-     *
      * - **ThreadSafety**: Unsafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestService#Fail)
-     * @param this A service used by Roblox to run controlled tests of the engine. It is available for developers to use, to a limited degree.
-     * @param description The failure message text to display.
-     * @param source The script instance where the failure occurred, used for output attribution. Defaults to `nil`.
-     * @param line The line number in the source script where the failure was triggered. Defaults to `0`.
      */
     Fail(this: TestService, description: string, source?: Instance, line?: number): void;
     /**
@@ -49706,33 +50404,44 @@ interface TestService extends Instance {
      */
     GetTestControls(this: TestService, providerName: string): object;
     /**
+     * Returns every registered test.
+     *
      * - **ThreadSafety**: Unsafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestService#ListTests)
+     * @param this Registers and runs automated tests written in Luau while playtesting your experience.
+     * @returns An array of `TestCase` objects in the order they were registered.
      */
     ListTests(this: TestService): Array<unknown>;
     /**
-     * Prints `TestService:` followed by a string to the output in blue text.
-     *
      * - **ThreadSafety**: Unsafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestService#Message)
-     * @param this A service used by Roblox to run controlled tests of the engine. It is available for developers to use, to a limited degree.
-     * @param text The message to print to the output.
-     * @param source The script instance that sent the message, used for output attribution. Defaults to `nil`.
-     * @param line The line number in the source script where the message was sent. Defaults to `0`.
      */
     Message(this: TestService, text: string, source?: Instance, line?: number): void;
     /**
+     * Creates a named group of tests that share tags and a timeout.
+     *
      * - **ThreadSafety**: Unsafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestService#RegisterSuite)
+     * @param this Registers and runs automated tests written in Luau while playtesting your experience.
+     * @param suiteName The name of the suite. Must not be empty.
+     * @param options Optional settings for the suite: `Tags` (an array of strings) and `TimeoutSec` (a number of seconds).
+     * @returns The `TestSuite`, which you use to register tests in it.
      */
     RegisterSuite(this: TestService, suiteName: string, options?: object): TestSuite;
     /**
+     * Registers a test so `RunTestsAsync()` can run it.
+     *
      * - **ThreadSafety**: Unsafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestService#RegisterTest)
+     * @param this Registers and runs automated tests written in Luau while playtesting your experience.
+     * @param testName The name of the test. Must not be empty.
+     * @param callback The function that runs the test. It receives the test's `TestCase` and a `TestExecutionContext`.
+     * @param options Optional settings for the test: `Tags` (an array of strings) and `TimeoutSec` (a number of seconds).
+     * @returns The `TestCase` for the registered test.
      */
     RegisterTest(this: TestService, testName: string, callback: Callback, options?: object): TestCase;
     /**
@@ -49745,16 +50454,9 @@ interface TestService extends Instance {
      */
     RegisterTestLegacy(this: TestService, testOptions: object): TestCase;
     /**
-     * Prints whether a condition is true along with a description string.
-     *
      * - **ThreadSafety**: Unsafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestService#Require)
-     * @param this A service used by Roblox to run controlled tests of the engine. It is available for developers to use, to a limited degree.
-     * @param condition The boolean expression to evaluate as a required assertion.
-     * @param description A label that identifies this requirement in the test output.
-     * @param source The script instance that invoked the requirement, used for output attribution. Defaults to `nil`.
-     * @param line The line number in the source script where the requirement was called. Defaults to `0`.
      */
     Require(this: TestService, condition: boolean, description: string, source?: Instance, line?: number): void;
     /**
@@ -49764,19 +50466,18 @@ interface TestService extends Instance {
      */
     ResetTestControl(this: TestService, providerName: string, controlName: string): void;
     /**
+     * Removes every registered test and suite.
+     *
      * - **ThreadSafety**: Unsafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestService#ResetTestRegistry)
+     * @param this Registers and runs automated tests written in Luau while playtesting your experience.
      */
     ResetTestRegistry(this: TestService): void;
     /**
-     * Returns a dictionary of per-scope physics simulation timings for performance testing.
-     *
      * - **ThreadSafety**: Unsafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestService#ScopeTime)
-     * @param this A service used by Roblox to run controlled tests of the engine. It is available for developers to use, to a limited degree.
-     * @returns A dictionary mapping physics simulation scopes to their measured step times.
      */
     ScopeTime(this: TestService): object;
     /**
@@ -49822,16 +50523,9 @@ interface TestService extends Instance {
      */
     TakeSnapshot(this: TestService, snapshotname: string, source?: Instance): void;
     /**
-     * Prints if a condition is `true`, otherwise prints a warning.
-     *
      * - **ThreadSafety**: Unsafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestService#Warn)
-     * @param this A service used by Roblox to run controlled tests of the engine. It is available for developers to use, to a limited degree.
-     * @param condition The boolean expression to evaluate as the warning assertion.
-     * @param description A label that identifies this warning check in the test output.
-     * @param source The script instance that invoked the warning, used for output attribution. Defaults to `nil`.
-     * @param line The line number in the source script where the warning was called. Defaults to `0`.
      */
     Warn(this: TestService, condition: boolean, description: string, source?: Instance, line?: number): void;
     /**
@@ -49841,14 +50535,9 @@ interface TestService extends Instance {
      */
     getTestSessionProviderStats(this: TestService, providerName: string): object;
     /**
-     * Returns whether the named feature identified by `name` is currently enabled.
-     *
      * - **ThreadSafety**: Unsafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestService#isFeatureEnabled)
-     * @param this A service used by Roblox to run controlled tests of the engine. It is available for developers to use, to a limited degree.
-     * @param name The name of the feature to query.
-     * @returns `true` if the named feature resolves to `true`, `false` otherwise.
      */
     isFeatureEnabled(this: TestService, name: string): boolean;
     /**
@@ -49873,10 +50562,15 @@ interface TestService extends Instance {
      */
     RequestValidationAsync(this: TestService, module: string, artifactName: string, options: unknown): unknown;
     /**
+     * Runs the registered tests one at a time and yields until they finish.
+     *
      * - **ThreadSafety**: Unsafe
      * - **Tags**: Yields
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestService#RunTestsAsync)
+     * @param this Registers and runs automated tests written in Luau while playtesting your experience.
+     * @param filter Optional fields that select which tests run: `TestId`, `Suite`, `NamePattern`, and `IncludeTags`. Omit it to run every registered test.
+     * @returns A `TestRunResult` with the outcome of the run and of each test.
      */
     RunTestsAsync(this: TestService, filter?: object): TestRunResult;
     /**
@@ -49908,22 +50602,20 @@ interface TestService extends Instance {
      */
     StopVideoCaptureAsync(this: TestService): unknown;
     /**
-     * Fires when the server should collect a conditional test result.
-     *
      * - **ThreadSafety**: Unsafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestService#ServerCollectConditionalResult)
      */
     readonly ServerCollectConditionalResult: RBXScriptSignal<(condition: boolean, text: string, script: Instance, line: number) => void>;
     /**
-     * Fires when the server should collect a test result.
-     *
      * - **ThreadSafety**: Unsafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestService#ServerCollectResult)
      */
     readonly ServerCollectResult: RBXScriptSignal<(text: string, script: Instance, line: number) => void>;
     /**
+     * Fires after tests or suites are registered or the registry is reset.
+     *
      * - **ThreadSafety**: Unsafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestService#TestRegistryChanged)
@@ -50085,6 +50777,14 @@ interface TextChatCommand extends Instance {
      */
     AutocompleteVisible: boolean;
     /**
+     * Whether a match is also sent as a chat message.
+     *
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TextChatCommand#DeliverMessage)
+     */
+    DeliverMessage: boolean;
+    /**
      * Determines whether the `TextChatCommand` is enabled.
      *
      * - **ThreadSafety**: ReadSafe
@@ -50092,6 +50792,14 @@ interface TextChatCommand extends Instance {
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TextChatCommand#Enabled)
      */
     Enabled: boolean;
+    /**
+     * How a message is compared to this command's aliases.
+     *
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TextChatCommand#MatchMode)
+     */
+    MatchMode: Enum.TextChatCommandMatchMode;
     /**
      * A primary alias used to trigger the `TextChatCommand`.
      *
@@ -53828,7 +54536,7 @@ interface UserInputService extends Instance {
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/UserInputService#CreateVirtualInput)
      * @param this `UserInputService` is primarily used to detect the input types available on a user's device, as well as detect input events.
-     * @param target Optional. This parameter is in development and is not available yet; passing a non-`nil` `target` currently throws an error. The window to send input to instead of the main viewport, such as a `DockWidgetPluginGui`. Must be a `LayerCollector` in the same `DataModel`. If `nil`, input goes to the main viewport.
+     * @param target Optional. The window to send input to instead of the main viewport, such as a `DockWidgetPluginGui`. Must be a `LayerCollector` in the same `DataModel`. If `nil`, input goes to the main viewport.
      * @returns A new `VirtualInput` object, or `nil` if the feature is not available.
      */
     CreateVirtualInput(this: UserInputService, target?: Instance): RBXObject;
@@ -55098,9 +55806,9 @@ interface ValueCurve extends Instance {
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ValueCurve#InsertKeyValue)
      * @param this A sorted list of time-value pairs that define a curve. Used to animate any type of value.
-     * @param time Time at which to insert the new `ValueCurveKey`. - type: number
-     * @param value Value of the inserted `ValueCurveKey`. - type: any
-     * @param Interpolation Interpolation mode of the inserted `ValueCurveKey`. - type: KeyInterpolationMode
+     * @param time Time at which to insert the new `ValueCurveKey`.
+     * @param value Value of the inserted `ValueCurveKey`.
+     * @param Interpolation Interpolation mode of the inserted `ValueCurveKey`.
      * @returns (see description)
      */
     InsertKeyValue(this: ValueCurve, time: number, value: unknown, keyInterpolationMode?: CastsToEnum<Enum.KeyInterpolationMode>): Array<unknown>;
@@ -56461,6 +57169,8 @@ interface TerrainWriteOperation extends RBXObject {
     GetBlock(this: TerrainWriteOperation): object;
 }
 /**
+ * A registered test, used inside its callback to check values.
+ *
  * - **Tags**: NotCreatable, NotReplicated
  *
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestCase)
@@ -56475,6 +57185,8 @@ interface TestCase extends RBXObject {
      */
     readonly _nominal_TestCase: unique symbol;
     /**
+     * The name of the suite the test belongs to.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -56482,6 +57194,8 @@ interface TestCase extends RBXObject {
      */
     readonly SuiteName: string;
     /**
+     * A string that uniquely identifies the test.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -56489,6 +57203,8 @@ interface TestCase extends RBXObject {
      */
     readonly TestId: string;
     /**
+     * The name the test was registered with.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -56496,6 +57212,8 @@ interface TestCase extends RBXObject {
      */
     readonly TestName: string;
     /**
+     * How many seconds the test can run before it times out.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -56515,10 +57233,16 @@ interface TestCase extends RBXObject {
      */
     AssertLegacy(this: TestCase, condition: boolean, message?: string, source?: Instance, line?: number): void;
     /**
+     * Records a failure if a value isn't equal to the expected value, and lets the test continue.
+     *
      * - **ThreadSafety**: Unsafe
      * - **Tags**: CustomLuaState
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestCase#Check)
+     * @param this A registered test, used inside its callback to check values.
+     * @param actualValue The value your code produced.
+     * @param expectedValue The value you expect.
+     * @param message Optional text that describes the check, shown when it fails.
      */
     Check(this: TestCase, actualValue: unknown, expectedValue: unknown, message?: string): void;
     /**
@@ -56528,9 +57252,13 @@ interface TestCase extends RBXObject {
      */
     EndTest(this: TestCase, message?: string, source?: Instance, line?: number): void;
     /**
+     * Returns the test's tags.
+     *
      * - **ThreadSafety**: Unsafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestCase#GetTestTags)
+     * @param this A registered test, used inside its callback to check values.
+     * @returns An array of strings.
      */
     GetTestTags(this: TestCase): Array<unknown>;
     /**
@@ -56540,10 +57268,16 @@ interface TestCase extends RBXObject {
      */
     Message(this: TestCase, text: string, source?: Instance, line?: number): void;
     /**
+     * Records a failure and stops the test if a value isn't equal to the expected value.
+     *
      * - **ThreadSafety**: Unsafe
      * - **Tags**: CustomLuaState
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestCase#Require)
+     * @param this A registered test, used inside its callback to check values.
+     * @param actualValue The value your code produced.
+     * @param expectedValue The value you expect.
+     * @param message Optional text that describes the check, shown when it fails.
      */
     Require(this: TestCase, actualValue: unknown, expectedValue: unknown, message?: string): void;
     /**
@@ -56554,6 +57288,8 @@ interface TestCase extends RBXObject {
     RequireLegacy(this: TestCase, condition: boolean, message?: string, source?: Instance, line?: number): void;
 }
 /**
+ * Passed to a running test's callback to control how the test runs.
+ *
  * - **Tags**: NotCreatable, NotReplicated
  *
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestExecutionContext)
@@ -56568,13 +57304,19 @@ interface TestExecutionContext extends RBXObject {
      */
     readonly _nominal_TestExecutionContext: unique symbol;
     /**
+     * Stops the running test and records it as skipped.
+     *
      * - **ThreadSafety**: Unsafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestExecutionContext#Skip)
+     * @param this Passed to a running test's callback to control how the test runs.
+     * @param reason Optional text explaining why the test was skipped.
      */
     Skip(this: TestExecutionContext, reason?: string): void;
 }
 /**
+ * Details of one failed check in a test.
+ *
  * - **Tags**: NotCreatable, NotReplicated
  *
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestFailure)
@@ -56589,6 +57331,8 @@ interface TestFailure extends RBXObject {
      */
     readonly _nominal_TestFailure: unique symbol;
     /**
+     * The line the failed check was called on.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -56596,6 +57340,8 @@ interface TestFailure extends RBXObject {
      */
     readonly Line: number;
     /**
+     * The kind of comparison that failed.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -56603,6 +57349,8 @@ interface TestFailure extends RBXObject {
      */
     readonly Matcher: string;
     /**
+     * The message describing the failed check.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -56610,6 +57358,8 @@ interface TestFailure extends RBXObject {
      */
     readonly Message: string;
     /**
+     * Reserved for future use; currently always empty.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -56617,25 +57367,39 @@ interface TestFailure extends RBXObject {
      */
     readonly StackTrace: string;
     /**
+     * Returns the value the check received.
+     *
      * - **ThreadSafety**: Unsafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestFailure#GetActual)
+     * @param this Details of one failed check in a test.
+     * @returns The `actualValue` passed to the failed check.
      */
     GetActual(this: TestFailure): unknown;
     /**
+     * Returns the value the check expected.
+     *
      * - **ThreadSafety**: Unsafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestFailure#GetExpected)
+     * @param this Details of one failed check in a test.
+     * @returns The `expectedValue` passed to the failed check.
      */
     GetExpected(this: TestFailure): unknown;
     /**
+     * Returns the script the failed check was called from.
+     *
      * - **ThreadSafety**: Unsafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestFailure#GetSource)
+     * @param this Details of one failed check in a test.
+     * @returns The script, or `nil` if it isn't known or no longer exists.
      */
     GetSource(this: TestFailure): Instance | undefined;
 }
 /**
+ * The outcome of one test in a test run.
+ *
  * - **Tags**: NotCreatable, NotReplicated
  *
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestResult)
@@ -56650,6 +57414,8 @@ interface TestResult extends RBXObject {
      */
     readonly _nominal_TestResult: unique symbol;
     /**
+     * How long the test ran, in seconds.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -56657,6 +57423,8 @@ interface TestResult extends RBXObject {
      */
     readonly Duration: number;
     /**
+     * The number of `TestCase:Check()` and `TestCase:Require()` calls that failed.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -56664,6 +57432,8 @@ interface TestResult extends RBXObject {
      */
     readonly FailedChecks: number;
     /**
+     * The number of `TestCase:Check()` and `TestCase:Require()` calls that passed.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -56671,6 +57441,8 @@ interface TestResult extends RBXObject {
      */
     readonly PassedChecks: number;
     /**
+     * Why the test was skipped.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -56678,6 +57450,8 @@ interface TestResult extends RBXObject {
      */
     readonly SkipReason: string;
     /**
+     * How the test ended.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -56685,6 +57459,8 @@ interface TestResult extends RBXObject {
      */
     readonly Status: Enum.TestCaseStatus;
     /**
+     * The name of the suite the test belongs to.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -56692,6 +57468,8 @@ interface TestResult extends RBXObject {
      */
     readonly SuiteName: string;
     /**
+     * The ID of the test this result is for.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -56699,6 +57477,8 @@ interface TestResult extends RBXObject {
      */
     readonly TestId: string;
     /**
+     * The name of the test this result is for.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -56706,6 +57486,8 @@ interface TestResult extends RBXObject {
      */
     readonly TestName: string;
     /**
+     * The error the test threw, if any.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -56713,19 +57495,29 @@ interface TestResult extends RBXObject {
      */
     readonly UncaughtError: string;
     /**
+     * Returns the checks that failed in the test.
+     *
      * - **ThreadSafety**: Unsafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestResult#GetFailures)
+     * @param this The outcome of one test in a test run.
+     * @returns An array of `TestFailure` objects, in the order the checks failed.
      */
     GetFailures(this: TestResult): Array<unknown>;
     /**
+     * Returns the tags of the test this result is for.
+     *
      * - **ThreadSafety**: Unsafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestResult#GetTestTags)
+     * @param this The outcome of one test in a test run.
+     * @returns An array of strings.
      */
     GetTestTags(this: TestResult): Array<unknown>;
 }
 /**
+ * The outcome of a test run started by `TestService:RunTestsAsync()`.
+ *
  * - **Tags**: NotCreatable, NotReplicated
  *
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestRunResult)
@@ -56740,6 +57532,8 @@ interface TestRunResult extends RBXObject {
      */
     readonly _nominal_TestRunResult: unique symbol;
     /**
+     * How long the run took, in seconds.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -56747,6 +57541,8 @@ interface TestRunResult extends RBXObject {
      */
     readonly Duration: number;
     /**
+     * The number of tests that failed or timed out.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -56754,6 +57550,8 @@ interface TestRunResult extends RBXObject {
      */
     readonly Failed: number;
     /**
+     * The number of tests that passed.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -56761,6 +57559,8 @@ interface TestRunResult extends RBXObject {
      */
     readonly Passed: number;
     /**
+     * The number of tests that were skipped.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -56768,6 +57568,8 @@ interface TestRunResult extends RBXObject {
      */
     readonly Skipped: number;
     /**
+     * The outcome of the whole run.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -56775,6 +57577,8 @@ interface TestRunResult extends RBXObject {
      */
     readonly Status: Enum.TestRunStatus;
     /**
+     * A one-line description of the run's results.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -56782,6 +57586,8 @@ interface TestRunResult extends RBXObject {
      */
     readonly Summary: string;
     /**
+     * The number of tests the run included.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -56789,13 +57595,19 @@ interface TestRunResult extends RBXObject {
      */
     readonly Total: number;
     /**
+     * Returns the result of each test in the run.
+     *
      * - **ThreadSafety**: Unsafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestRunResult#GetTests)
+     * @param this The outcome of a test run started by `TestService:RunTestsAsync()`.
+     * @returns An array of `TestResult` objects, in the order the tests ran.
      */
     GetTests(this: TestRunResult): Array<unknown>;
 }
 /**
+ * A named group of tests that share tags and a timeout.
+ *
  * - **Tags**: NotCreatable, NotReplicated
  *
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestSuite)
@@ -56810,6 +57622,8 @@ interface TestSuite extends RBXObject {
      */
     readonly _nominal_TestSuite: unique symbol;
     /**
+     * The name the suite was registered with.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -56817,6 +57631,8 @@ interface TestSuite extends RBXObject {
      */
     readonly SuiteName: string;
     /**
+     * The default timeout, in seconds, of tests in the suite.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -56824,15 +57640,26 @@ interface TestSuite extends RBXObject {
      */
     readonly TimeoutSec: number;
     /**
+     * Returns the suite's tags.
+     *
      * - **ThreadSafety**: Unsafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestSuite#GetTestTags)
+     * @param this A named group of tests that share tags and a timeout.
+     * @returns An array of strings.
      */
     GetTestTags(this: TestSuite): Array<unknown>;
     /**
+     * Registers a test in this suite.
+     *
      * - **ThreadSafety**: Unsafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestSuite#RegisterTest)
+     * @param this A named group of tests that share tags and a timeout.
+     * @param testName The name of the test. Must not be empty or already used in this suite.
+     * @param callback The function that runs the test. It receives the test's `TestCase` and a `TestExecutionContext`.
+     * @param options Optional settings for the test: `Tags` (an array of strings) and `TimeoutSec` (a number of seconds).
+     * @returns The `TestCase` for the registered test.
      */
     RegisterTest(this: TestSuite, testName: string, callback: Callback, options?: object): TestCase;
 }

@@ -63,6 +63,7 @@ interface Services {
     CreationDBService: CreationDBService;
     CreatorStoreService: CreatorStoreService;
     CrossDMScriptChangeListener: CrossDMScriptChangeListener;
+    DataModelChangeLogService: DataModelChangeLogService;
     DataStoreService: DataStoreService;
     Debris: Debris;
     DebuggablePluginWatcher: DebuggablePluginWatcher;
@@ -158,6 +159,7 @@ interface Services {
     ModelInfoService: ModelInfoService;
     ModerationService: ModerationService;
     MomentsService: MomentsService;
+    NavigationService: NavigationService;
     NetworkClient: NetworkClient;
     NetworkServer: NetworkServer;
     NetworkSettings: NetworkSettings;
@@ -224,6 +226,7 @@ interface Services {
     ScriptCommitService: ScriptCommitService;
     ScriptContext: ScriptContext;
     ScriptDebuggerService: ScriptDebuggerService;
+    ScriptDiagnosticsService: ScriptDiagnosticsService;
     ScriptEditorService: ScriptEditorService;
     ScriptProfilerService: ScriptProfilerService;
     ScriptRegistrationService: ScriptRegistrationService;
@@ -420,6 +423,7 @@ interface CreatableInstances {
     ControlState: ControlState;
     CornerWedgePart: CornerWedgePart;
     CurveAnimation: CurveAnimation;
+    CustomFaceControls: CustomFaceControls;
     CustomLog: CustomLog;
     CylinderHandleAdornment: CylinderHandleAdornment;
     CylinderMesh: CylinderMesh;
@@ -502,6 +506,9 @@ interface CreatableInstances {
     Motor: Motor;
     Motor6D: Motor6D;
     MotorFeature: MotorFeature;
+    NavigationGenerator: NavigationGenerator;
+    NavigationLink: NavigationLink;
+    NavigationModifier: NavigationModifier;
     NegateOperation: NegateOperation;
     NoCollisionConstraint: NoCollisionConstraint;
     Noise: Noise;
@@ -796,6 +803,7 @@ interface Instances extends Services, CreatableInstances {
     PostEffect: PostEffect;
     PVAdornment: PVAdornment;
     PVInstance: PVInstance;
+    QueueMessage: QueueMessage;
     QWidgetPluginGui: QWidgetPluginGui;
     RecommendationPages: RecommendationPages;
     RobloxSerializableInstance: RobloxSerializableInstance;
@@ -4612,6 +4620,21 @@ interface CustomLog extends Instance {
     readonly _nominal_CustomLog: unique symbol;
 }
 /**
+ * - **Tags**: NotCreatable, Service, NotReplicated
+ *
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/DataModelChangeLogService)
+ */
+interface DataModelChangeLogService extends Instance {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_DataModelChangeLogService: unique symbol;
+}
+/**
  * The DataModelMesh is an abstract class from which mesh classes descend.
  *
  * - **Tags**: NotCreatable, NotBrowsable
@@ -5576,6 +5599,19 @@ interface FaceControls extends Instance {
      * @deprecated
      */
     readonly _nominal_FaceControls: unique symbol;
+}
+/**
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/CustomFaceControls)
+ */
+interface CustomFaceControls extends FaceControls {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_CustomFaceControls: unique symbol;
 }
 /**
  * An abstract class from which the `Decal` and `Texture` classes inherit.
@@ -9178,6 +9214,60 @@ interface MultipleDocumentInterfaceInstance extends Instance {
     readonly _nominal_MultipleDocumentInterfaceInstance: unique symbol;
 }
 /**
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationGenerator)
+ */
+interface NavigationGenerator extends Instance {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_NavigationGenerator: unique symbol;
+}
+/**
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationLink)
+ */
+interface NavigationLink extends Instance {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_NavigationLink: unique symbol;
+}
+/**
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationModifier)
+ */
+interface NavigationModifier extends Instance {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_NavigationModifier: unique symbol;
+}
+/**
+ * - **Tags**: NotCreatable, Service, NotReplicated
+ *
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationService)
+ */
+interface NavigationService extends Instance {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_NavigationService: unique symbol;
+}
+/**
  * The NetworkMarker is used to tell the client when the server has finished loading the world for the client.
  *
  * - **Tags**: NotCreatable, NotBrowsable
@@ -10414,6 +10504,8 @@ interface ParticleEmitter extends Instance {
     readonly _nominal_ParticleEmitter: unique symbol;
 }
 /**
+ * A special object that emits customizable 2D particles from a `GuiObject`.
+ *
  * - **Tags**: NotBrowsable
  *
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D)
@@ -10900,6 +10992,8 @@ interface PlaceAssetIdsService extends Instance {
     readonly _nominal_PlaceAssetIdsService: unique symbol;
 }
 /**
+ * A service that reads and sets temporary rollout settings that stage engine behavior changes in a place.
+ *
  * - **Tags**: NotCreatable, Service, NotReplicated
  *
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings)
@@ -12243,6 +12337,21 @@ interface PublishService extends Instance {
     readonly _nominal_PublishService: unique symbol;
 }
 /**
+ * - **Tags**: NotCreatable, NotReplicated
+ *
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/QueueMessage)
+ */
+interface QueueMessage extends Instance {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_QueueMessage: unique symbol;
+}
+/**
  * - **Tags**: NotCreatable, Service, NotReplicated
  *
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/QueueService)
@@ -13171,6 +13280,21 @@ interface ScriptDebuggerService extends Instance {
      * - `threadId` — Number indicating which thread to step. Required for   step actions.
      */
     OnStopped: ((stopped: object) => object) | undefined;
+}
+/**
+ * - **Tags**: NotCreatable, Service, NotReplicated
+ *
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ScriptDiagnosticsService)
+ */
+interface ScriptDiagnosticsService extends Instance {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_ScriptDiagnosticsService: unique symbol;
 }
 /**
  * Represents the ephemeral state of an open document in the Studio Script Editor, providing APIs for reading and editing code.
@@ -14275,6 +14399,8 @@ interface Smoke extends Instance {
     readonly _nominal_Smoke: unique symbol;
 }
 /**
+ * A service that converts a place's legacy smooth terrain voxels into the newer signed-distance-field (SDF) representation.
+ *
  * - **Tags**: NotCreatable, Service, NotReplicated
  *
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/SmoothVoxelsUpgraderService)
@@ -17118,7 +17244,7 @@ interface TestCoordinatorService extends Instance {
     readonly _nominal_TestCoordinatorService: unique symbol;
 }
 /**
- * A service used by Roblox to run controlled tests of the engine. It is available for developers to use, to a limited degree.
+ * Registers and runs automated tests written in Luau while playtesting your experience.
  *
  * - **Tags**: Service
  *
@@ -17134,27 +17260,19 @@ interface TestService extends Instance {
      */
     readonly _nominal_TestService: unique symbol;
     /**
-     * **Deprecated:** Use `RunAsync()` instead.
-     *
-     * Runs scripts which are parented to `TestService`.
-     *
      * - **ThreadSafety**: Unsafe
      * - **Tags**: Yields
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestService#Run)
-     * @param this A service used by Roblox to run controlled tests of the engine. It is available for developers to use, to a limited degree.
      *
      * @deprecated RunAsync
      */
     Run(this: TestService): void;
     /**
-     * Runs scripts which are parented to `TestService`.
-     *
      * - **ThreadSafety**: Unsafe
      * - **Tags**: Yields
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestService#RunAsync)
-     * @param this A service used by Roblox to run controlled tests of the engine. It is available for developers to use, to a limited degree.
      */
     RunAsync(this: TestService): void;
 }
@@ -18969,6 +19087,8 @@ interface TerrainWriteOperation extends RBXObject {
     readonly _nominal_TerrainWriteOperation: unique symbol;
 }
 /**
+ * A registered test, used inside its callback to check values.
+ *
  * - **Tags**: NotCreatable, NotReplicated
  *
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestCase)
@@ -18984,6 +19104,8 @@ interface TestCase extends RBXObject {
     readonly _nominal_TestCase: unique symbol;
 }
 /**
+ * Passed to a running test's callback to control how the test runs.
+ *
  * - **Tags**: NotCreatable, NotReplicated
  *
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestExecutionContext)
@@ -18999,6 +19121,8 @@ interface TestExecutionContext extends RBXObject {
     readonly _nominal_TestExecutionContext: unique symbol;
 }
 /**
+ * Details of one failed check in a test.
+ *
  * - **Tags**: NotCreatable, NotReplicated
  *
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestFailure)
@@ -19014,6 +19138,8 @@ interface TestFailure extends RBXObject {
     readonly _nominal_TestFailure: unique symbol;
 }
 /**
+ * The outcome of one test in a test run.
+ *
  * - **Tags**: NotCreatable, NotReplicated
  *
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestResult)
@@ -19029,6 +19155,8 @@ interface TestResult extends RBXObject {
     readonly _nominal_TestResult: unique symbol;
 }
 /**
+ * The outcome of a test run started by `TestService:RunTestsAsync()`.
+ *
  * - **Tags**: NotCreatable, NotReplicated
  *
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestRunResult)
@@ -19044,6 +19172,8 @@ interface TestRunResult extends RBXObject {
     readonly _nominal_TestRunResult: unique symbol;
 }
 /**
+ * A named group of tests that share tags and a timeout.
+ *
  * - **Tags**: NotCreatable, NotReplicated
  *
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestSuite)
