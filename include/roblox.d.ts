@@ -1389,9 +1389,9 @@ interface ContentConstructor {
 	 */
 	readonly none: Content;
 
-	fromAssetId(assetId: number): Content;
-	fromUri(uri: string): Content;
-	fromObject(object: RBXObject): Content;
+	fromAssetId: (assetId: number) => Content;
+	fromUri: (uri: string) => Content;
+	fromObject: (object: RBXObject) => Content;
 }
 
 declare const Content: ContentConstructor;
