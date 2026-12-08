@@ -2294,6 +2294,15 @@ declare namespace Enum {
         }
         export const OneShotNode: OneShotNode;
         /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AnimationNodeType#CompositeNode)
+         */
+        export interface CompositeNode extends globalThis.EnumItem {
+            Name: "CompositeNode";
+            Value: 15;
+            EnumType: typeof globalThis.Enum.AnimationNodeType;
+        }
+        export const CompositeNode: CompositeNode;
+        /**
          * A node that selects and transitions between animation states according to a state machine definition.
          *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AnimationNodeType#StateMachineNode)
@@ -2308,7 +2317,7 @@ declare namespace Enum {
         export function FromName(this: globalThis.Enum, name: string): globalThis.Enum.AnimationNodeType | undefined;
         export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.AnimationNodeType | undefined;
     }
-    export type AnimationNodeType = AnimationNodeType.InvalidNode | AnimationNodeType.AddNode | AnimationNodeType.OverNode | AnimationNodeType.Blend1DNode | AnimationNodeType.Blend2DNode | AnimationNodeType.ClipNode | AnimationNodeType.GraphOutput | AnimationNodeType.MaskNode | AnimationNodeType.PrioritySelectNode | AnimationNodeType.RandomSequenceNode | AnimationNodeType.SelectNode | AnimationNodeType.SequenceNode | AnimationNodeType.SpeedNode | AnimationNodeType.SubtractNode | AnimationNodeType.OneShotNode | AnimationNodeType.StateMachineNode;
+    export type AnimationNodeType = AnimationNodeType.InvalidNode | AnimationNodeType.AddNode | AnimationNodeType.OverNode | AnimationNodeType.Blend1DNode | AnimationNodeType.Blend2DNode | AnimationNodeType.ClipNode | AnimationNodeType.GraphOutput | AnimationNodeType.MaskNode | AnimationNodeType.PrioritySelectNode | AnimationNodeType.RandomSequenceNode | AnimationNodeType.SelectNode | AnimationNodeType.SequenceNode | AnimationNodeType.SpeedNode | AnimationNodeType.SubtractNode | AnimationNodeType.OneShotNode | AnimationNodeType.CompositeNode | AnimationNodeType.StateMachineNode;
     /**
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AnimationNodeWaitFor)
      */
@@ -4071,6 +4080,8 @@ declare namespace Enum {
         }
         export const TextDocument: TextDocument;
         /**
+         * The asset is an animated image, a sequence of image frames grouped into clips that an `AnimationPlayer` can play.
+         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AssetType#AnimatedImage)
          */
         export interface AnimatedImage extends globalThis.EnumItem {
@@ -5672,13 +5683,13 @@ declare namespace Enum {
     }
     export type AvatarPromptResult = AvatarPromptResult.Success | AvatarPromptResult.PermissionDenied | AvatarPromptResult.Failed;
     /**
-     * Determines how `AvatarAccessoryRules` enforces accessory size limits when an accessory exceeds the configured bounds.
+     * What happens to a rigid accessory that extends outside `AvatarAccessoryRules.LimitBounds`.
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsAccessoryLimitMethod)
      */
     export namespace AvatarSettingsAccessoryLimitMethod {
         /**
-         * Scales down rigid accessories that exceed the configured bounds, or removes them if scaling would reduce them below minimum size thresholds.
+         * The accessory is shrunk toward its attachment point until it fits. It's destroyed instead if its attachment point is outside the bounds or it would become too small.
          *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsAccessoryLimitMethod#Scale)
          */
@@ -5689,7 +5700,7 @@ declare namespace Enum {
         }
         export const Scale: Scale;
         /**
-         * Destroys any rigid accessory whose bounding box exceeds the configured bounds.
+         * The accessory is destroyed. This is the default value for `AvatarAccessoryRules.LimitMethod`.
          *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsAccessoryLimitMethod#Remove)
          */
@@ -5700,7 +5711,7 @@ declare namespace Enum {
         }
         export const Remove: Remove;
         /**
-         * Reports whether an accessory would be scaled or removed for exceeding the configured bounds without actually modifying it.
+         * For internal use only. Not intended for creator use.
          *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsAccessoryLimitMethod#PreviewScale)
          */
@@ -5711,7 +5722,7 @@ declare namespace Enum {
         }
         export const PreviewScale: PreviewScale;
         /**
-         * Reports whether an accessory would be removed for exceeding the configured bounds without actually destroying it.
+         * For internal use only. Not intended for creator use.
          *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsAccessoryLimitMethod#PreviewRemove)
          */
@@ -5727,13 +5738,13 @@ declare namespace Enum {
     }
     export type AvatarSettingsAccessoryLimitMethod = AvatarSettingsAccessoryLimitMethod.Scale | AvatarSettingsAccessoryLimitMethod.Remove | AvatarSettingsAccessoryLimitMethod.PreviewScale | AvatarSettingsAccessoryLimitMethod.PreviewRemove;
     /**
-     * Determines whether `AvatarAccessoryRules` enforces custom size limits on rigid accessories worn by player avatars.
+     * Whether rigid accessories are limited to `AvatarAccessoryRules.LimitBounds`.
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsAccessoryMode)
      */
     export namespace AvatarSettingsAccessoryMode {
         /**
-         * No custom size limits are applied to rigid accessories; the player's own accessory choices are displayed without modification.
+         * Accessory size isn't limited. This is the default value for `AvatarAccessoryRules.AccessoryMode`.
          *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsAccessoryMode#PlayerChoice)
          */
@@ -5744,7 +5755,7 @@ declare namespace Enum {
         }
         export const PlayerChoice: PlayerChoice;
         /**
-         * The experience enforces custom size limits on rigid accessories using the LimitBounds and LimitMethod properties of `AvatarAccessoryRules`.
+         * Each rigid accessory that extends outside `AvatarAccessoryRules.LimitBounds` is handled as `AvatarAccessoryRules.LimitMethod` specifies.
          *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsAccessoryMode#CustomLimit)
          */
@@ -5760,16 +5771,10 @@ declare namespace Enum {
     }
     export type AvatarSettingsAccessoryMode = AvatarSettingsAccessoryMode.PlayerChoice | AvatarSettingsAccessoryMode.CustomLimit;
     /**
-     * Determines whether avatar animation clips are defined by the experience or if they are determined by `AnimationPacksMode`.
-     *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsAnimationClipsMode)
      */
     export namespace AvatarSettingsAnimationClipsMode {
         /**
-         * **Deprecated:**
-         *
-         * The clips determined by the `AnimationPacksMode` are used, without experience-level overrides.
-         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsAnimationClipsMode#PlayerChoice)
          */
         export interface PlayerChoice extends globalThis.EnumItem {
@@ -5779,10 +5784,6 @@ declare namespace Enum {
         }
         export const PlayerChoice: PlayerChoice;
         /**
-         * **Deprecated:**
-         *
-         * The experience overrides individual animation clips using the per-clip enabled and ID properties on `AvatarAnimationRules` (for example, `CustomRunAnimationEnabled` and `CustomRunAnimationId`). Only clips whose enabled flag is true are replaced.
-         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsAnimationClipsMode#CustomClips)
          */
         export interface CustomClips extends globalThis.EnumItem {
@@ -5797,13 +5798,13 @@ declare namespace Enum {
     }
     export type AvatarSettingsAnimationClipsMode = AvatarSettingsAnimationClipsMode.PlayerChoice | AvatarSettingsAnimationClipsMode.CustomClips;
     /**
-     * Determines which base animation pack is applied to avatar characters, controlling whether players use their own equipped animations or the experience forces a standard R15 or R6 animation set.
+     * Whether characters play the player's own animation packs, the standard R15 animations, or R6-style animations.
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsAnimationPacksMode)
      */
     export namespace AvatarSettingsAnimationPacksMode {
         /**
-         * The player's own equipped animation pack is used. The character's Animate script supplies the animations without experience-level overrides.
+         * Characters play the player's equipped animation packs. This is the default value for `AvatarAnimationRules.AnimationPacksMode`.
          *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsAnimationPacksMode#PlayerChoice)
          */
@@ -5814,7 +5815,7 @@ declare namespace Enum {
         }
         export const PlayerChoice: PlayerChoice;
         /**
-         * The experience forces the standard R15 animation pack on all characters, overriding player-equipped animations with a fixed set of R15 locomotion clips.
+         * Characters play the standard R15 animations. See `AvatarAnimationRules.AnimationPacksMode` for how this affects other characters in the experience.
          *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsAnimationPacksMode#StandardR15)
          */
@@ -5825,7 +5826,7 @@ declare namespace Enum {
         }
         export const StandardR15: StandardR15;
         /**
-         * The experience forces the standard R6 animation pack on all (R15) characters, overriding player-equipped animations with a fixed set of R6-style locomotion clips plus additional R6-style emote and tool animations.
+         * The character plays classic R6-style animations, including emote and tool animations, on its R15 rig.
          *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsAnimationPacksMode#StandardR6)
          */
@@ -5841,16 +5842,10 @@ declare namespace Enum {
     }
     export type AvatarSettingsAnimationPacksMode = AvatarSettingsAnimationPacksMode.PlayerChoice | AvatarSettingsAnimationPacksMode.StandardR15 | AvatarSettingsAnimationPacksMode.StandardR6;
     /**
-     * Determines how the avatar's body-part appearance is sourced in an experience that uses `AvatarBodyRules`.
-     *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsAppearanceMode)
      */
     export namespace AvatarSettingsAppearanceMode {
         /**
-         * **Deprecated:**
-         *
-         * Players keep their own avatar body parts; the experience does not override any body-part assets.
-         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsAppearanceMode#PlayerChoice)
          */
         export interface PlayerChoice extends globalThis.EnumItem {
@@ -5860,10 +5855,6 @@ declare namespace Enum {
         }
         export const PlayerChoice: PlayerChoice;
         /**
-         * **Deprecated:**
-         *
-         * The experience overrides individual body parts (head, face, torso, arms, legs) using per-part asset IDs and enablement settings on `AvatarBodyRules`.
-         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsAppearanceMode#CustomParts)
          */
         export interface CustomParts extends globalThis.EnumItem {
@@ -5873,10 +5864,6 @@ declare namespace Enum {
         }
         export const CustomParts: CustomParts;
         /**
-         * **Deprecated:**
-         *
-         * The experience replaces the avatar's entire body as a single unit, using `CustomBodyType` and `CustomBodyBundleId`.
-         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsAppearanceMode#CustomBody)
          */
         export interface CustomBody extends globalThis.EnumItem {
@@ -5891,13 +5878,13 @@ declare namespace Enum {
     }
     export type AvatarSettingsAppearanceMode = AvatarSettingsAppearanceMode.PlayerChoice | AvatarSettingsAppearanceMode.CustomParts | AvatarSettingsAppearanceMode.CustomBody;
     /**
-     * Determines whether players can freely scale their avatar body or whether the experience enforces custom scale ranges.
+     * Whether a character's body scales are clamped into the `CustomBuild` ranges of `AvatarBodyRules`.
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsBuildMode)
      */
     export namespace AvatarSettingsBuildMode {
         /**
-         * Players can scale their avatar body freely within the full platform-wide limits. This is the default value.
+         * Body scales are left as the player chose them. This is the default value for `AvatarBodyRules.BuildMode`.
          *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsBuildMode#PlayerChoice)
          */
@@ -5908,7 +5895,7 @@ declare namespace Enum {
         }
         export const PlayerChoice: PlayerChoice;
         /**
-         * The experience enforces creator-defined min/max ranges for avatar body scales (height, width, head, body type, and proportions), overriding the platform defaults.
+         * Each body scale is clamped into its `CustomBuild` range.
          *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsBuildMode#CustomBuild)
          */
@@ -5951,13 +5938,13 @@ declare namespace Enum {
     }
     export type AvatarSettingsCharacterControllerMode = AvatarSettingsCharacterControllerMode.LegacyHumanoid | AvatarSettingsCharacterControllerMode.LuaCharacterController;
     /**
-     * Determines whether the experience applies a spatial bounding limit to layered clothing on player characters.
+     * Whether layered clothing is limited to `AvatarClothingRules.LimitBounds`.
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsClothingMode)
      */
     export namespace AvatarSettingsClothingMode {
         /**
-         * No spatial limit is applied to layered clothing; the player's layered clothing accessories deform without a bounding constraint.
+         * Layered clothing isn't limited. This is the default value for `AvatarClothingRules.ClothingMode`.
          *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsClothingMode#PlayerChoice)
          */
@@ -5968,7 +5955,7 @@ declare namespace Enum {
         }
         export const PlayerChoice: PlayerChoice;
         /**
-         * Applies a custom spatial limit to layered clothing based on `LimitBounds`.
+         * A layered clothing item that extends outside `AvatarClothingRules.LimitBounds` isn't shown.
          *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsClothingMode#CustomLimit)
          */
@@ -5984,13 +5971,13 @@ declare namespace Enum {
     }
     export type AvatarSettingsClothingMode = AvatarSettingsClothingMode.PlayerChoice | AvatarSettingsClothingMode.CustomLimit;
     /**
-     * Determines the collision geometry mode for avatars managed by `AvatarCollisionRules`.
+     * Whether a character collides through its body parts, through inner boxes, or through a single box collider.
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsCollisionMode)
      */
     export namespace AvatarSettingsCollisionMode {
         /**
-         * Each body part uses its native collision geometry. The HumanoidRootPart, UpperTorso, and LowerTorso collide while other parts do not. This is the default value for `CollisionMode`.
+         * Each body part collides with its own geometry. This is the default value for `AvatarCollisionRules.CollisionMode`.
          *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsCollisionMode#Default)
          */
@@ -6001,7 +5988,7 @@ declare namespace Enum {
         }
         export const Default: Default;
         /**
-         * A single box-shaped collider part replaces all per-part collision. The collider is welded to the HumanoidRootPart and sized by `SingleColliderSize` (default 2, 3, 1). All other parts become non-collidable and massless.
+         * One invisible box, sized by `AvatarCollisionRules.SingleColliderSize` and welded to the `HumanoidRootPart`, collides for the whole character. Every other part in the character stops colliding.
          *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsCollisionMode#SingleCollider)
          */
@@ -6012,7 +5999,7 @@ declare namespace Enum {
         }
         export const SingleCollider: SingleCollider;
         /**
-         * Collision geometry is determined by `LegacyCollisionMode`, which selects either inner-box colliders or R6-style colliders.
+         * Each body part's collision geometry is replaced with a box inside the part.
          *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsCollisionMode#Legacy)
          */
@@ -6028,16 +6015,10 @@ declare namespace Enum {
     }
     export type AvatarSettingsCollisionMode = AvatarSettingsCollisionMode.Default | AvatarSettingsCollisionMode.SingleCollider | AvatarSettingsCollisionMode.Legacy;
     /**
-     * Determines whether `AvatarAccessoryRules` replaces player accessories with experience-defined custom accessories.
-     *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsCustomAccessoryMode)
      */
     export namespace AvatarSettingsCustomAccessoryMode {
         /**
-         * **Deprecated:**
-         *
-         * No custom accessory replacement is applied; the player's own accessory choices are displayed without modification.
-         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsCustomAccessoryMode#PlayerChoice)
          */
         export interface PlayerChoice extends globalThis.EnumItem {
@@ -6047,10 +6028,6 @@ declare namespace Enum {
         }
         export const PlayerChoice: PlayerChoice;
         /**
-         * **Deprecated:**
-         *
-         * The experience replaces player accessories with custom accessories defined by the per-slot properties on `AvatarAccessoryRules`.
-         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsCustomAccessoryMode#CustomAccessories)
          */
         export interface CustomAccessories extends globalThis.EnumItem {
@@ -6065,16 +6042,10 @@ declare namespace Enum {
     }
     export type AvatarSettingsCustomAccessoryMode = AvatarSettingsCustomAccessoryMode.PlayerChoice | AvatarSettingsCustomAccessoryMode.CustomAccessories;
     /**
-     * Determines whether an experience's custom body override is identified by individual asset references or by a single bundle ID.
-     *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsCustomBodyType)
      */
     export namespace AvatarSettingsCustomBodyType {
         /**
-         * **Deprecated:**
-         *
-         * The custom body is assembled from individual per-part asset references on `AvatarBodyRules`. This is the default value.
-         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsCustomBodyType#AvatarReference)
          */
         export interface AvatarReference extends globalThis.EnumItem {
@@ -6084,10 +6055,6 @@ declare namespace Enum {
         }
         export const AvatarReference: AvatarReference;
         /**
-         * **Deprecated:**
-         *
-         * The custom body is sourced from a single avatar bundle, identified by the `CustomBodyBundleId` property.
-         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsCustomBodyType#BundleId)
          */
         export interface BundleId extends globalThis.EnumItem {
@@ -6102,16 +6069,10 @@ declare namespace Enum {
     }
     export type AvatarSettingsCustomBodyType = AvatarSettingsCustomBodyType.AvatarReference | AvatarSettingsCustomBodyType.BundleId;
     /**
-     * Determines whether an experience overrides a player's classic 2D or layered 3D clothing with creator-specified assets or preserves the player's own clothing choices.
-     *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsCustomClothingMode)
      */
     export namespace AvatarSettingsCustomClothingMode {
         /**
-         * **Deprecated:**
-         *
-         * Players keep their own clothing selections. The experience does not override clothing assets. This is the default value.
-         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsCustomClothingMode#PlayerChoice)
          */
         export interface PlayerChoice extends globalThis.EnumItem {
@@ -6121,10 +6082,6 @@ declare namespace Enum {
         }
         export const PlayerChoice: PlayerChoice;
         /**
-         * **Deprecated:**
-         *
-         * The experience enforces creator-specified clothing assets from `AvatarClothingRules`, overriding each player's own equipped clothing.
-         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsCustomClothingMode#CustomClothing)
          */
         export interface CustomClothing extends globalThis.EnumItem {
@@ -6139,16 +6096,10 @@ declare namespace Enum {
     }
     export type AvatarSettingsCustomClothingMode = AvatarSettingsCustomClothingMode.PlayerChoice | AvatarSettingsCustomClothingMode.CustomClothing;
     /**
-     * Determines whether hit detection and spatial queries use the individual body parts, the single collider, or a separate hitbox when `CollisionMode` is `AvatarSettingsCollisionMode.SingleCollider`.
-     *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsHitAndTouchDetectionMode)
      */
     export namespace AvatarSettingsHitAndTouchDetectionMode {
         /**
-         * **Deprecated:**
-         *
-         * Individual avatar body parts handle `Touched` events and spatial queries (`CanTouch` and `CanQuery` enabled on body parts) while the single collider part has `CanTouch` and `CanQuery` disabled. This is the default value for `HitAndTouchDetectionMode`.
-         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsHitAndTouchDetectionMode#UseParts)
          */
         export interface UseParts extends globalThis.EnumItem {
@@ -6158,10 +6109,6 @@ declare namespace Enum {
         }
         export const UseParts: UseParts;
         /**
-         * **Deprecated:**
-         *
-         * The single collider part handles `Touched` events and spatial queries (`CanTouch` and `CanQuery` enabled on the collider) while all individual body parts have `CanTouch` and `CanQuery` disabled.
-         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsHitAndTouchDetectionMode#UseCollider)
          */
         export interface UseCollider extends globalThis.EnumItem {
@@ -6171,10 +6118,6 @@ declare namespace Enum {
         }
         export const UseCollider: UseCollider;
         /**
-         * **Deprecated:**
-         *
-         * A separate, noncolliding, massless hitbox part sized by `HitboxSize` handles `Touched` events and spatial queries (`CanTouch` and `CanQuery` enabled on the hitbox) while the single collider and all individual body parts have `CanTouch` and `CanQuery` disabled. Like the collider, the hitbox hangs from the top of the body and rests on the floor when it is taller than the body, so it can reach the floor without changing what the character stands on or steps over. The hitbox is removed when the character dies.
-         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsHitAndTouchDetectionMode#UseHitbox)
          */
         export interface UseHitbox extends globalThis.EnumItem {
@@ -6189,14 +6132,10 @@ declare namespace Enum {
     }
     export type AvatarSettingsHitAndTouchDetectionMode = AvatarSettingsHitAndTouchDetectionMode.UseParts | AvatarSettingsHitAndTouchDetectionMode.UseCollider | AvatarSettingsHitAndTouchDetectionMode.UseHitbox;
     /**
-     * Determines whether the avatar jump setting for an experience is configured using jump height (studs) or jump power (force).
-     *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsJumpMode)
      */
     export namespace AvatarSettingsJumpMode {
         /**
-         * The avatar jump is configured using `Humanoid.JumpHeight`, which specifies the target jump height in studs. Corresponds to `Humanoid.UseJumpPower` being false.
-         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsJumpMode#JumpHeight)
          */
         export interface JumpHeight extends globalThis.EnumItem {
@@ -6206,8 +6145,6 @@ declare namespace Enum {
         }
         export const JumpHeight: JumpHeight;
         /**
-         * The avatar jump is configured using `Humanoid.JumpPower`, which applies an upward force to the character. Corresponds to `Humanoid.UseJumpPower` being true.
-         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsJumpMode#JumpPower)
          */
         export interface JumpPower extends globalThis.EnumItem {
@@ -6222,16 +6159,10 @@ declare namespace Enum {
     }
     export type AvatarSettingsJumpMode = AvatarSettingsJumpMode.JumpHeight | AvatarSettingsJumpMode.JumpPower;
     /**
-     * Determines which legacy collision geometry is applied to R15 avatars when `AvatarSettingsCollisionMode` is set to Legacy.
-     *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsLegacyCollisionMode)
      */
     export namespace AvatarSettingsLegacyCollisionMode {
         /**
-         * **Deprecated:**
-         *
-         * Creates six invisible box collider parts welded to R15 limbs to approximate classic R6 collision geometry. The engine spawns six invisible `Part` instances (head, torso, left arm, right arm, left leg, right leg) parented to the character and welded to the corresponding R15 body parts. All original R15 mesh parts have their `BasePart.CanCollide`, `BasePart.CanTouch`, and `BasePart.CanQuery` disabled and are made massless; only the HumanoidRootPart retains mass so it remains the physics assembly root.
-         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsLegacyCollisionMode#R6Colliders)
          */
         export interface R6Colliders extends globalThis.EnumItem {
@@ -6241,10 +6172,6 @@ declare namespace Enum {
         }
         export const R6Colliders: R6Colliders;
         /**
-         * **Deprecated:**
-         *
-         * Overrides each R15 mesh part's collision physics with inner-box geometry derived from the standard R15 scaling model. The engine recalculates every `MeshPart` in the character with collision data from the default R15 model's bounding dimensions, producing tighter collision volumes that follow the avatar's proportions without adding extra parts. This is the default value of `LegacyCollisionMode`.
-         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsLegacyCollisionMode#InnerBoxColliders)
          */
         export interface InnerBoxColliders extends globalThis.EnumItem {
@@ -6259,13 +6186,13 @@ declare namespace Enum {
     }
     export type AvatarSettingsLegacyCollisionMode = AvatarSettingsLegacyCollisionMode.R6Colliders | AvatarSettingsLegacyCollisionMode.InnerBoxColliders;
     /**
-     * Determines whether the experience enforces a custom height range on player characters or allows players to spawn at their natural avatar height.
+     * Whether a character is scaled to fit `AvatarBodyRules.CustomWorldHeight`.
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsScaleMode)
      */
     export namespace AvatarSettingsScaleMode {
         /**
-         * Characters spawn at their natural avatar height without any experience-level height override. This is the default value.
+         * The character keeps the height the player chose. This is the default value for `AvatarBodyRules.ScaleMode`.
          *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsScaleMode#PlayerChoice)
          */
@@ -6276,7 +6203,7 @@ declare namespace Enum {
         }
         export const PlayerChoice: PlayerChoice;
         /**
-         * The experience clamps the character's height to the range specified by `CustomHeight`, overriding the player's natural avatar height.
+         * The character is scaled uniformly to the nearest height within `AvatarBodyRules.CustomWorldHeight`.
          *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsScaleMode#CustomScale)
          */
@@ -6292,13 +6219,13 @@ declare namespace Enum {
     }
     export type AvatarSettingsScaleMode = AvatarSettingsScaleMode.PlayerChoice | AvatarSettingsScaleMode.CustomScale;
     /**
-     * Determines whether touch detection and spatial queries use the individual body parts, the single collider, or a separate hitbox when `CollisionMode` is `AvatarSettingsCollisionMode.SingleCollider`.
+     * Whether a character's parts or its single collider detect touches and spatial queries.
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsTouchAndQueryDetectionMode)
      */
     export namespace AvatarSettingsTouchAndQueryDetectionMode {
         /**
-         * Individual avatar body parts handle `Touched` events and spatial queries (`CanTouch` and `CanQuery` enabled on body parts) while the single collider part has `CanTouch` and `CanQuery` disabled. This is the default value for `TouchAndQueryDetectionMode`.
+         * The character's parts detect touches and spatial queries, and the single collider doesn't. This is the default value for `AvatarCollisionRules.TouchAndQueryDetectionMode`.
          *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsTouchAndQueryDetectionMode#UseParts)
          */
@@ -6309,7 +6236,7 @@ declare namespace Enum {
         }
         export const UseParts: UseParts;
         /**
-         * The single collider part handles `Touched` events and spatial queries (`CanTouch` and `CanQuery` enabled on the collider) while all individual body parts have `CanTouch` and `CanQuery` disabled.
+         * Only the single collider detects touches and spatial queries.
          *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsTouchAndQueryDetectionMode#UseCollider)
          */
@@ -6320,7 +6247,7 @@ declare namespace Enum {
         }
         export const UseCollider: UseCollider;
         /**
-         * A separate, noncolliding, massless hitbox part sized by `HitboxSize` handles `Touched` events and spatial queries (`CanTouch` and `CanQuery` enabled on the hitbox) while the single collider and all individual body parts have `CanTouch` and `CanQuery` disabled. Like the collider, the hitbox hangs from the top of the body and rests on the floor when it is taller than the body, so it can reach the floor without changing what the character stands on or steps over. The hitbox is removed when the character dies.
+         * Has no effect yet. Behaves the same as `AvatarSettingsTouchAndQueryDetectionMode.UseParts`.
          *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AvatarSettingsTouchAndQueryDetectionMode#UseHitbox)
          */
@@ -10321,6 +10248,15 @@ declare namespace Enum {
         }
         export const ServerShutdown: ServerShutdown;
         /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ConnectionError#ServerOutOfMemory)
+         */
+        export interface ServerOutOfMemory extends globalThis.EnumItem {
+            Name: "ServerOutOfMemory";
+            Value: 289;
+            EnumType: typeof globalThis.Enum.ConnectionError;
+        }
+        export const ServerOutOfMemory: ServerOutOfMemory;
+        /**
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ConnectionError#ReplicatorTimeout)
          */
         export interface ReplicatorTimeout extends globalThis.EnumItem {
@@ -10954,7 +10890,7 @@ declare namespace Enum {
         export function FromName(this: globalThis.Enum, name: string): globalThis.Enum.ConnectionError | undefined;
         export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.ConnectionError | undefined;
     }
-    export type ConnectionError = ConnectionError.OK | ConnectionError.Unknown | ConnectionError.ConnectErrors | ConnectionError.AlreadyConnected | ConnectionError.NoFreeIncomingConnections | ConnectionError.ConnectionBanned | ConnectionError.InvalidPassword | ConnectionError.IncompatibleProtocolVersion | ConnectionError.IPRecentlyConnected | ConnectionError.OurSystemRequiresSecurity | ConnectionError.SecurityKeyMismatch | ConnectionError.DisconnectErrors | ConnectionError.DisconnectBadhash | ConnectionError.DisconnectSecurityKeyMismatch | ConnectionError.DisconnectProtocolMismatch | ConnectionError.DisconnectReceivePacketError | ConnectionError.DisconnectReceivePacketStreamError | ConnectionError.DisconnectSendPacketError | ConnectionError.DisconnectIllegalTeleport | ConnectionError.DisconnectDuplicatePlayer | ConnectionError.DisconnectDuplicateTicket | ConnectionError.DisconnectTimeout | ConnectionError.DisconnectLuaKick | ConnectionError.DisconnectOnRemoteSysStats | ConnectionError.DisconnectHashTimeout | ConnectionError.DisconnectCloudEditKick | ConnectionError.DisconnectPlayerless | ConnectionError.DisconnectNewSecurityKeyMismatch | ConnectionError.DisconnectEvicted | ConnectionError.DisconnectDevMaintenance | ConnectionError.DisconnectRobloxMaintenance | ConnectionError.DisconnectRejoin | ConnectionError.DisconnectConnectionLost | ConnectionError.DisconnectIdle | ConnectionError.DisconnectRaknetErrors | ConnectionError.DisconnectWrongVersion | ConnectionError.DisconnectBySecurityPolicy | ConnectionError.DisconnectBlockedIP | ConnectionError.DisconnectClientFailure | ConnectionError.DisconnectClientRequest | ConnectionError.DisconnectPrivateServerKickout | ConnectionError.DisconnectModeratedGame | ConnectionError.ServerShutdown | ConnectionError.ReplicatorTimeout | ConnectionError.PlayerRemoved | ConnectionError.DisconnectOutOfMemoryKeepPlayingLeave | ConnectionError.DisconnectRomarkEndOfTest | ConnectionError.DisconnectCollaboratorPermissionRevoked | ConnectionError.DisconnectCollaboratorUnderage | ConnectionError.NetworkInternal | ConnectionError.NetworkSend | ConnectionError.NetworkTimeout | ConnectionError.NetworkMisbehavior | ConnectionError.NetworkSecurity | ConnectionError.ReplacementReady | ConnectionError.ServerEmpty | ConnectionError.PhantomFreeze | ConnectionError.AndroidAnticheatKick | ConnectionError.AndroidEmulatorKick | ConnectionError.AndroidRootedKick | ConnectionError.ScreentimeLockoutKick | ConnectionError.DisconnectionNotification | ConnectionError.DisconnectVerboselyModeratedGame | ConnectionError.DisconnectCollaboratorNotAgeVerified | ConnectionError.DisconnectCollaboratorTrustedConnectionsRequired | ConnectionError.DisconnectCollaboratorOwnerActionRequired | ConnectionError.DisconnectCollaboratorTooManyCollaborators | ConnectionError.DisconnectCollaboratorUnknownError | ConnectionError.DisconnectCollaboratorRequestedEviction | ConnectionError.DisconnectCollaboratorTrustedConnectionsRequiredPC | ConnectionError.DisconnectRemoteAttestationUnsupported | ConnectionError.DisconnectRemoteAttestationGeneralFailure | ConnectionError.DisconnectRemoteAttestationTimeout | ConnectionError.DisconnectRemoteAttestationOSOutOfDate | ConnectionError.DisconnectRemoteAttestationBootValidationFailure | ConnectionError.PlacelaunchErrors | ConnectionError.PlacelaunchDisabled | ConnectionError.PlacelaunchError | ConnectionError.PlacelaunchGameEnded | ConnectionError.PlacelaunchGameFull | ConnectionError.PlacelaunchUserLeft | ConnectionError.PlacelaunchRestricted | ConnectionError.PlacelaunchUnauthorized | ConnectionError.PlacelaunchFlooded | ConnectionError.PlacelaunchHashExpired | ConnectionError.PlacelaunchHashException | ConnectionError.PlacelaunchPartyCannotFit | ConnectionError.PlacelaunchHttpError | ConnectionError.PlacelaunchUserPrivacyUnauthorized | ConnectionError.PlacelaunchVipOwnerNotPresent | ConnectionError.PlacelaunchAgeVerificationRequired | ConnectionError.PlacelaunchParentalApprovalRequired | ConnectionError.PlacelaunchCoreGated | ConnectionError.PlacelaunchCollaborationCoreGated | ConnectionError.PlacelaunchCreatorBan | ConnectionError.PlacelaunchDeviceBlock | ConnectionError.PlacelaunchCustomMessage | ConnectionError.PlacelaunchOtherError | ConnectionError.TeleportErrors | ConnectionError.TeleportFailure | ConnectionError.TeleportGameNotFound | ConnectionError.TeleportGameEnded | ConnectionError.TeleportGameFull | ConnectionError.TeleportUnauthorized | ConnectionError.TeleportFlooded | ConnectionError.TeleportIsTeleporting | ConnectionError.TransportErrors | ConnectionError.DisconnectTransportIoError | ConnectionError.DisconnectTransportIoInternetError | ConnectionError.DisconnectTransportProtocolError | ConnectionError.DisconnectTransportNgtcp2Error | ConnectionError.DisconnectTransportQuicError | ConnectionError.DisconnectTransportRnaError;
+    export type ConnectionError = ConnectionError.OK | ConnectionError.Unknown | ConnectionError.ConnectErrors | ConnectionError.AlreadyConnected | ConnectionError.NoFreeIncomingConnections | ConnectionError.ConnectionBanned | ConnectionError.InvalidPassword | ConnectionError.IncompatibleProtocolVersion | ConnectionError.IPRecentlyConnected | ConnectionError.OurSystemRequiresSecurity | ConnectionError.SecurityKeyMismatch | ConnectionError.DisconnectErrors | ConnectionError.DisconnectBadhash | ConnectionError.DisconnectSecurityKeyMismatch | ConnectionError.DisconnectProtocolMismatch | ConnectionError.DisconnectReceivePacketError | ConnectionError.DisconnectReceivePacketStreamError | ConnectionError.DisconnectSendPacketError | ConnectionError.DisconnectIllegalTeleport | ConnectionError.DisconnectDuplicatePlayer | ConnectionError.DisconnectDuplicateTicket | ConnectionError.DisconnectTimeout | ConnectionError.DisconnectLuaKick | ConnectionError.DisconnectOnRemoteSysStats | ConnectionError.DisconnectHashTimeout | ConnectionError.DisconnectCloudEditKick | ConnectionError.DisconnectPlayerless | ConnectionError.DisconnectNewSecurityKeyMismatch | ConnectionError.DisconnectEvicted | ConnectionError.DisconnectDevMaintenance | ConnectionError.DisconnectRobloxMaintenance | ConnectionError.DisconnectRejoin | ConnectionError.DisconnectConnectionLost | ConnectionError.DisconnectIdle | ConnectionError.DisconnectRaknetErrors | ConnectionError.DisconnectWrongVersion | ConnectionError.DisconnectBySecurityPolicy | ConnectionError.DisconnectBlockedIP | ConnectionError.DisconnectClientFailure | ConnectionError.DisconnectClientRequest | ConnectionError.DisconnectPrivateServerKickout | ConnectionError.DisconnectModeratedGame | ConnectionError.ServerShutdown | ConnectionError.ServerOutOfMemory | ConnectionError.ReplicatorTimeout | ConnectionError.PlayerRemoved | ConnectionError.DisconnectOutOfMemoryKeepPlayingLeave | ConnectionError.DisconnectRomarkEndOfTest | ConnectionError.DisconnectCollaboratorPermissionRevoked | ConnectionError.DisconnectCollaboratorUnderage | ConnectionError.NetworkInternal | ConnectionError.NetworkSend | ConnectionError.NetworkTimeout | ConnectionError.NetworkMisbehavior | ConnectionError.NetworkSecurity | ConnectionError.ReplacementReady | ConnectionError.ServerEmpty | ConnectionError.PhantomFreeze | ConnectionError.AndroidAnticheatKick | ConnectionError.AndroidEmulatorKick | ConnectionError.AndroidRootedKick | ConnectionError.ScreentimeLockoutKick | ConnectionError.DisconnectionNotification | ConnectionError.DisconnectVerboselyModeratedGame | ConnectionError.DisconnectCollaboratorNotAgeVerified | ConnectionError.DisconnectCollaboratorTrustedConnectionsRequired | ConnectionError.DisconnectCollaboratorOwnerActionRequired | ConnectionError.DisconnectCollaboratorTooManyCollaborators | ConnectionError.DisconnectCollaboratorUnknownError | ConnectionError.DisconnectCollaboratorRequestedEviction | ConnectionError.DisconnectCollaboratorTrustedConnectionsRequiredPC | ConnectionError.DisconnectRemoteAttestationUnsupported | ConnectionError.DisconnectRemoteAttestationGeneralFailure | ConnectionError.DisconnectRemoteAttestationTimeout | ConnectionError.DisconnectRemoteAttestationOSOutOfDate | ConnectionError.DisconnectRemoteAttestationBootValidationFailure | ConnectionError.PlacelaunchErrors | ConnectionError.PlacelaunchDisabled | ConnectionError.PlacelaunchError | ConnectionError.PlacelaunchGameEnded | ConnectionError.PlacelaunchGameFull | ConnectionError.PlacelaunchUserLeft | ConnectionError.PlacelaunchRestricted | ConnectionError.PlacelaunchUnauthorized | ConnectionError.PlacelaunchFlooded | ConnectionError.PlacelaunchHashExpired | ConnectionError.PlacelaunchHashException | ConnectionError.PlacelaunchPartyCannotFit | ConnectionError.PlacelaunchHttpError | ConnectionError.PlacelaunchUserPrivacyUnauthorized | ConnectionError.PlacelaunchVipOwnerNotPresent | ConnectionError.PlacelaunchAgeVerificationRequired | ConnectionError.PlacelaunchParentalApprovalRequired | ConnectionError.PlacelaunchCoreGated | ConnectionError.PlacelaunchCollaborationCoreGated | ConnectionError.PlacelaunchCreatorBan | ConnectionError.PlacelaunchDeviceBlock | ConnectionError.PlacelaunchCustomMessage | ConnectionError.PlacelaunchOtherError | ConnectionError.TeleportErrors | ConnectionError.TeleportFailure | ConnectionError.TeleportGameNotFound | ConnectionError.TeleportGameEnded | ConnectionError.TeleportGameFull | ConnectionError.TeleportUnauthorized | ConnectionError.TeleportFlooded | ConnectionError.TeleportIsTeleporting | ConnectionError.TransportErrors | ConnectionError.DisconnectTransportIoError | ConnectionError.DisconnectTransportIoInternetError | ConnectionError.DisconnectTransportProtocolError | ConnectionError.DisconnectTransportNgtcp2Error | ConnectionError.DisconnectTransportQuicError | ConnectionError.DisconnectTransportRnaError;
     /**
      * Used to determine the connection state of the client to the game server.
      *
@@ -20577,7 +20513,7 @@ declare namespace Enum {
         }
         export const Multiply: Multiply;
         /**
-         * Blends pixels from the source with pixels from the destination based on the alpha of the source pixels. Unlike **BlendSourceOver**, the destination color in **AlphaBlend** affects the resulting color of the image, regardless of the destination color's alpha.
+         * Blends pixels from the source with pixels from the destination based on the alpha of the source pixels. Unlike `BlendSourceOver`, the destination color in `AlphaBlend` affects the resulting color of the image, regardless of the destination color's alpha.
          *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ImageCombineType#AlphaBlend)
          */
@@ -20610,6 +20546,8 @@ declare namespace Enum {
         }
         export const Subtract: Subtract;
         /**
+         * Keeps the darker of the source and destination values for each channel, including alpha. The source alpha controls how strongly the result replaces the destination color.
+         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ImageCombineType#Darken)
          */
         export interface Darken extends globalThis.EnumItem {
@@ -20619,6 +20557,8 @@ declare namespace Enum {
         }
         export const Darken: Darken;
         /**
+         * Keeps the lighter of the source and destination values for each channel, including alpha. The source alpha controls how strongly the result replaces the destination color.
+         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ImageCombineType#Lighten)
          */
         export interface Lighten extends globalThis.EnumItem {
@@ -20628,6 +20568,8 @@ declare namespace Enum {
         }
         export const Lighten: Lighten;
         /**
+         * Inverts the source and destination, multiplies them together, and inverts the result. This applies for each channel, including alpha. The source alpha controls how strongly the result replaces the destination color.
+         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ImageCombineType#Screen)
          */
         export interface Screen extends globalThis.EnumItem {
@@ -20637,6 +20579,8 @@ declare namespace Enum {
         }
         export const Screen: Screen;
         /**
+         * Multiplies or screens each channel, including alpha, depending on the destination. Where the destination is darker than 50% gray, it is darkened as with `Multiply`. Where it is lighter, it is lightened as with `Screen`. The source alpha controls how strongly the result replaces the destination color.
+         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ImageCombineType#Overlay)
          */
         export interface Overlay extends globalThis.EnumItem {
@@ -20646,6 +20590,8 @@ declare namespace Enum {
         }
         export const Overlay: Overlay;
         /**
+         * Darkens or lightens each channel, including alpha, depending on the source. Where the source is darker than 50% gray, the destination is darkened. Where it is lighter, the destination is lightened. The source alpha controls how strongly the result replaces the destination color.
+         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ImageCombineType#SoftLight)
          */
         export interface SoftLight extends globalThis.EnumItem {
@@ -20655,6 +20601,8 @@ declare namespace Enum {
         }
         export const SoftLight: SoftLight;
         /**
+         * Multiplies or screens each channel, including alpha, depending on the source. Where the source is darker than 50% gray, the destination is darkened as with `Multiply`. Where it is lighter, the destination is lightened as with `Screen`. The source alpha controls how strongly the result replaces the destination color.
+         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ImageCombineType#HardLight)
          */
         export interface HardLight extends globalThis.EnumItem {
@@ -20664,6 +20612,8 @@ declare namespace Enum {
         }
         export const HardLight: HardLight;
         /**
+         * Subtracts the darker of the source and destination values from the lighter one for each channel, including alpha. The source alpha controls how strongly the result replaces the destination color.
+         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ImageCombineType#Difference)
          */
         export interface Difference extends globalThis.EnumItem {
@@ -26857,6 +26807,42 @@ declare namespace Enum {
     }
     export type MembershipType = MembershipType.None | MembershipType.BuildersClub | MembershipType.TurboBuildersClub | MembershipType.OutrageousBuildersClub | MembershipType.Premium;
     /**
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/MemoryPressure)
+     */
+    export namespace MemoryPressure {
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/MemoryPressure#Normal)
+         */
+        export interface Normal extends globalThis.EnumItem {
+            Name: "Normal";
+            Value: 0;
+            EnumType: typeof globalThis.Enum.MemoryPressure;
+        }
+        export const Normal: Normal;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/MemoryPressure#Critical)
+         */
+        export interface Critical extends globalThis.EnumItem {
+            Name: "Critical";
+            Value: 1;
+            EnumType: typeof globalThis.Enum.MemoryPressure;
+        }
+        export const Critical: Critical;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/MemoryPressure#Severe)
+         */
+        export interface Severe extends globalThis.EnumItem {
+            Name: "Severe";
+            Value: 2;
+            EnumType: typeof globalThis.Enum.MemoryPressure;
+        }
+        export const Severe: Severe;
+        export function GetEnumItems(this: globalThis.Enum): Array<globalThis.Enum.MemoryPressure>;
+        export function FromName(this: globalThis.Enum, name: string): globalThis.Enum.MemoryPressure | undefined;
+        export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.MemoryPressure | undefined;
+    }
+    export type MemoryPressure = MemoryPressure.Normal | MemoryPressure.Critical | MemoryPressure.Severe;
+    /**
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/MergeResolution)
      */
     export namespace MergeResolution {
@@ -30749,6 +30735,33 @@ declare namespace Enum {
     }
     export type PlayerPlatformSpenderStatus = PlayerPlatformSpenderStatus.Unknown | PlayerPlatformSpenderStatus.Active | PlayerPlatformSpenderStatus.OtherPayer;
     /**
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/PlayerPresence)
+     */
+    export namespace PlayerPresence {
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/PlayerPresence#Loading)
+         */
+        export interface Loading extends globalThis.EnumItem {
+            Name: "Loading";
+            Value: 0;
+            EnumType: typeof globalThis.Enum.PlayerPresence;
+        }
+        export const Loading: Loading;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/PlayerPresence#Connected)
+         */
+        export interface Connected extends globalThis.EnumItem {
+            Name: "Connected";
+            Value: 1;
+            EnumType: typeof globalThis.Enum.PlayerPresence;
+        }
+        export const Connected: Connected;
+        export function GetEnumItems(this: globalThis.Enum): Array<globalThis.Enum.PlayerPresence>;
+        export function FromName(this: globalThis.Enum, name: string): globalThis.Enum.PlayerPresence | undefined;
+        export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.PlayerPresence | undefined;
+    }
+    export type PlayerPresence = PlayerPresence.Loading | PlayerPresence.Connected;
+    /**
      * Describes the data model type that the remote end of a `PluginConnection` runs in.
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/PluginConnectionTargetType)
@@ -32300,7 +32313,7 @@ declare namespace Enum {
      */
     export namespace PurchaseOption {
         /**
-         * A timed ownership option. The `Value` field specifies the duration in seconds.
+         * A timed ownership option. The `Value` field specified the duration in seconds.
          *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/PurchaseOption#TimedOption)
          */
@@ -35121,7 +35134,7 @@ declare namespace Enum {
         }
         export const Premium: Premium;
         /**
-         * Returns only items that have timed options available.
+         * Previously returned only items that have timed options available.
          *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/SalesTypeFilter#TimedOptions)
          */
@@ -46648,6 +46661,33 @@ declare namespace Enum {
         export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.VirtualCursorMode | undefined;
     }
     export type VirtualCursorMode = VirtualCursorMode.Default | VirtualCursorMode.Disabled | VirtualCursorMode.Enabled;
+    /**
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/VirtualFileAccessMode)
+     */
+    export namespace VirtualFileAccessMode {
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/VirtualFileAccessMode#Read)
+         */
+        export interface Read extends globalThis.EnumItem {
+            Name: "Read";
+            Value: 0;
+            EnumType: typeof globalThis.Enum.VirtualFileAccessMode;
+        }
+        export const Read: Read;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/VirtualFileAccessMode#ReadWrite)
+         */
+        export interface ReadWrite extends globalThis.EnumItem {
+            Name: "ReadWrite";
+            Value: 1;
+            EnumType: typeof globalThis.Enum.VirtualFileAccessMode;
+        }
+        export const ReadWrite: ReadWrite;
+        export function GetEnumItems(this: globalThis.Enum): Array<globalThis.Enum.VirtualFileAccessMode>;
+        export function FromName(this: globalThis.Enum, name: string): globalThis.Enum.VirtualFileAccessMode | undefined;
+        export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.VirtualFileAccessMode | undefined;
+    }
+    export type VirtualFileAccessMode = VirtualFileAccessMode.Read | VirtualFileAccessMode.ReadWrite;
     /**
      * Describes the current operational state of a `VirtualInputManager`.
      *
