@@ -51,6 +51,8 @@ interface Services {
     CollaboratorsService: CollaboratorsService;
     CollectionService: CollectionService;
     CommerceService: CommerceService;
+    ComputeFunctionEditingService: ComputeFunctionEditingService;
+    ComputeFunctionService: ComputeFunctionService;
     ConfigService: ConfigService;
     ConfigureServerService: ConfigureServerService;
     ConnectivityService: ConnectivityService;
@@ -62,6 +64,7 @@ interface Services {
     CoreScriptDebuggingManagerHelper: CoreScriptDebuggingManagerHelper;
     CreationDBService: CreationDBService;
     CreatorStoreService: CreatorStoreService;
+    CrossDMCommandService: CrossDMCommandService;
     CrossDMScriptChangeListener: CrossDMScriptChangeListener;
     DataModelChangeLogService: DataModelChangeLogService;
     DataStoreService: DataStoreService;
@@ -119,6 +122,7 @@ interface Services {
     ILegacyStudioBridge: ILegacyStudioBridge;
     ImageScreenCaptureService: ImageScreenCaptureService;
     IncrementalPatchBuilder: IncrementalPatchBuilder;
+    InputDebugService: InputDebugService;
     InputReplayService: InputReplayService;
     InsertService: InsertService;
     InstanceExtensionsService: InstanceExtensionsService;
@@ -135,9 +139,11 @@ interface Services {
     LanguageService: LanguageService;
     LegacyStudioBridge: LegacyStudioBridge;
     Lighting: Lighting;
+    LinkedInstanceService: LinkedInstanceService;
     LinkingService: LinkingService;
     LiveScriptingService: LiveScriptingService;
     LiveSyncService: LiveSyncService;
+    LoadedFileService: LoadedFileService;
     LocalizationService: LocalizationService;
     LodDataService: LodDataService;
     LogReporterService: LogReporterService;
@@ -303,6 +309,7 @@ interface Services {
     VideoCaptureService: VideoCaptureService;
     VideoScreenCaptureService: VideoScreenCaptureService;
     VideoService: VideoService;
+    VirtualFileSystem: VirtualFileSystem;
     VisibilityCheckDispatcher: VisibilityCheckDispatcher;
     VisualizationModeService: VisualizationModeService;
     VoiceChatInternal: VoiceChatInternal;
@@ -868,7 +875,6 @@ interface Instances extends Services, CreatableInstances {
 interface Objects extends Instances {
     AnimationNode: AnimationNode;
     AppHandle: AppHandle;
-    Blob: Blob;
     Capture: Capture;
     ConfigSnapshot: ConfigSnapshot;
     DataModelDiff: DataModelDiff;
@@ -877,6 +883,7 @@ interface Objects extends Instances {
     ExecutedRemoteCommand: ExecutedRemoteCommand;
     FeatureMatchingSession: FeatureMatchingSession;
     FeatureSearchParams: FeatureSearchParams;
+    LoadedFile: LoadedFile;
     Logger: Logger;
     LuauExpression: LuauExpression;
     MLSession: MLSession;
@@ -951,21 +958,6 @@ interface AppHandle extends RBXObject {
      * @deprecated
      */
     readonly _nominal_AppHandle: unique symbol;
-}
-/**
- * - **Tags**: NotCreatable, NotReplicated
- *
- * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/Blob)
- */
-interface Blob extends RBXObject {
-    /**
-     * **DO NOT USE!**
-     *
-     * This field exists to force TypeScript to recognize this as a nominal type
-     * @hidden
-     * @deprecated
-     */
-    readonly _nominal_Blob: unique symbol;
 }
 /**
  * A class which defines a piece of content, such as a screenshot or video, taken in-experience.
@@ -1552,6 +1544,8 @@ interface AnimationNodeDefinition extends Instance {
     readonly _nominal_AnimationNodeDefinition: unique symbol;
 }
 /**
+ * Plays back `Content` such as an `AnimatedImage`.
+ *
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AnimationPlayer)
  */
 interface AnimationPlayer extends Instance {
@@ -2421,6 +2415,8 @@ interface AvatarAbilityRules extends Instance {
     readonly _nominal_AvatarAbilityRules: unique symbol;
 }
 /**
+ * Avatar rules that turn off accessory effects and limit the size of rigid accessories.
+ *
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarAccessoryRules)
  */
 interface AvatarAccessoryRules extends Instance {
@@ -2434,6 +2430,8 @@ interface AvatarAccessoryRules extends Instance {
     readonly _nominal_AvatarAccessoryRules: unique symbol;
 }
 /**
+ * Avatar rules that choose which animation pack characters use.
+ *
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules)
  */
 interface AvatarAnimationRules extends Instance {
@@ -2447,6 +2445,8 @@ interface AvatarAnimationRules extends Instance {
     readonly _nominal_AvatarAnimationRules: unique symbol;
 }
 /**
+ * Avatar rules that limit a character's height and body scales.
+ *
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarBodyRules)
  */
 interface AvatarBodyRules extends Instance {
@@ -2475,6 +2475,8 @@ interface AvatarChatService extends Instance {
     readonly _nominal_AvatarChatService: unique symbol;
 }
 /**
+ * Avatar rules that limit how far layered clothing can extend from the body.
+ *
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarClothingRules)
  */
 interface AvatarClothingRules extends Instance {
@@ -2488,6 +2490,8 @@ interface AvatarClothingRules extends Instance {
     readonly _nominal_AvatarClothingRules: unique symbol;
 }
 /**
+ * Avatar rules that control how a character collides with the world and detects touches.
+ *
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarCollisionRules)
  */
 interface AvatarCollisionRules extends Instance {
@@ -2563,6 +2567,8 @@ interface AvatarImportService extends Instance {
     readonly _nominal_AvatarImportService: unique symbol;
 }
 /**
+ * A container of avatar rules objects that can be applied to a character in place of the experience's Avatar Settings.
+ *
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarRules)
  */
 interface AvatarRules extends Instance {
@@ -3900,6 +3906,36 @@ interface CompositeValueCurve extends Instance {
     readonly _nominal_CompositeValueCurve: unique symbol;
 }
 /**
+ * - **Tags**: NotCreatable, Service
+ *
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ComputeFunctionEditingService)
+ */
+interface ComputeFunctionEditingService extends Instance {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_ComputeFunctionEditingService: unique symbol;
+}
+/**
+ * - **Tags**: NotCreatable, Service, NotReplicated
+ *
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ComputeFunctionService)
+ */
+interface ComputeFunctionService extends Instance {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_ComputeFunctionService: unique symbol;
+}
+/**
  * A game service that gives access to in-experience configuration with updates in real time.
  *
  * - **Tags**: NotCreatable, Service, NotReplicated
@@ -4586,6 +4622,21 @@ interface CreatorStoreService extends Instance {
      * @deprecated
      */
     readonly _nominal_CreatorStoreService: unique symbol;
+}
+/**
+ * - **Tags**: NotCreatable, Service, NotReplicated
+ *
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/CrossDMCommandService)
+ */
+interface CrossDMCommandService extends Instance {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_CrossDMCommandService: unique symbol;
 }
 /**
  * - **Tags**: NotCreatable, Service, NotReplicated
@@ -7676,6 +7727,21 @@ interface InputContext extends Instance {
     readonly _nominal_InputContext: unique symbol;
 }
 /**
+ * - **Tags**: NotCreatable, Service, NotReplicated
+ *
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/InputDebugService)
+ */
+interface InputDebugService extends Instance {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_InputDebugService: unique symbol;
+}
+/**
  * An object created when an input begins that describes a particular user input.
  *
  * - **Tags**: NotCreatable
@@ -8359,6 +8425,21 @@ interface Lighting extends Instance {
 /**
  * - **Tags**: NotCreatable, Service, NotReplicated
  *
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/LinkedInstanceService)
+ */
+interface LinkedInstanceService extends Instance {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_LinkedInstanceService: unique symbol;
+}
+/**
+ * - **Tags**: NotCreatable, Service, NotReplicated
+ *
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/LinkingService)
  */
 interface LinkingService extends Instance {
@@ -8400,6 +8481,21 @@ interface LiveSyncService extends Instance {
      * @deprecated
      */
     readonly _nominal_LiveSyncService: unique symbol;
+}
+/**
+ * - **Tags**: NotCreatable, Service, NotReplicated
+ *
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/LoadedFileService)
+ */
+interface LoadedFileService extends Instance {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_LoadedFileService: unique symbol;
 }
 /**
  * Handles automated translation.
@@ -11418,7 +11514,7 @@ interface Plugin extends Instance {
      */
     Negate(this: Plugin, objects: Array<Instance>): Array<Instance>;
     /**
-     * **Deprecated:**
+     * **Deprecated:** This function is deprecated and should not be used in new work. Use `ScriptEditorService:OpenScriptDocumentAsync()` instead.
      *
      * Used to open the given script instance in an editor window, in Roblox studio, at the given line. If no line is given as an argument it will default to 1.
      *
@@ -14399,8 +14495,6 @@ interface Smoke extends Instance {
     readonly _nominal_Smoke: unique symbol;
 }
 /**
- * A service that converts a place's legacy smooth terrain voxels into the newer signed-distance-field (SDF) representation.
- *
  * - **Tags**: NotCreatable, Service, NotReplicated
  *
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/SmoothVoxelsUpgraderService)
@@ -16538,6 +16632,20 @@ interface StudioService extends Instance {
      */
     GizmoRaycast(this: StudioService, origin: Vector3, direction: Vector3, raycastParams?: RaycastParams): RaycastResult | undefined;
     /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/StudioService#PromptAccessDirectoryAsync)
+     */
+    PromptAccessDirectoryAsync(this: StudioService, reason: string, mountDir: string, options?: object): string | undefined;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/StudioService#PromptAccessFilesAsync)
+     */
+    PromptAccessFilesAsync(this: StudioService, reason: string, mountDir: string, options?: object): Array<unknown> | undefined;
+    /**
      * **Deprecated:**
      *
      * Prompts the current Studio user to select one file to add as a `File`.
@@ -16593,6 +16701,12 @@ interface StudioService extends Instance {
      * @returns The imported `Files`. Returns an empty list if no files were selected. Returns `nil` if the user selected one or more files that were too large (FileSize greater than 100 megabytes).
      */
     PromptImportFilesAsync(this: StudioService, fileTypeFilter?: Array<unknown>): Array<Instance>;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/StudioService#AccessRevoked)
+     */
+    readonly AccessRevoked: RBXScriptSignal<(path: string) => void>;
 }
 /**
  * Service allowing plugins to automate and customize Test and Run mode testing.
@@ -18643,6 +18757,91 @@ interface VideoService extends Instance {
     readonly _nominal_VideoService: unique symbol;
 }
 /**
+ * - **Tags**: NotCreatable, Service, NotReplicated
+ *
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/VirtualFileSystem)
+ */
+interface VirtualFileSystem extends Instance {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_VirtualFileSystem: unique symbol;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/VirtualFileSystem#CreateDirectoryAsync)
+     */
+    CreateDirectoryAsync(this: VirtualFileSystem, path: string, options?: object): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/VirtualFileSystem#ExistsAsync)
+     */
+    ExistsAsync(this: VirtualFileSystem, path: string): boolean;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/VirtualFileSystem#GetInfoAsync)
+     */
+    GetInfoAsync(this: VirtualFileSystem, path: string): object;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/VirtualFileSystem#GetMountsAsync)
+     */
+    GetMountsAsync(this: VirtualFileSystem): Array<unknown>;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/VirtualFileSystem#ListAsync)
+     */
+    ListAsync(this: VirtualFileSystem, path: string): Array<unknown>;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/VirtualFileSystem#ListInfoAsync)
+     */
+    ListInfoAsync(this: VirtualFileSystem, path: string): Array<unknown>;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/VirtualFileSystem#ReadAsync)
+     */
+    ReadAsync(this: VirtualFileSystem, path: string): buffer;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/VirtualFileSystem#RemoveAsync)
+     */
+    RemoveAsync(this: VirtualFileSystem, path: string, options?: object): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/VirtualFileSystem#UnmountAsync)
+     */
+    UnmountAsync(this: VirtualFileSystem, pluginPath: string): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/VirtualFileSystem#WriteAsync)
+     */
+    WriteAsync(this: VirtualFileSystem, path: string, contents: buffer, options?: object): void;
+}
+/**
  * Service that schedules and runs viewability checks for immersive ad instances in a place.
  *
  * - **Tags**: NotCreatable, Service
@@ -18836,6 +19035,21 @@ interface WrapTextureTransfer extends Instance {
      * @deprecated
      */
     readonly _nominal_WrapTextureTransfer: unique symbol;
+}
+/**
+ * - **Tags**: NotCreatable, NotReplicated
+ *
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/LoadedFile)
+ */
+interface LoadedFile extends RBXObject {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_LoadedFile: unique symbol;
 }
 /**
  * A named logger that emits structured log entries scoped to a hierarchical path.
