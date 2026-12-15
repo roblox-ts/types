@@ -26,6 +26,7 @@ interface Services {
     AudioFocusService: AudioFocusService;
     AuroraScriptService: AuroraScriptService;
     AuroraService: AuroraService;
+    AuthService: AuthService;
     AvatarChatService: AvatarChatService;
     AvatarCreationService: AvatarCreationService;
     AvatarEditorService: AvatarEditorService;
@@ -184,6 +185,7 @@ interface Services {
     PluginConnectionService: PluginConnectionService;
     PluginManagementService: PluginManagementService;
     PluginPolicyService: PluginPolicyService;
+    PluginService: PluginService;
     PolicyService: PolicyService;
     PopLatencyService: PopLatencyService;
     Preloaded: Preloaded;
@@ -313,6 +315,7 @@ interface CreatableInstances {
     AlignPosition: AlignPosition;
     AngularVelocity: AngularVelocity;
     Animation: Animation;
+    AnimationBinding: AnimationBinding;
     AnimationConstraint: AnimationConstraint;
     AnimationController: AnimationController;
     AnimationGraphDefinition: AnimationGraphDefinition;
@@ -493,6 +496,7 @@ interface CreatableInstances {
     MotorFeature: MotorFeature;
     NavigationGenerator: NavigationGenerator;
     NavigationLink: NavigationLink;
+    NavigationMeshConfiguration: NavigationMeshConfiguration;
     NavigationModifier: NavigationModifier;
     NegateOperation: NegateOperation;
     NoCollisionConstraint: NoCollisionConstraint;
@@ -514,6 +518,7 @@ interface CreatableInstances {
     PitchShiftSoundEffect: PitchShiftSoundEffect;
     Plane: Plane;
     PlaneConstraint: PlaneConstraint;
+    PlayerRole: PlayerRole;
     PluginCapabilities: PluginCapabilities;
     PointLight: PointLight;
     Pose: Pose;
@@ -743,6 +748,7 @@ interface Instances extends Services, CreatableInstances {
     MetaBreakpoint: MetaBreakpoint;
     MetaBreakpointContext: MetaBreakpointContext;
     Mouse: Mouse;
+    NavigationPathFollower: NavigationPathFollower;
     NetworkMarker: NetworkMarker;
     OpenCloudApiV1: OpenCloudApiV1;
     OrderedDataStore: OrderedDataStore;
@@ -848,9 +854,11 @@ interface Objects extends Instances {
     TerrainReadOperation: TerrainReadOperation;
     TerrainWriteOperation: TerrainWriteOperation;
     TestCase: TestCase;
+    TestDiscovery: TestDiscovery;
     TestExecutionContext: TestExecutionContext;
     TestFailure: TestFailure;
     TestResult: TestResult;
+    TestRunRequest: TestRunRequest;
     TestRunResult: TestRunResult;
     TestSuite: TestSuite;
     VideoCapture: VideoCapture;
@@ -3974,6 +3982,19 @@ interface Animation extends Instance {
     AnimationId: ContentId;
 }
 /**
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AnimationBinding)
+ */
+interface AnimationBinding extends Instance {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_AnimationBinding: unique symbol;
+}
+/**
  * Represents all types of animation data that the Roblox animation system can consume.
  *
  * - **Tags**: NotCreatable
@@ -5347,7 +5368,7 @@ interface AssetService extends Instance {
      * @param requestParameters Options table containing asset metadata: - `Name` – Name of the asset as a string. Defaults to `[object.Name]`.
      * - `Description` – Description of the asset as a string. Defaults to   `"Created with AssetService:CreateAssetAsync"`.
      * - `CreatorId` – ID of the asset creator as a number. Defaults to the   logged in Roblox Studio user for Plugin context. Required for Open   Cloud Luau Execution context.
-     * - `CreatorType` – `AssetCreatorType` indicating the type of asset   creator. Defaults to `AssetCreatorType.User` in Plugin context.   Required for Open Cloud Luau Execution context.
+     * - `CreatorType` – `AssetCreatorType` indicating the type of asset   creator. Defaults to `AssetCreatorType.User`.
      * - `IsPackage` – Boolean value, only applicable to the   `AssetType.Model` type. Defaults to `true`.
      *
      *
@@ -5373,7 +5394,7 @@ interface AssetService extends Instance {
      * @param requestParameters Options table containing asset metadata: - `Name` – A `string`. Name of the asset. Default: object.Name.
      * - `Description` – A `string`. Description of the asset. Default:   "Created with AssetService:CreateAssetAsync".
      * - `CreatorId` – A `number`. ID of the asset creator. Default: The   logged in Roblox Studio user for Plugin context. Required for Open   Cloud Luau Execution context.
-     * - `CreatorType` – A `AssetCreatorType`. Type of asset creator.   Default: `AssetCreatorType.User` in Plugin context. Required   for Open Cloud Luau Execution context.
+     * - `CreatorType` – A `AssetCreatorType`. Type of asset creator.   Default: `AssetCreatorType.User`.
      * - `IsPackage` – A `bool`. Only applicable to the   `AssetType.Model` type. Default: true.
      *
      *
@@ -5484,6 +5505,13 @@ interface AssetService extends Instance {
      * @returns `PlaceId` of the new place.
      */
     CreatePlaceInPlayerInventoryAsync(this: AssetService, player: Player, placeName: string, templatePlaceID: number, description: string): number;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AssetService#CreatePlatformContentAsync)
+     */
+    CreatePlatformContentAsync(this: AssetService, object: RBXObject, assetType: CastsToEnum<Enum.AssetType>, options?: object): Content;
     /**
      * Creates a new `SurfaceAppearance` object using the provided content maps.
      *
@@ -5756,7 +5784,6 @@ interface Atmosphere extends Instance {
     Offset: number;
     /**
      * - **ThreadSafety**: ReadSafe
-     * - **Tags**: NotBrowsable
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/Atmosphere#StartDistance)
      */
@@ -6939,6 +6966,12 @@ interface AudioEmitter extends Instance {
      */
     GetOutputPins(this: AudioEmitter): Array<unknown>;
     /**
+     * - **ThreadSafety**: Safe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AudioEmitter#GetWorldCFrame)
+     */
+    GetWorldCFrame(this: AudioEmitter): CFrame | undefined;
+    /**
      * Sets the angle attenuation curve that the `AudioEmitter` should use, or uses a constant curve of volume `1` if none is provided.
      *
      * - **ThreadSafety**: Unsafe
@@ -7654,6 +7687,12 @@ interface AudioListener extends Instance {
      * @returns An array of strings representing valid pin names.
      */
     GetOutputPins(this: AudioListener): Array<unknown>;
+    /**
+     * - **ThreadSafety**: Safe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AudioListener#GetWorldCFrame)
+     */
+    GetWorldCFrame(this: AudioListener): CFrame | undefined;
     /**
      * Sets the angle attenuation curve that the `AudioListener` should use, or uses a constant curve of volume `1` if none is provided.
      *
@@ -9350,6 +9389,35 @@ interface AuroraService extends Instance {
     readonly Step: RBXScriptSignal<() => void>;
 }
 /**
+ * - **Tags**: NotCreatable, Service, NotReplicated
+ *
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AuthService)
+ */
+interface AuthService extends Instance {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_AuthService: unique symbol;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AuthService#CanPromptAccountLinkAsync)
+     */
+    CanPromptAccountLinkAsync(this: AuthService): Enum.AccountLinkAvailability;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AuthService#PromptAccountLinkAsync)
+     */
+    PromptAccountLinkAsync(this: AuthService, authorizeUrl: string): Enum.PromptAccountLinkResult;
+}
+/**
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarAbilityRules)
  */
 interface AvatarAbilityRules extends Instance {
@@ -9385,6 +9453,8 @@ interface AvatarAccessoryRules extends Instance {
      */
     AccessoryMode: Enum.AvatarSettingsAccessoryMode;
     /**
+     * The asset ID override applied to the character's back accessory slot.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9408,6 +9478,8 @@ interface AvatarAccessoryRules extends Instance {
      */
     EnableSound: boolean;
     /**
+     * Whether `AssetType.SpawnEffect` accessories play when the character spawns.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarAccessoryRules#EnableSpawnEffects)
@@ -9422,6 +9494,8 @@ interface AvatarAccessoryRules extends Instance {
      */
     EnableVFX: boolean;
     /**
+     * The asset ID override applied to the character's face accessory slot.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9429,6 +9503,8 @@ interface AvatarAccessoryRules extends Instance {
      */
     FaceAccessoryOverride: number;
     /**
+     * The asset ID override applied to the character's front accessory slot.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9436,6 +9512,8 @@ interface AvatarAccessoryRules extends Instance {
      */
     FrontAccessoryOverride: number;
     /**
+     * The asset ID override applied to the character's hair accessory slot.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9443,6 +9521,8 @@ interface AvatarAccessoryRules extends Instance {
      */
     HairAccessoryOverride: number;
     /**
+     * The asset ID override applied to the character's head accessory (hat) slot.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9466,6 +9546,8 @@ interface AvatarAccessoryRules extends Instance {
      */
     LimitMethod: Enum.AvatarSettingsAccessoryLimitMethod;
     /**
+     * The asset ID override applied to the character's neck accessory slot.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9473,6 +9555,8 @@ interface AvatarAccessoryRules extends Instance {
      */
     NeckAccessoryOverride: number;
     /**
+     * The asset ID override applied to the character's shoulder accessory slot.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9480,6 +9564,8 @@ interface AvatarAccessoryRules extends Instance {
      */
     ShoulderAccessoryOverride: number;
     /**
+     * The asset ID override applied to the character's waist accessory slot.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9510,12 +9596,16 @@ interface AvatarAnimationRules extends Instance {
      */
     AnimationPacksMode: Enum.AvatarSettingsAnimationPacksMode;
     /**
+     * The asset ID override applied to the character's cheer emote.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules#CheerEmoteOverride)
      */
     CheerEmoteOverride: number;
     /**
+     * The asset ID override applied to the character's climbing animation.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9523,24 +9613,32 @@ interface AvatarAnimationRules extends Instance {
      */
     ClimbAnimationOverride: number;
     /**
+     * The asset ID override applied to the character's second dance emote.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules#Dance2EmoteOverride)
      */
     Dance2EmoteOverride: number;
     /**
+     * The asset ID override applied to the character's third dance emote.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules#Dance3EmoteOverride)
      */
     Dance3EmoteOverride: number;
     /**
+     * The asset ID override applied to the character's first dance emote.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules#DanceEmoteOverride)
      */
     DanceEmoteOverride: number;
     /**
+     * The asset ID override applied to the character's falling animation.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9548,6 +9646,8 @@ interface AvatarAnimationRules extends Instance {
      */
     FallAnimationOverride: number;
     /**
+     * The asset ID override applied to the character's alternate idle animation.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9555,6 +9655,8 @@ interface AvatarAnimationRules extends Instance {
      */
     IdleAltAnimationOverride: number;
     /**
+     * The asset ID override applied to the character's idle animation.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9562,6 +9664,8 @@ interface AvatarAnimationRules extends Instance {
      */
     IdleAnimationOverride: number;
     /**
+     * The asset ID override applied to the character's jumping animation.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9569,12 +9673,16 @@ interface AvatarAnimationRules extends Instance {
      */
     JumpAnimationOverride: number;
     /**
+     * The asset ID override applied to the character's laugh emote.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules#LaughEmoteOverride)
      */
     LaughEmoteOverride: number;
     /**
+     * The asset ID override applied to the character's mood animation.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9582,12 +9690,16 @@ interface AvatarAnimationRules extends Instance {
      */
     MoodAnimationOverride: number;
     /**
+     * The asset ID override applied to the character's point emote.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules#PointEmoteOverride)
      */
     PointEmoteOverride: number;
     /**
+     * The asset ID override applied to the character's running animation.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9595,6 +9707,8 @@ interface AvatarAnimationRules extends Instance {
      */
     RunAnimationOverride: number;
     /**
+     * The asset ID override applied to the character's swimming animation.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9602,6 +9716,8 @@ interface AvatarAnimationRules extends Instance {
      */
     SwimAnimationOverride: number;
     /**
+     * The asset ID override applied to the character's idle-while-swimming animation.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9609,6 +9725,8 @@ interface AvatarAnimationRules extends Instance {
      */
     SwimIdleAnimationOverride: number;
     /**
+     * The asset ID override applied to the character's walking animation.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9616,6 +9734,8 @@ interface AvatarAnimationRules extends Instance {
      */
     WalkAnimationOverride: number;
     /**
+     * The asset ID override applied to the character's wave emote.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarAnimationRules#WaveEmoteOverride)
@@ -9637,6 +9757,8 @@ interface AvatarBodyRules extends Instance {
      */
     readonly _nominal_AvatarBodyRules: unique symbol;
     /**
+     * The rig type a character is morphed to when these rules are applied through the experience's Avatar Settings.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarBodyRules#AvatarType)
@@ -9699,6 +9821,8 @@ interface AvatarBodyRules extends Instance {
      */
     CustomWorldHeight: NumberRange;
     /**
+     * The asset ID override applied to the character's `Head`.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9706,6 +9830,8 @@ interface AvatarBodyRules extends Instance {
      */
     HeadOverride: number;
     /**
+     * The asset ID override applied to the character's `LeftArm`.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9713,6 +9839,8 @@ interface AvatarBodyRules extends Instance {
      */
     LeftArmOverride: number;
     /**
+     * The asset ID override applied to the character's `LeftLeg`.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9720,6 +9848,8 @@ interface AvatarBodyRules extends Instance {
      */
     LeftLegOverride: number;
     /**
+     * The asset ID override applied to the character's `RightArm`.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9727,6 +9857,8 @@ interface AvatarBodyRules extends Instance {
      */
     RightArmOverride: number;
     /**
+     * The asset ID override applied to the character's `RightLeg`.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9742,6 +9874,8 @@ interface AvatarBodyRules extends Instance {
      */
     ScaleMode: Enum.AvatarSettingsScaleMode;
     /**
+     * The asset ID override applied to the character's `Torso`.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9779,6 +9913,8 @@ interface AvatarClothingRules extends Instance {
      */
     readonly _nominal_AvatarClothingRules: unique symbol;
     /**
+     * The asset ID override applied to the character's classic `Pants`.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9786,6 +9922,8 @@ interface AvatarClothingRules extends Instance {
      */
     ClassicPantsOverride: number;
     /**
+     * The asset ID override applied to the character's classic `Shirt`.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9793,6 +9931,8 @@ interface AvatarClothingRules extends Instance {
      */
     ClassicShirtOverride: number;
     /**
+     * The asset ID override applied to the character's classic `GraphicTShirt`.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9808,6 +9948,8 @@ interface AvatarClothingRules extends Instance {
      */
     ClothingMode: Enum.AvatarSettingsClothingMode;
     /**
+     * The asset ID override applied to the character's dress/skirt layered clothing slot.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9815,6 +9957,8 @@ interface AvatarClothingRules extends Instance {
      */
     DressSkirtAccessoryOverride: number;
     /**
+     * The asset ID override applied to the character's jacket layered clothing slot.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9822,6 +9966,8 @@ interface AvatarClothingRules extends Instance {
      */
     JacketAccessoryOverride: number;
     /**
+     * The asset ID override applied to the character's left shoe layered clothing slot.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9837,6 +9983,8 @@ interface AvatarClothingRules extends Instance {
      */
     LimitBounds: Vector3;
     /**
+     * The asset ID override applied to the character's pants layered clothing slot.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9844,6 +9992,8 @@ interface AvatarClothingRules extends Instance {
      */
     PantsAccessoryOverride: number;
     /**
+     * The asset ID override applied to the character's right shoe layered clothing slot.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9851,6 +10001,8 @@ interface AvatarClothingRules extends Instance {
      */
     RightShoeAccessoryOverride: number;
     /**
+     * The asset ID override applied to the character's layered shirt clothing slot.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9858,6 +10010,8 @@ interface AvatarClothingRules extends Instance {
      */
     ShirtAccessoryOverride: number;
     /**
+     * The asset ID override applied to the character's shorts layered clothing slot.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9865,6 +10019,8 @@ interface AvatarClothingRules extends Instance {
      */
     ShortsAccessoryOverride: number;
     /**
+     * The asset ID override applied to the character's sweater layered clothing slot.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9872,6 +10028,8 @@ interface AvatarClothingRules extends Instance {
      */
     SweaterAccessoryOverride: number;
     /**
+     * The asset ID override applied to the character's layered T-shirt clothing slot.
+     *
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
      *
@@ -9894,6 +10052,8 @@ interface AvatarCollisionRules extends Instance {
      */
     readonly _nominal_AvatarCollisionRules: unique symbol;
     /**
+     * Whether a character's body parts can collide with each other and the world after the character dies.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarCollisionRules#BodyPartsCollidableOnDeath)
@@ -9908,6 +10068,8 @@ interface AvatarCollisionRules extends Instance {
      */
     CollisionMode: Enum.AvatarSettingsCollisionMode;
     /**
+     * The size, in studs, of the hitbox used when `TouchAndQueryDetectionMode` is `AvatarSettingsTouchAndQueryDetectionMode.UseHitbox`.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarCollisionRules#HitboxSize)
@@ -10928,6 +11090,8 @@ interface BadgeService extends Instance {
      * @param userId The `UserId` of the player to check for ownership of the specified badges.
      * @param badgeIds The list of IDs of the badges to check ownership of. Maximum length of 10.
      * @returns The list of badge IDs the given user owns out of the provided badge IDs. Empty if none of the provided badges are owned by the given user. Not guaranteed to be in the same order as the input list. Some badge IDs may be omitted if the user with the target `userId` has not recently been in the server and the badge IDs are not associated with the requesting experience.
+     *
+     * @deprecated GetUserBadgesAsync
      */
     CheckUserBadgesAsync(this: BadgeService, userId: User, badgeIds: Array<unknown>): Array<unknown>;
     /**
@@ -11825,6 +11989,14 @@ interface StarterGui extends BasePlayerGui {
      */
     ShowDevelopmentGui: boolean;
     /**
+     * Controls whether the gamepad virtual cursor is enabled for navigating `GuiObjects` with a controller.
+     *
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/StarterGui#VirtualCursorMode)
+     */
+    VirtualCursorMode: Enum.VirtualCursorMode;
+    /**
      * Returns whether the given `CoreGuiType`is enabled, or if it has been disabled using `StarterGui:SetCoreGuiEnabled()`.
      *
      * - **ThreadSafety**: Unsafe
@@ -12166,6 +12338,8 @@ interface WrapLayer extends BaseWrap {
      */
     Enabled: boolean;
     /**
+     * A fitting map that, per vertex, allows the layer's fit to move and scale along the avatar root's X, Y, and Z axes independently, without rotating.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/WrapLayer#NonUniformScaleContent)
@@ -12226,6 +12400,8 @@ interface WrapLayer extends BaseWrap {
      */
     readonly ReferenceOriginWorld: CFrame;
     /**
+     * A fitting map that, per vertex, allows the layer's fit to move, rotate, and uniformly scale.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/WrapLayer#RotateUniformScaleContent)
@@ -12245,12 +12421,16 @@ interface WrapLayer extends BaseWrap {
      */
     get ShrinkFactor(): number;
     /**
+     * Controls how strongly this layer's inner cage is held to the underlying body or clothing it wraps, versus being allowed to reshape to fit this layer.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/WrapLayer#TargetShaping)
      */
     TargetShaping: number;
     /**
+     * A fitting map that, per vertex, allows the layer's fit to move and uniformly scale, without rotating.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/WrapLayer#UniformScaleContent)
@@ -13110,6 +13290,110 @@ interface BranchService extends Instance {
      * @deprecated
      */
     readonly _nominal_BranchService: unique symbol;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/BranchService#CancelMerge)
+     */
+    CancelMerge(this: BranchService): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/BranchService#CompleteMerge)
+     */
+    CompleteMerge(this: BranchService): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/BranchService#FindInstanceByIdentity)
+     */
+    FindInstanceByIdentity(this: BranchService, identity: ScopedInstanceIdentity): Instance | undefined;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/BranchService#GetInstanceConflicts)
+     */
+    GetInstanceConflicts(this: BranchService): Array<unknown>;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/BranchService#GetMergeChanges)
+     */
+    GetMergeChanges(this: BranchService): DataModelDiff;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/BranchService#GetMergeResolution)
+     */
+    GetMergeResolution(this: BranchService, identity: ScopedInstanceIdentity, propName?: string): Enum.MergeResolution;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/BranchService#GetMergeStatus)
+     */
+    GetMergeStatus(this: BranchService): Enum.MergeStatus;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/BranchService#SetMergeResolution)
+     */
+    SetMergeResolution(this: BranchService, identity: ScopedInstanceIdentity, propName: string | undefined, resolution: CastsToEnum<Enum.MergeResolution>): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/BranchService#ArchiveBranchAsync)
+     */
+    ArchiveBranchAsync(this: BranchService, branchPlaceId: number): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/BranchService#CreateBranchAsync)
+     */
+    CreateBranchAsync(this: BranchService, sourcePlaceId: number, sourceVersionNumber: number | undefined, name: string): object;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/BranchService#GetBranchesAsync)
+     */
+    GetBranchesAsync(this: BranchService, placeId: number, archived: boolean): object;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/BranchService#GetMergeDetailsAsync)
+     */
+    GetMergeDetailsAsync(this: BranchService, identities: Array<unknown>, maxValueBytes?: number): Array<unknown>;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/BranchService#GetMergeSideCopyAsync)
+     */
+    GetMergeSideCopyAsync(this: BranchService, identity: ScopedInstanceIdentity, side: CastsToEnum<Enum.MergeResolution>): Instance | undefined;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/BranchService#RestoreBranchAsync)
+     */
+    RestoreBranchAsync(this: BranchService, branchPlaceId: number): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/BranchService#StartMergeAsync)
+     */
+    StartMergeAsync(this: BranchService, sourcePlaceId: number, ancestorVersion: number): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/BranchService#UpdateBranchAsync)
+     */
+    UpdateBranchAsync(this: BranchService, branchPlaceId: number, status: CastsToEnum<Enum.BranchStatus>, name: string): object;
 }
 /**
  * - **Tags**: NotReplicated
@@ -20439,6 +20723,18 @@ interface FaceControls extends Instance {
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/FaceControls#UpperLipSuck)
      */
     UpperLipSuck: number;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/FaceControls#GetStaticFacialPose)
+     */
+    GetStaticFacialPose(this: FaceControls): FaceControls;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/FaceControls#SetStaticFacialPose)
+     */
+    SetStaticFacialPose(this: FaceControls, pose: Instance): void;
 }
 /**
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/CustomFaceControls)
@@ -21537,9 +21833,14 @@ interface GenerationService extends Instance {
      */
     readonly _nominal_GenerationService: unique symbol;
     /**
+     * Reports a model generation job's status, by job id or idempotency key.
+     *
      * - **ThreadSafety**: Unsafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/GenerationService#GetModelGenerationStatus)
+     * @param this Service that allows developers to generate 3D objects from text prompts.
+     * @param jobIdOrKey The job id returned by `StartModelGenerationAsync()`, or the `IdempotencyKey` it was started with.
+     * @returns A dictionary with `JobId`, `Status`, `ModelId` and, when known, `IdempotencyKey`, `Error` and `AssetId`. `Status` is a string that is one of `Running`, `Completed`, `Failed` or `Canceled`.
      */
     GetModelGenerationStatus(this: GenerationService, jobIdOrKey: string): object;
     /**
@@ -21596,24 +21897,39 @@ interface GenerationService extends Instance {
      */
     GenerateModelAsync(this: GenerationService, inputs: object, schema: object, options?: object): unknown;
     /**
+     * Returns the user's generation balance as JSON text.
+     *
      * - **ThreadSafety**: Unsafe
      * - **Tags**: Yields
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/GenerationService#GetGenerationBalanceAsync)
+     * @param this Service that allows developers to generate 3D objects from text prompts.
+     * @returns A JSON string with the user's generation balance and limits.
      */
     GetGenerationBalanceAsync(this: GenerationService): string;
     /**
+     * Returns registry details for models, optionally for a given input, as JSON text.
+     *
      * - **ThreadSafety**: Unsafe
      * - **Tags**: Yields
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/GenerationService#GetGenerationDetailsAsync)
+     * @param this Service that allows developers to generate 3D objects from text prompts.
+     * @param modelIds An array of 1 to 50 registry model ids.
+     * @param input An optional model-specific qualifier such as `{ mode = "preview" }`. When non-empty, `modelIds` must contain exactly one id.
+     * @returns A JSON string with the registry's details for each model.
      */
     GetGenerationDetailsAsync(this: GenerationService, modelIds: Array<unknown>, input: object): string;
     /**
+     * Returns a registry model's input and output JSON schemas, as JSON text.
+     *
      * - **ThreadSafety**: Unsafe
      * - **Tags**: Yields
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/GenerationService#GetGenerationModelSchemaAsync)
+     * @param this Service that allows developers to generate 3D objects from text prompts.
+     * @param modelId The registry model id.
+     * @returns A JSON string with the model's input and output schemas.
      */
     GetGenerationModelSchemaAsync(this: GenerationService, modelId: string): string;
     /**
@@ -21631,10 +21947,15 @@ interface GenerationService extends Instance {
      */
     GetVideoGenTriggersAsync(this: GenerationService, sessionId: string, lookbackSeconds: number): object;
     /**
+     * Lists the models the generation registry offers, as JSON text.
+     *
      * - **ThreadSafety**: Unsafe
      * - **Tags**: Yields
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/GenerationService#ListGenerationModelsAsync)
+     * @param this Service that allows developers to generate 3D objects from text prompts.
+     * @param query A dictionary that may contain `query`, `category`, `limit`, `cursor` and `tags`.
+     * @returns A JSON string with the matching models and paging information.
      */
     ListGenerationModelsAsync(this: GenerationService, query: object): string;
     /**
@@ -21650,10 +21971,15 @@ interface GenerationService extends Instance {
      */
     LoadGeneratedMeshAsync(this: GenerationService, generationId: string): MeshPart;
     /**
+     * Loads a completed model generation job's result, publishing it first when needed.
+     *
      * - **ThreadSafety**: Unsafe
      * - **Tags**: Yields
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/GenerationService#LoadModelGenerationResultAsync)
+     * @param this Service that allows developers to generate 3D objects from text prompts.
+     * @param jobIdOrKey The job id or `IdempotencyKey` of a job whose status is `Completed`.
+     * @returns The generated asset as an `Instance`.
      */
     LoadModelGenerationResultAsync(this: GenerationService, jobIdOrKey: string): Instance | undefined;
     /**
@@ -21671,10 +21997,15 @@ interface GenerationService extends Instance {
      */
     SegmentMeshAsync(this: GenerationService, meshPart: MeshPart, schema: object, options?: object): unknown;
     /**
+     * Starts a model generation job on a gateway model that can be polled and loaded later.
+     *
      * - **ThreadSafety**: Unsafe
      * - **Tags**: Yields
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/GenerationService#StartModelGenerationAsync)
+     * @param this Service that allows developers to generate 3D objects from text prompts.
+     * @param request A dictionary with `ModelId` and `Input`, plus optional `IdempotencyKey` and `DisplayName`.
+     * @returns The job id. The method returns after the job is submitted, not when it finishes.
      */
     StartModelGenerationAsync(this: GenerationService, request: object): string;
     /**
@@ -31142,6 +31473,27 @@ interface InstanceFileSyncService extends Instance {
      * @deprecated
      */
     readonly _nominal_InstanceFileSyncService: unique symbol;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/InstanceFileSyncService#ResumeSyncAsync)
+     */
+    ResumeSyncAsync(this: InstanceFileSyncService, instance: Instance, conflictResolution?: CastsToEnum<Enum.SyncConflictResolution>): string;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/InstanceFileSyncService#StartSyncAsync)
+     */
+    StartSyncAsync(this: InstanceFileSyncService, instance: Instance, path: string, conflictResolution?: CastsToEnum<Enum.SyncConflictResolution>): string;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/InstanceFileSyncService#StopSyncAsync)
+     */
+    StopSyncAsync(this: InstanceFileSyncService, instance: Instance): void;
 }
 /**
  * - **Tags**: NotCreatable, Service, NotReplicated
@@ -32155,6 +32507,8 @@ interface Lighting extends Instance {
      */
     Ambient: Color3;
     /**
+     * Controls the overall contribution of ambient occlusion to the scene.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/Lighting#AmbientOcclusionIntensity)
@@ -32425,6 +32779,13 @@ interface LinkedInstanceService extends Instance {
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/LinkedInstanceService#Unlink)
      */
     Unlink(this: LinkedInstanceService, root: Instance): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/LinkedInstanceService#PublishToAssetAsync)
+     */
+    PublishToAssetAsync(this: LinkedInstanceService, root: Instance, options?: object): Content;
     /**
      * - **ThreadSafety**: Unsafe
      * - **Tags**: Yields
@@ -34178,6 +34539,12 @@ interface MaterialService extends Instance {
      * @param name Name of the MaterialVariant object.
      */
     SetBaseMaterialOverride(this: MaterialService, material: CastsToEnum<Enum.Material>, name: string): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/MaterialService#SetUse2022Materials)
+     */
+    SetUse2022Materials(this: MaterialService, enabled: boolean): void;
 }
 /**
  * Represent a variant of a Material.
@@ -35099,6 +35466,63 @@ interface NavigationGenerator extends Instance {
      * @deprecated
      */
     readonly _nominal_NavigationGenerator: unique symbol;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationGenerator#CFrame)
+     */
+    CFrame: CFrame;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationGenerator#Enabled)
+     */
+    Enabled: boolean;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationGenerator#GenerationScope)
+     */
+    GenerationScope: Enum.NavigationGenerationScope;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationGenerator#Position)
+     */
+    Position: Vector3;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationGenerator#Radius)
+     */
+    Radius: number;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationGenerator#WorldCFrame)
+     */
+    WorldCFrame: CFrame;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationGenerator#WorldPosition)
+     */
+    WorldPosition: Vector3;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationGenerator#AddNavigationMeshConfiguration)
+     */
+    AddNavigationMeshConfiguration(this: NavigationGenerator, configuration: NavigationMeshConfiguration): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationGenerator#RemoveNavigationMeshConfiguration)
+     */
+    RemoveNavigationMeshConfiguration(this: NavigationGenerator, configuration: NavigationMeshConfiguration): void;
 }
 /**
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationLink)
@@ -35112,6 +35536,79 @@ interface NavigationLink extends Instance {
      * @deprecated
      */
     readonly _nominal_NavigationLink: unique symbol;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationLink#Bidirectional)
+     */
+    Bidirectional: boolean;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationLink#EndAttachment)
+     */
+    EndAttachment: Attachment | undefined;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationLink#Label)
+     */
+    Label: string;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationLink#StartAttachment)
+     */
+    StartAttachment: Attachment | undefined;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationLink#TraversalType)
+     */
+    TraversalType: string;
+}
+/**
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationMeshConfiguration)
+ */
+interface NavigationMeshConfiguration extends Instance {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_NavigationMeshConfiguration: unique symbol;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationMeshConfiguration#AgentHeight)
+     */
+    AgentHeight: number;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationMeshConfiguration#AgentMaxSlopeAngle)
+     */
+    AgentMaxSlopeAngle: number;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationMeshConfiguration#AgentMaxStepHeight)
+     */
+    AgentMaxStepHeight: number;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationMeshConfiguration#AgentRadius)
+     */
+    AgentRadius: number;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationMeshConfiguration#SupportedMaterials)
+     */
+    SupportedMaterials: string;
 }
 /**
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationModifier)
@@ -35125,6 +35622,118 @@ interface NavigationModifier extends Instance {
      * @deprecated
      */
     readonly _nominal_NavigationModifier: unique symbol;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationModifier#ClearanceScale)
+     */
+    ClearanceScale: number;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationModifier#Label)
+     */
+    Label: string;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationModifier#Mode)
+     */
+    Mode: Enum.NavigationModifierMode;
+}
+/**
+ * - **Tags**: NotCreatable, NotReplicated
+ *
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationPathFollower)
+ */
+interface NavigationPathFollower extends Instance {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_NavigationPathFollower: unique symbol;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationPathFollower#AutoGenerateNavigation)
+     */
+    AutoGenerateNavigation: boolean;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationPathFollower#Status)
+     */
+    readonly Status: Enum.NavigationPathFollowerStatus;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationPathFollower#AllowAllTraversalTypes)
+     */
+    AllowAllTraversalTypes(this: NavigationPathFollower): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationPathFollower#EnterLink)
+     */
+    EnterLink(this: NavigationPathFollower): boolean;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationPathFollower#ExitLink)
+     */
+    ExitLink(this: NavigationPathFollower): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationPathFollower#GetNextPosition)
+     */
+    GetNextPosition(this: NavigationPathFollower): Vector3 | undefined;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationPathFollower#GetNextWaypoint)
+     */
+    GetNextWaypoint(this: NavigationPathFollower): object | undefined;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationPathFollower#GetPreviousWaypoint)
+     */
+    GetPreviousWaypoint(this: NavigationPathFollower): object | undefined;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationPathFollower#Reset)
+     */
+    Reset(this: NavigationPathFollower): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationPathFollower#SetAllowedTraversalTypes)
+     */
+    SetAllowedTraversalTypes(this: NavigationPathFollower, types: Array<unknown>): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationPathFollower#SetCosts)
+     */
+    SetCosts(this: NavigationPathFollower, costs: object): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationPathFollower#SetDestination)
+     */
+    SetDestination(this: NavigationPathFollower, destination: Vector3, arrivalRadius?: number): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationPathFollower#Update)
+     */
+    Update(this: NavigationPathFollower, position: Vector3): void;
 }
 /**
  * - **Tags**: NotCreatable, Service, NotReplicated
@@ -35140,6 +35749,31 @@ interface NavigationService extends Instance {
      * @deprecated
      */
     readonly _nominal_NavigationService: unique symbol;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationService#CreatePathFollower)
+     */
+    CreatePathFollower(this: NavigationService, options?: object): NavigationPathFollower;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationService#ProjectToNavMesh)
+     */
+    ProjectToNavMesh(this: NavigationService, position: Vector3, options?: object): Vector3 | undefined;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationService#SnapToNavMesh)
+     */
+    SnapToNavMesh(this: NavigationService, position: Vector3, options?: object): Vector3 | undefined;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationService#FindPathAsync)
+     */
+    FindPathAsync(this: NavigationService, start: Vector3, destination: Vector3, options?: object): object;
 }
 /**
  * The NetworkMarker is used to tell the client when the server has finished loading the world for the client.
@@ -40354,8 +40988,6 @@ interface ParticleEmitter extends Instance {
 /**
  * A special object that emits customizable 2D particles from a `GuiObject`.
  *
- * - **Tags**: NotBrowsable
- *
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D)
  */
 interface ParticleEmitter2D extends Instance {
@@ -41437,219 +42069,9 @@ interface PlaceSettings extends Instance {
     /**
      * - **ThreadSafety**: Unsafe
      *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetAnimationClipsMode)
-     */
-    GetAnimationClipsMode(this: PlaceSettings): Enum.AvatarSettingsAnimationClipsMode;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetAppearanceMode)
-     */
-    GetAppearanceMode(this: PlaceSettings): Enum.AvatarSettingsAppearanceMode;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetAvatarType)
-     */
-    GetAvatarType(this: PlaceSettings): Enum.GameAvatarType;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomAccessoryMode)
-     */
-    GetCustomAccessoryMode(this: PlaceSettings): Enum.AvatarSettingsCustomAccessoryMode;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomBackAccessoryEnabled)
-     */
-    GetCustomBackAccessoryEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomBackAccessoryId)
-     */
-    GetCustomBackAccessoryId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomBodyTypeScale)
      */
     GetCustomBodyTypeScale(this: PlaceSettings): NumberRange;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomClassicPantsAccessoryEnabled)
-     */
-    GetCustomClassicPantsAccessoryEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomClassicPantsAccessoryId)
-     */
-    GetCustomClassicPantsAccessoryId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomClassicShirtsAccessoryEnabled)
-     */
-    GetCustomClassicShirtsAccessoryEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomClassicShirtsAccessoryId)
-     */
-    GetCustomClassicShirtsAccessoryId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomClassicTShirtsAccessoryEnabled)
-     */
-    GetCustomClassicTShirtsAccessoryEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomClassicTShirtsAccessoryId)
-     */
-    GetCustomClassicTShirtsAccessoryId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomClimbAnimationEnabled)
-     */
-    GetCustomClimbAnimationEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomClimbAnimationId)
-     */
-    GetCustomClimbAnimationId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomClothingMode)
-     */
-    GetCustomClothingMode(this: PlaceSettings): Enum.AvatarSettingsCustomClothingMode;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomDressSkirtAccessoryEnabled)
-     */
-    GetCustomDressSkirtAccessoryEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomDressSkirtAccessoryId)
-     */
-    GetCustomDressSkirtAccessoryId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomEyebrowEnabled)
-     */
-    GetCustomEyebrowEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomEyebrowId)
-     */
-    GetCustomEyebrowId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomEyelashEnabled)
-     */
-    GetCustomEyelashEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomEyelashId)
-     */
-    GetCustomEyelashId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomFaceAccessoryEnabled)
-     */
-    GetCustomFaceAccessoryEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomFaceAccessoryId)
-     */
-    GetCustomFaceAccessoryId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomFaceEnabled)
-     */
-    GetCustomFaceEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomFaceId)
-     */
-    GetCustomFaceId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomFallAnimationEnabled)
-     */
-    GetCustomFallAnimationEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomFallAnimationId)
-     */
-    GetCustomFallAnimationId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomFrontAccessoryEnabled)
-     */
-    GetCustomFrontAccessoryEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomFrontAccessoryId)
-     */
-    GetCustomFrontAccessoryId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomHairAccessoryEnabled)
-     */
-    GetCustomHairAccessoryEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomHairAccessoryId)
-     */
-    GetCustomHairAccessoryId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomHeadAccessoryEnabled)
-     */
-    GetCustomHeadAccessoryEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomHeadAccessoryId)
-     */
-    GetCustomHeadAccessoryId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomHeadEnabled)
-     */
-    GetCustomHeadEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomHeadId)
-     */
-    GetCustomHeadId(this: PlaceSettings): number;
     /**
      * - **ThreadSafety**: Unsafe
      *
@@ -41671,303 +42093,75 @@ interface PlaceSettings extends Instance {
     /**
      * - **ThreadSafety**: Unsafe
      *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomIdleAlt1AnimationEnabled)
-     */
-    GetCustomIdleAlt1AnimationEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomIdleAlt1AnimationId)
-     */
-    GetCustomIdleAlt1AnimationId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomIdleAnimationEnabled)
-     */
-    GetCustomIdleAnimationEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomIdleAnimationId)
-     */
-    GetCustomIdleAnimationId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomJacketAccessoryEnabled)
-     */
-    GetCustomJacketAccessoryEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomJacketAccessoryId)
-     */
-    GetCustomJacketAccessoryId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomJumpAnimationEnabled)
-     */
-    GetCustomJumpAnimationEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomJumpAnimationId)
-     */
-    GetCustomJumpAnimationId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomLeftArmEnabled)
-     */
-    GetCustomLeftArmEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomLeftArmId)
-     */
-    GetCustomLeftArmId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomLeftLegEnabled)
-     */
-    GetCustomLeftLegEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomLeftLegId)
-     */
-    GetCustomLeftLegId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomLeftShoesAccessoryEnabled)
-     */
-    GetCustomLeftShoesAccessoryEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomLeftShoesAccessoryId)
-     */
-    GetCustomLeftShoesAccessoryId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomMoodEnabled)
-     */
-    GetCustomMoodEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomMoodId)
-     */
-    GetCustomMoodId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomNeckAccessoryEnabled)
-     */
-    GetCustomNeckAccessoryEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomNeckAccessoryId)
-     */
-    GetCustomNeckAccessoryId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomPantsAccessoryEnabled)
-     */
-    GetCustomPantsAccessoryEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomPantsAccessoryId)
-     */
-    GetCustomPantsAccessoryId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomProportionsScale)
      */
     GetCustomProportionsScale(this: PlaceSettings): NumberRange;
     /**
      * - **ThreadSafety**: Unsafe
      *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomRightArmEnabled)
-     */
-    GetCustomRightArmEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomRightArmId)
-     */
-    GetCustomRightArmId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomRightLegEnabled)
-     */
-    GetCustomRightLegEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomRightLegId)
-     */
-    GetCustomRightLegId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomRightShoesAccessoryEnabled)
-     */
-    GetCustomRightShoesAccessoryEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomRightShoesAccessoryId)
-     */
-    GetCustomRightShoesAccessoryId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomRunAnimationEnabled)
-     */
-    GetCustomRunAnimationEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomRunAnimationId)
-     */
-    GetCustomRunAnimationId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomShirtAccessoryEnabled)
-     */
-    GetCustomShirtAccessoryEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomShirtAccessoryId)
-     */
-    GetCustomShirtAccessoryId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomShortsAccessoryEnabled)
-     */
-    GetCustomShortsAccessoryEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomShortsAccessoryId)
-     */
-    GetCustomShortsAccessoryId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomShoulderAccessoryEnabled)
-     */
-    GetCustomShoulderAccessoryEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomShoulderAccessoryId)
-     */
-    GetCustomShoulderAccessoryId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomSweaterAccessoryEnabled)
-     */
-    GetCustomSweaterAccessoryEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomSweaterAccessoryId)
-     */
-    GetCustomSweaterAccessoryId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomSwimAnimationEnabled)
-     */
-    GetCustomSwimAnimationEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomSwimAnimationId)
-     */
-    GetCustomSwimAnimationId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomSwimIdleAnimationEnabled)
-     */
-    GetCustomSwimIdleAnimationEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomSwimIdleAnimationId)
-     */
-    GetCustomSwimIdleAnimationId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomTShirtAccessoryEnabled)
-     */
-    GetCustomTShirtAccessoryEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomTShirtAccessoryId)
-     */
-    GetCustomTShirtAccessoryId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomTorsoEnabled)
-     */
-    GetCustomTorsoEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomTorsoId)
-     */
-    GetCustomTorsoId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomWaistAccessoryEnabled)
-     */
-    GetCustomWaistAccessoryEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomWaistAccessoryId)
-     */
-    GetCustomWaistAccessoryId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomWalkAnimationEnabled)
-     */
-    GetCustomWalkAnimationEnabled(this: PlaceSettings): boolean;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomWalkAnimationId)
-     */
-    GetCustomWalkAnimationId(this: PlaceSettings): number;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetCustomWidthScale)
      */
     GetCustomWidthScale(this: PlaceSettings): NumberRange;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetEnableClimbing)
+     */
+    GetEnableClimbing(this: PlaceSettings): boolean;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetEnableCrouching)
+     */
+    GetEnableCrouching(this: PlaceSettings): boolean;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetEnableFallingDown)
+     */
+    GetEnableFallingDown(this: PlaceSettings): boolean;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetEnableGettingUp)
+     */
+    GetEnableGettingUp(this: PlaceSettings): boolean;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetEnableJumping)
+     */
+    GetEnableJumping(this: PlaceSettings): boolean;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetEnableRunning)
+     */
+    GetEnableRunning(this: PlaceSettings): boolean;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetEnableSitting)
+     */
+    GetEnableSitting(this: PlaceSettings): boolean;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetEnableSprinting)
+     */
+    GetEnableSprinting(this: PlaceSettings): boolean;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetEnableSwimming)
+     */
+    GetEnableSwimming(this: PlaceSettings): boolean;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#GetEnableTurning)
+     */
+    GetEnableTurning(this: PlaceSettings): boolean;
     /**
      * - **ThreadSafety**: Unsafe
      *
@@ -41994,219 +42188,9 @@ interface PlaceSettings extends Instance {
     /**
      * - **ThreadSafety**: Unsafe
      *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetAnimationClipsMode)
-     */
-    SetAnimationClipsMode(this: PlaceSettings, animationClipsMode: CastsToEnum<Enum.AvatarSettingsAnimationClipsMode>): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetAppearanceMode)
-     */
-    SetAppearanceMode(this: PlaceSettings, appearanceMode: CastsToEnum<Enum.AvatarSettingsAppearanceMode>): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetAvatarType)
-     */
-    SetAvatarType(this: PlaceSettings, avatarType: CastsToEnum<Enum.GameAvatarType>): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomAccessoryMode)
-     */
-    SetCustomAccessoryMode(this: PlaceSettings, customAccessoryMode: CastsToEnum<Enum.AvatarSettingsCustomAccessoryMode>): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomBackAccessoryEnabled)
-     */
-    SetCustomBackAccessoryEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomBackAccessoryId)
-     */
-    SetCustomBackAccessoryId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomBodyTypeScale)
      */
     SetCustomBodyTypeScale(this: PlaceSettings, value: NumberRange): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomClassicPantsAccessoryEnabled)
-     */
-    SetCustomClassicPantsAccessoryEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomClassicPantsAccessoryId)
-     */
-    SetCustomClassicPantsAccessoryId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomClassicShirtsAccessoryEnabled)
-     */
-    SetCustomClassicShirtsAccessoryEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomClassicShirtsAccessoryId)
-     */
-    SetCustomClassicShirtsAccessoryId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomClassicTShirtsAccessoryEnabled)
-     */
-    SetCustomClassicTShirtsAccessoryEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomClassicTShirtsAccessoryId)
-     */
-    SetCustomClassicTShirtsAccessoryId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomClimbAnimationEnabled)
-     */
-    SetCustomClimbAnimationEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomClimbAnimationId)
-     */
-    SetCustomClimbAnimationId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomClothingMode)
-     */
-    SetCustomClothingMode(this: PlaceSettings, customClothingMode: CastsToEnum<Enum.AvatarSettingsCustomClothingMode>): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomDressSkirtAccessoryEnabled)
-     */
-    SetCustomDressSkirtAccessoryEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomDressSkirtAccessoryId)
-     */
-    SetCustomDressSkirtAccessoryId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomEyebrowEnabled)
-     */
-    SetCustomEyebrowEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomEyebrowId)
-     */
-    SetCustomEyebrowId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomEyelashEnabled)
-     */
-    SetCustomEyelashEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomEyelashId)
-     */
-    SetCustomEyelashId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomFaceAccessoryEnabled)
-     */
-    SetCustomFaceAccessoryEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomFaceAccessoryId)
-     */
-    SetCustomFaceAccessoryId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomFaceEnabled)
-     */
-    SetCustomFaceEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomFaceId)
-     */
-    SetCustomFaceId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomFallAnimationEnabled)
-     */
-    SetCustomFallAnimationEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomFallAnimationId)
-     */
-    SetCustomFallAnimationId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomFrontAccessoryEnabled)
-     */
-    SetCustomFrontAccessoryEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomFrontAccessoryId)
-     */
-    SetCustomFrontAccessoryId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomHairAccessoryEnabled)
-     */
-    SetCustomHairAccessoryEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomHairAccessoryId)
-     */
-    SetCustomHairAccessoryId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomHeadAccessoryEnabled)
-     */
-    SetCustomHeadAccessoryEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomHeadAccessoryId)
-     */
-    SetCustomHeadAccessoryId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomHeadEnabled)
-     */
-    SetCustomHeadEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomHeadId)
-     */
-    SetCustomHeadId(this: PlaceSettings, assetId: number): void;
     /**
      * - **ThreadSafety**: Unsafe
      *
@@ -42228,303 +42212,75 @@ interface PlaceSettings extends Instance {
     /**
      * - **ThreadSafety**: Unsafe
      *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomIdleAlt1AnimationEnabled)
-     */
-    SetCustomIdleAlt1AnimationEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomIdleAlt1AnimationId)
-     */
-    SetCustomIdleAlt1AnimationId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomIdleAnimationEnabled)
-     */
-    SetCustomIdleAnimationEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomIdleAnimationId)
-     */
-    SetCustomIdleAnimationId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomJacketAccessoryEnabled)
-     */
-    SetCustomJacketAccessoryEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomJacketAccessoryId)
-     */
-    SetCustomJacketAccessoryId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomJumpAnimationEnabled)
-     */
-    SetCustomJumpAnimationEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomJumpAnimationId)
-     */
-    SetCustomJumpAnimationId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomLeftArmEnabled)
-     */
-    SetCustomLeftArmEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomLeftArmId)
-     */
-    SetCustomLeftArmId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomLeftLegEnabled)
-     */
-    SetCustomLeftLegEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomLeftLegId)
-     */
-    SetCustomLeftLegId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomLeftShoesAccessoryEnabled)
-     */
-    SetCustomLeftShoesAccessoryEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomLeftShoesAccessoryId)
-     */
-    SetCustomLeftShoesAccessoryId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomMoodEnabled)
-     */
-    SetCustomMoodEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomMoodId)
-     */
-    SetCustomMoodId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomNeckAccessoryEnabled)
-     */
-    SetCustomNeckAccessoryEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomNeckAccessoryId)
-     */
-    SetCustomNeckAccessoryId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomPantsAccessoryEnabled)
-     */
-    SetCustomPantsAccessoryEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomPantsAccessoryId)
-     */
-    SetCustomPantsAccessoryId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomProportionsScale)
      */
     SetCustomProportionsScale(this: PlaceSettings, value: NumberRange): void;
     /**
      * - **ThreadSafety**: Unsafe
      *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomRightArmEnabled)
-     */
-    SetCustomRightArmEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomRightArmId)
-     */
-    SetCustomRightArmId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomRightLegEnabled)
-     */
-    SetCustomRightLegEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomRightLegId)
-     */
-    SetCustomRightLegId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomRightShoesAccessoryEnabled)
-     */
-    SetCustomRightShoesAccessoryEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomRightShoesAccessoryId)
-     */
-    SetCustomRightShoesAccessoryId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomRunAnimationEnabled)
-     */
-    SetCustomRunAnimationEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomRunAnimationId)
-     */
-    SetCustomRunAnimationId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomShirtAccessoryEnabled)
-     */
-    SetCustomShirtAccessoryEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomShirtAccessoryId)
-     */
-    SetCustomShirtAccessoryId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomShortsAccessoryEnabled)
-     */
-    SetCustomShortsAccessoryEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomShortsAccessoryId)
-     */
-    SetCustomShortsAccessoryId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomShoulderAccessoryEnabled)
-     */
-    SetCustomShoulderAccessoryEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomShoulderAccessoryId)
-     */
-    SetCustomShoulderAccessoryId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomSweaterAccessoryEnabled)
-     */
-    SetCustomSweaterAccessoryEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomSweaterAccessoryId)
-     */
-    SetCustomSweaterAccessoryId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomSwimAnimationEnabled)
-     */
-    SetCustomSwimAnimationEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomSwimAnimationId)
-     */
-    SetCustomSwimAnimationId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomSwimIdleAnimationEnabled)
-     */
-    SetCustomSwimIdleAnimationEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomSwimIdleAnimationId)
-     */
-    SetCustomSwimIdleAnimationId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomTShirtAccessoryEnabled)
-     */
-    SetCustomTShirtAccessoryEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomTShirtAccessoryId)
-     */
-    SetCustomTShirtAccessoryId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomTorsoEnabled)
-     */
-    SetCustomTorsoEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomTorsoId)
-     */
-    SetCustomTorsoId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomWaistAccessoryEnabled)
-     */
-    SetCustomWaistAccessoryEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomWaistAccessoryId)
-     */
-    SetCustomWaistAccessoryId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomWalkAnimationEnabled)
-     */
-    SetCustomWalkAnimationEnabled(this: PlaceSettings, enabled: boolean): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
-     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomWalkAnimationId)
-     */
-    SetCustomWalkAnimationId(this: PlaceSettings, assetId: number): void;
-    /**
-     * - **ThreadSafety**: Unsafe
-     *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetCustomWidthScale)
      */
     SetCustomWidthScale(this: PlaceSettings, value: NumberRange): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetEnableClimbing)
+     */
+    SetEnableClimbing(this: PlaceSettings, enabled: boolean): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetEnableCrouching)
+     */
+    SetEnableCrouching(this: PlaceSettings, enabled: boolean): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetEnableFallingDown)
+     */
+    SetEnableFallingDown(this: PlaceSettings, enabled: boolean): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetEnableGettingUp)
+     */
+    SetEnableGettingUp(this: PlaceSettings, enabled: boolean): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetEnableJumping)
+     */
+    SetEnableJumping(this: PlaceSettings, enabled: boolean): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetEnableRunning)
+     */
+    SetEnableRunning(this: PlaceSettings, enabled: boolean): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetEnableSitting)
+     */
+    SetEnableSitting(this: PlaceSettings, enabled: boolean): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetEnableSprinting)
+     */
+    SetEnableSprinting(this: PlaceSettings, enabled: boolean): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetEnableSwimming)
+     */
+    SetEnableSwimming(this: PlaceSettings, enabled: boolean): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlaceSettings#SetEnableTurning)
+     */
+    SetEnableTurning(this: PlaceSettings, enabled: boolean): void;
     /**
      * - **ThreadSafety**: Unsafe
      *
@@ -43631,6 +43387,39 @@ interface PlayerHydrationService extends Instance {
     readonly _nominal_PlayerHydrationService: unique symbol;
 }
 /**
+ * - **Tags**: NotBrowsable
+ *
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlayerRole)
+ */
+interface PlayerRole extends Instance {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_PlayerRole: unique symbol;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlayerRole#Color)
+     */
+    Color: Color3;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlayerRole#Priority)
+     */
+    Priority: number;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlayerRole#Text)
+     */
+    Text: string;
+}
+/**
  * A container for client-side scripts to be run inside `Player` objects within the `Players` service.
  *
  * - **Tags**: NotCreatable, NotReplicated
@@ -44259,6 +44048,77 @@ interface PluginPolicyService extends Instance {
      * @deprecated
      */
     readonly _nominal_PluginPolicyService: unique symbol;
+}
+/**
+ * - **Tags**: NotCreatable, Service, NotReplicated
+ *
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PluginService)
+ */
+interface PluginService extends Instance {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_PluginService: unique symbol;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PluginService#CreatePluginAsync)
+     */
+    CreatePluginAsync(this: PluginService, name: string): string;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PluginService#DeleteLocalPluginAsync)
+     */
+    DeleteLocalPluginAsync(this: PluginService, pluginId: string, expectedRevision: string): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PluginService#GetLocalPluginRevisionAsync)
+     */
+    GetLocalPluginRevisionAsync(this: PluginService, pluginId: string): string;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PluginService#InstallCloudPluginAsync)
+     */
+    InstallCloudPluginAsync(this: PluginService, assetId: number): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PluginService#ListBuiltInPluginsAsync)
+     */
+    ListBuiltInPluginsAsync(this: PluginService): Array<unknown>;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PluginService#ListCloudPluginsAsync)
+     */
+    ListCloudPluginsAsync(this: PluginService): Array<unknown>;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PluginService#ListLocalPluginsAsync)
+     */
+    ListLocalPluginsAsync(this: PluginService): Array<unknown>;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PluginService#UninstallCloudPluginAsync)
+     */
+    UninstallCloudPluginAsync(this: PluginService, pluginId: string): void;
 }
 /**
  * Helps you query information regarding policy compliance for players around the world based on age range, location, and platform type.
@@ -45118,6 +44978,13 @@ interface QueueMessage extends Instance {
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/QueueMessage#Id)
      */
     readonly Id: string;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/QueueMessage#IsFinalDelivery)
+     */
+    readonly IsFinalDelivery: boolean;
     /**
      * - **ThreadSafety**: ReadSafe
      * - **Tags**: NotReplicated
@@ -47166,6 +47033,13 @@ interface SerializationService extends Instance {
      * @returns A list of the `instances` reconstructed from the buffer's `.rbxm` content.
      */
     DeserializeInstancesAsync(this: SerializationService, buffer: buffer): Array<Instance>;
+    /**
+     * - **ThreadSafety**: Unsafe
+     * - **Tags**: Yields
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/SerializationService#ExportContentToBufferAsync)
+     */
+    ExportContentToBufferAsync(this: SerializationService, instances: Array<Instance>, format: CastsToEnum<Enum.ContentExportFormat>, params?: object): object;
     /**
      * Serializes a list of `instances` to the `.rbxm` format, returning a `buffer` or `.rbxm` content.
      *
@@ -51962,6 +51836,12 @@ interface TestService extends Instance {
      */
     Message(this: TestService, text: string, source?: Instance, line?: number): void;
     /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestService#RegisterRunner)
+     */
+    RegisterRunner(this: TestService, name: string, runner: object): void;
+    /**
      * Creates a named group of tests that share tags and a timeout.
      *
      * - **ThreadSafety**: Unsafe
@@ -52876,6 +52756,8 @@ interface ChatWindowConfiguration extends TextChatConfigurations {
      */
     HorizontalAlignment: Enum.HorizontalAlignment;
     /**
+     * Determines which text channels the default chat window displays.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ChatWindowConfiguration#TextChannelDisplayMode)
@@ -54330,6 +54212,8 @@ interface UIComponent extends UIBase {
     readonly _nominal_UIComponent: unique symbol;
 }
 /**
+ * Applies a background blur effect to the parent `GuiObject`.
+ *
  * - **Tags**: NotBrowsable
  *
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/UIBlur)
@@ -54344,24 +54228,32 @@ interface UIBlur extends UIComponent {
      */
     readonly _nominal_UIBlur: unique symbol;
     /**
+     * Determines the color that multiplies with the blur texture to produce a tint effect behind the parent `GuiObject`.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/UIBlur#Color)
      */
     Color: Color3;
     /**
+     * Whether the blur effect is applied to the parent `GuiObject`.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/UIBlur#Enabled)
      */
     Enabled: boolean;
     /**
+     * Determines the intensity of the blur effect.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/UIBlur#Strength)
      */
     Strength: Enum.UIBlurStrength;
     /**
+     * Determines the transparency of the tint gradient blended behind the parent `GuiObject`.
+     *
      * - **ThreadSafety**: ReadSafe
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/UIBlur#Transparency)
@@ -58867,6 +58759,39 @@ interface TestCase extends RBXObject {
     RequireLegacy(this: TestCase, condition: boolean, message?: string, source?: Instance, line?: number): void;
 }
 /**
+ * - **Tags**: NotCreatable, NotReplicated
+ *
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestDiscovery)
+ */
+interface TestDiscovery extends RBXObject {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_TestDiscovery: unique symbol;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestDiscovery#DeclareTest)
+     */
+    DeclareTest(this: TestDiscovery, test: object): string;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestDiscovery#IsOpen)
+     */
+    IsOpen(this: TestDiscovery): boolean;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestDiscovery#ReportError)
+     */
+    ReportError(this: TestDiscovery, source: Instance, message: string): string;
+}
+/**
  * Passed to a running test's callback to control how the test runs.
  *
  * - **Tags**: NotCreatable, NotReplicated
@@ -59095,6 +59020,39 @@ interface TestResult extends RBXObject {
     GetTestTags(this: TestResult): Array<unknown>;
 }
 /**
+ * - **Tags**: NotCreatable, NotReplicated
+ *
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestRunRequest)
+ */
+interface TestRunRequest extends RBXObject {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_TestRunRequest: unique symbol;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestRunRequest#GetTests)
+     */
+    GetTests(this: TestRunRequest): Array<unknown>;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestRunRequest#ReportResult)
+     */
+    ReportResult(this: TestRunRequest, testId: string, result: object): void;
+    /**
+     * - **ThreadSafety**: Unsafe
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestRunRequest#ReportStarted)
+     */
+    ReportStarted(this: TestRunRequest, testId: string): void;
+}
+/**
  * The outcome of a test run started by `TestService:RunTestsAsync()`.
  *
  * - **Tags**: NotCreatable, NotReplicated
@@ -59110,6 +59068,13 @@ interface TestRunResult extends RBXObject {
      * @deprecated
      */
     readonly _nominal_TestRunResult: unique symbol;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestRunResult#Cancelled)
+     */
+    readonly Cancelled: number;
     /**
      * How long the run took, in seconds.
      *
@@ -59165,6 +59130,13 @@ interface TestRunResult extends RBXObject {
      */
     readonly Summary: string;
     /**
+     * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestRunResult#TimedOut)
+     */
+    readonly TimedOut: number;
+    /**
      * The number of tests the run included.
      *
      * - **ThreadSafety**: ReadSafe
@@ -59173,6 +59145,13 @@ interface TestRunResult extends RBXObject {
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestRunResult#Total)
      */
     readonly Total: number;
+    /**
+     * - **ThreadSafety**: ReadSafe
+     * - **Tags**: NotReplicated
+     *
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestRunResult#Unsupported)
+     */
+    readonly Unsupported: number;
     /**
      * Returns the result of each test in the run.
      *
