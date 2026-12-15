@@ -285,6 +285,42 @@ declare namespace Enum {
     }
     export type AccessoryType = AccessoryType.Unknown | AccessoryType.Hat | AccessoryType.Hair | AccessoryType.Face | AccessoryType.Neck | AccessoryType.Shoulder | AccessoryType.Front | AccessoryType.Back | AccessoryType.Waist | AccessoryType.TShirt | AccessoryType.Shirt | AccessoryType.Pants | AccessoryType.Jacket | AccessoryType.Sweater | AccessoryType.Shorts | AccessoryType.LeftShoe | AccessoryType.RightShoe | AccessoryType.DressSkirt | AccessoryType.Eyebrow | AccessoryType.Eyelash;
     /**
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AccountLinkAvailability)
+     */
+    export namespace AccountLinkAvailability {
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AccountLinkAvailability#Available)
+         */
+        export interface Available extends globalThis.EnumItem {
+            Name: "Available";
+            Value: 0;
+            EnumType: typeof globalThis.Enum.AccountLinkAvailability;
+        }
+        export const Available: Available;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AccountLinkAvailability#DeviceIneligible)
+         */
+        export interface DeviceIneligible extends globalThis.EnumItem {
+            Name: "DeviceIneligible";
+            Value: 1;
+            EnumType: typeof globalThis.Enum.AccountLinkAvailability;
+        }
+        export const DeviceIneligible: DeviceIneligible;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AccountLinkAvailability#PlayerIneligible)
+         */
+        export interface PlayerIneligible extends globalThis.EnumItem {
+            Name: "PlayerIneligible";
+            Value: 2;
+            EnumType: typeof globalThis.Enum.AccountLinkAvailability;
+        }
+        export const PlayerIneligible: PlayerIneligible;
+        export function GetEnumItems(this: globalThis.Enum): Array<globalThis.Enum.AccountLinkAvailability>;
+        export function FromName(this: globalThis.Enum, name: string): globalThis.Enum.AccountLinkAvailability | undefined;
+        export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.AccountLinkAvailability | undefined;
+    }
+    export type AccountLinkAvailability = AccountLinkAvailability.Available | AccountLinkAvailability.DeviceIneligible | AccountLinkAvailability.PlayerIneligible;
+    /**
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ActionOnAutoResumeSync)
      */
     export namespace ActionOnAutoResumeSync {
@@ -1908,13 +1944,13 @@ declare namespace Enum {
     }
     export type AnimationNodeBlend2DInputMode = AnimationNodeBlend2DInputMode.Cartesian | AnimationNodeBlend2DInputMode.Polar;
     /**
-     * Specifies how an `AnimationNodeType.OneShotNode` combines its one-shot pose with its base pose.
+     * Specifies the blend operation a node uses to layer one pose over another.
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AnimationNodeBlendMode)
      */
     export namespace AnimationNodeBlendMode {
         /**
-         * Composites the one-shot pose on top of the base pose, replacing it by the current blend weight.
+         * Composites the layer pose on top of the accumulated pose, replacing it by the current blend weight.
          *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AnimationNodeBlendMode#Over)
          */
@@ -1925,7 +1961,7 @@ declare namespace Enum {
         }
         export const Over: Over;
         /**
-         * Adds the one-shot pose to the base pose as an additive layer scaled by the current blend weight.
+         * Adds the layer pose to the accumulated pose as an additive layer scaled by the current blend weight.
          *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AnimationNodeBlendMode#Add)
          */
@@ -1936,7 +1972,7 @@ declare namespace Enum {
         }
         export const Add: Add;
         /**
-         * Subtracts the one-shot pose from the base pose scaled by the current blend weight.
+         * Subtracts the layer pose from the accumulated pose scaled by the current blend weight.
          *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AnimationNodeBlendMode#Subtract)
          */
@@ -2294,6 +2330,8 @@ declare namespace Enum {
         }
         export const OneShotNode: OneShotNode;
         /**
+         * A layering node that folds weighted layer poses onto a base pose.
+         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/AnimationNodeType#CompositeNode)
          */
         export interface CompositeNode extends globalThis.EnumItem {
@@ -10924,6 +10962,96 @@ declare namespace Enum {
         export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.ConnectionState | undefined;
     }
     export type ConnectionState = ConnectionState.Connected | ConnectionState.Disconnected;
+    /**
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ContentExportFormat)
+     */
+    export namespace ContentExportFormat {
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ContentExportFormat#Gltf)
+         */
+        export interface Gltf extends globalThis.EnumItem {
+            Name: "Gltf";
+            Value: 0;
+            EnumType: typeof globalThis.Enum.ContentExportFormat;
+        }
+        export const Gltf: Gltf;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ContentExportFormat#Obj)
+         */
+        export interface Obj extends globalThis.EnumItem {
+            Name: "Obj";
+            Value: 1;
+            EnumType: typeof globalThis.Enum.ContentExportFormat;
+        }
+        export const Obj: Obj;
+        export function GetEnumItems(this: globalThis.Enum): Array<globalThis.Enum.ContentExportFormat>;
+        export function FromName(this: globalThis.Enum, name: string): globalThis.Enum.ContentExportFormat | undefined;
+        export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.ContentExportFormat | undefined;
+    }
+    export type ContentExportFormat = ContentExportFormat.Gltf | ContentExportFormat.Obj;
+    /**
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ContentExportIssue)
+     */
+    export namespace ContentExportIssue {
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ContentExportIssue#PermissionNotGranted)
+         */
+        export interface PermissionNotGranted extends globalThis.EnumItem {
+            Name: "PermissionNotGranted";
+            Value: 0;
+            EnumType: typeof globalThis.Enum.ContentExportIssue;
+        }
+        export const PermissionNotGranted: PermissionNotGranted;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ContentExportIssue#GeometryUnavailable)
+         */
+        export interface GeometryUnavailable extends globalThis.EnumItem {
+            Name: "GeometryUnavailable";
+            Value: 1;
+            EnumType: typeof globalThis.Enum.ContentExportIssue;
+        }
+        export const GeometryUnavailable: GeometryUnavailable;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ContentExportIssue#TextureUnavailable)
+         */
+        export interface TextureUnavailable extends globalThis.EnumItem {
+            Name: "TextureUnavailable";
+            Value: 2;
+            EnumType: typeof globalThis.Enum.ContentExportIssue;
+        }
+        export const TextureUnavailable: TextureUnavailable;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ContentExportIssue#BonesCollapsed)
+         */
+        export interface BonesCollapsed extends globalThis.EnumItem {
+            Name: "BonesCollapsed";
+            Value: 3;
+            EnumType: typeof globalThis.Enum.ContentExportIssue;
+        }
+        export const BonesCollapsed: BonesCollapsed;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ContentExportIssue#SkinningUnavailable)
+         */
+        export interface SkinningUnavailable extends globalThis.EnumItem {
+            Name: "SkinningUnavailable";
+            Value: 4;
+            EnumType: typeof globalThis.Enum.ContentExportIssue;
+        }
+        export const SkinningUnavailable: SkinningUnavailable;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/ContentExportIssue#InvalidSkinningData)
+         */
+        export interface InvalidSkinningData extends globalThis.EnumItem {
+            Name: "InvalidSkinningData";
+            Value: 5;
+            EnumType: typeof globalThis.Enum.ContentExportIssue;
+        }
+        export const InvalidSkinningData: InvalidSkinningData;
+        export function GetEnumItems(this: globalThis.Enum): Array<globalThis.Enum.ContentExportIssue>;
+        export function FromName(this: globalThis.Enum, name: string): globalThis.Enum.ContentExportIssue | undefined;
+        export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.ContentExportIssue | undefined;
+    }
+    export type ContentExportIssue = ContentExportIssue.PermissionNotGranted | ContentExportIssue.GeometryUnavailable | ContentExportIssue.TextureUnavailable | ContentExportIssue.BonesCollapsed | ContentExportIssue.SkinningUnavailable | ContentExportIssue.InvalidSkinningData;
     /**
      * The source type of a `Content` value.
      *
@@ -26843,6 +26971,69 @@ declare namespace Enum {
     }
     export type MemoryPressure = MemoryPressure.Normal | MemoryPressure.Critical | MemoryPressure.Severe;
     /**
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/MergeConflictType)
+     */
+    export namespace MergeConflictType {
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/MergeConflictType#DivergedProperty)
+         */
+        export interface DivergedProperty extends globalThis.EnumItem {
+            Name: "DivergedProperty";
+            Value: 0;
+            EnumType: typeof globalThis.Enum.MergeConflictType;
+        }
+        export const DivergedProperty: DivergedProperty;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/MergeConflictType#RemovedModifiedInstance)
+         */
+        export interface RemovedModifiedInstance extends globalThis.EnumItem {
+            Name: "RemovedModifiedInstance";
+            Value: 1;
+            EnumType: typeof globalThis.Enum.MergeConflictType;
+        }
+        export const RemovedModifiedInstance: RemovedModifiedInstance;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/MergeConflictType#Cycle)
+         */
+        export interface Cycle extends globalThis.EnumItem {
+            Name: "Cycle";
+            Value: 2;
+            EnumType: typeof globalThis.Enum.MergeConflictType;
+        }
+        export const Cycle: Cycle;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/MergeConflictType#DanglingParent)
+         */
+        export interface DanglingParent extends globalThis.EnumItem {
+            Name: "DanglingParent";
+            Value: 3;
+            EnumType: typeof globalThis.Enum.MergeConflictType;
+        }
+        export const DanglingParent: DanglingParent;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/MergeConflictType#DanglingReference)
+         */
+        export interface DanglingReference extends globalThis.EnumItem {
+            Name: "DanglingReference";
+            Value: 4;
+            EnumType: typeof globalThis.Enum.MergeConflictType;
+        }
+        export const DanglingReference: DanglingReference;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/MergeConflictType#PropertyConsistency)
+         */
+        export interface PropertyConsistency extends globalThis.EnumItem {
+            Name: "PropertyConsistency";
+            Value: 5;
+            EnumType: typeof globalThis.Enum.MergeConflictType;
+        }
+        export const PropertyConsistency: PropertyConsistency;
+        export function GetEnumItems(this: globalThis.Enum): Array<globalThis.Enum.MergeConflictType>;
+        export function FromName(this: globalThis.Enum, name: string): globalThis.Enum.MergeConflictType | undefined;
+        export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.MergeConflictType | undefined;
+    }
+    export type MergeConflictType = MergeConflictType.DivergedProperty | MergeConflictType.RemovedModifiedInstance | MergeConflictType.Cycle | MergeConflictType.DanglingParent | MergeConflictType.DanglingReference | MergeConflictType.PropertyConsistency;
+    /**
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/MergeResolution)
      */
     export namespace MergeResolution {
@@ -26918,11 +27109,20 @@ declare namespace Enum {
             EnumType: typeof globalThis.Enum.MergeStatus;
         }
         export const Merging: Merging;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/MergeStatus#Recovering)
+         */
+        export interface Recovering extends globalThis.EnumItem {
+            Name: "Recovering";
+            Value: 3;
+            EnumType: typeof globalThis.Enum.MergeStatus;
+        }
+        export const Recovering: Recovering;
         export function GetEnumItems(this: globalThis.Enum): Array<globalThis.Enum.MergeStatus>;
         export function FromName(this: globalThis.Enum, name: string): globalThis.Enum.MergeStatus | undefined;
         export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.MergeStatus | undefined;
     }
-    export type MergeStatus = MergeStatus.None | MergeStatus.Loading | MergeStatus.Merging;
+    export type MergeStatus = MergeStatus.None | MergeStatus.Loading | MergeStatus.Merging | MergeStatus.Recovering;
     /**
      * Identifies a mesh attribute when calling the batch methods on `EditableMesh`.
      *
@@ -28186,6 +28386,186 @@ declare namespace Enum {
         export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.NameOcclusion | undefined;
     }
     export type NameOcclusion = NameOcclusion.NoOcclusion | NameOcclusion.EnemyOcclusion | NameOcclusion.OccludeAll;
+    /**
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/NavigationGenerationScope)
+     */
+    export namespace NavigationGenerationScope {
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/NavigationGenerationScope#All)
+         */
+        export interface All extends globalThis.EnumItem {
+            Name: "All";
+            Value: 0;
+            EnumType: typeof globalThis.Enum.NavigationGenerationScope;
+        }
+        export const All: All;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/NavigationGenerationScope#Include)
+         */
+        export interface Include extends globalThis.EnumItem {
+            Name: "Include";
+            Value: 1;
+            EnumType: typeof globalThis.Enum.NavigationGenerationScope;
+        }
+        export const Include: Include;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/NavigationGenerationScope#Agent)
+         */
+        export interface Agent extends globalThis.EnumItem {
+            Name: "Agent";
+            Value: 2;
+            EnumType: typeof globalThis.Enum.NavigationGenerationScope;
+        }
+        export const Agent: Agent;
+        export function GetEnumItems(this: globalThis.Enum): Array<globalThis.Enum.NavigationGenerationScope>;
+        export function FromName(this: globalThis.Enum, name: string): globalThis.Enum.NavigationGenerationScope | undefined;
+        export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.NavigationGenerationScope | undefined;
+    }
+    export type NavigationGenerationScope = NavigationGenerationScope.All | NavigationGenerationScope.Include | NavigationGenerationScope.Agent;
+    /**
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/NavigationModifierMode)
+     */
+    export namespace NavigationModifierMode {
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/NavigationModifierMode#Obstacle)
+         */
+        export interface Obstacle extends globalThis.EnumItem {
+            Name: "Obstacle";
+            Value: 0;
+            EnumType: typeof globalThis.Enum.NavigationModifierMode;
+        }
+        export const Obstacle: Obstacle;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/NavigationModifierMode#Ignored)
+         */
+        export interface Ignored extends globalThis.EnumItem {
+            Name: "Ignored";
+            Value: 1;
+            EnumType: typeof globalThis.Enum.NavigationModifierMode;
+        }
+        export const Ignored: Ignored;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/NavigationModifierMode#Excluded)
+         */
+        export interface Excluded extends globalThis.EnumItem {
+            Name: "Excluded";
+            Value: 2;
+            EnumType: typeof globalThis.Enum.NavigationModifierMode;
+        }
+        export const Excluded: Excluded;
+        export function GetEnumItems(this: globalThis.Enum): Array<globalThis.Enum.NavigationModifierMode>;
+        export function FromName(this: globalThis.Enum, name: string): globalThis.Enum.NavigationModifierMode | undefined;
+        export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.NavigationModifierMode | undefined;
+    }
+    export type NavigationModifierMode = NavigationModifierMode.Obstacle | NavigationModifierMode.Ignored | NavigationModifierMode.Excluded;
+    /**
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/NavigationPathFollowerStatus)
+     */
+    export namespace NavigationPathFollowerStatus {
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/NavigationPathFollowerStatus#Ready)
+         */
+        export interface Ready extends globalThis.EnumItem {
+            Name: "Ready";
+            Value: 0;
+            EnumType: typeof globalThis.Enum.NavigationPathFollowerStatus;
+        }
+        export const Ready: Ready;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/NavigationPathFollowerStatus#Waiting)
+         */
+        export interface Waiting extends globalThis.EnumItem {
+            Name: "Waiting";
+            Value: 1;
+            EnumType: typeof globalThis.Enum.NavigationPathFollowerStatus;
+        }
+        export const Waiting: Waiting;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/NavigationPathFollowerStatus#TraversingPath)
+         */
+        export interface TraversingPath extends globalThis.EnumItem {
+            Name: "TraversingPath";
+            Value: 2;
+            EnumType: typeof globalThis.Enum.NavigationPathFollowerStatus;
+        }
+        export const TraversingPath: TraversingPath;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/NavigationPathFollowerStatus#TraversingLink)
+         */
+        export interface TraversingLink extends globalThis.EnumItem {
+            Name: "TraversingLink";
+            Value: 3;
+            EnumType: typeof globalThis.Enum.NavigationPathFollowerStatus;
+        }
+        export const TraversingLink: TraversingLink;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/NavigationPathFollowerStatus#Arrived)
+         */
+        export interface Arrived extends globalThis.EnumItem {
+            Name: "Arrived";
+            Value: 4;
+            EnumType: typeof globalThis.Enum.NavigationPathFollowerStatus;
+        }
+        export const Arrived: Arrived;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/NavigationPathFollowerStatus#Failed)
+         */
+        export interface Failed extends globalThis.EnumItem {
+            Name: "Failed";
+            Value: 5;
+            EnumType: typeof globalThis.Enum.NavigationPathFollowerStatus;
+        }
+        export const Failed: Failed;
+        export function GetEnumItems(this: globalThis.Enum): Array<globalThis.Enum.NavigationPathFollowerStatus>;
+        export function FromName(this: globalThis.Enum, name: string): globalThis.Enum.NavigationPathFollowerStatus | undefined;
+        export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.NavigationPathFollowerStatus | undefined;
+    }
+    export type NavigationPathFollowerStatus = NavigationPathFollowerStatus.Ready | NavigationPathFollowerStatus.Waiting | NavigationPathFollowerStatus.TraversingPath | NavigationPathFollowerStatus.TraversingLink | NavigationPathFollowerStatus.Arrived | NavigationPathFollowerStatus.Failed;
+    /**
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/NavigationPathStatus)
+     */
+    export namespace NavigationPathStatus {
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/NavigationPathStatus#Complete)
+         */
+        export interface Complete extends globalThis.EnumItem {
+            Name: "Complete";
+            Value: 0;
+            EnumType: typeof globalThis.Enum.NavigationPathStatus;
+        }
+        export const Complete: Complete;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/NavigationPathStatus#Partial)
+         */
+        export interface Partial extends globalThis.EnumItem {
+            Name: "Partial";
+            Value: 1;
+            EnumType: typeof globalThis.Enum.NavigationPathStatus;
+        }
+        export const Partial: Partial;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/NavigationPathStatus#InvalidStart)
+         */
+        export interface InvalidStart extends globalThis.EnumItem {
+            Name: "InvalidStart";
+            Value: 2;
+            EnumType: typeof globalThis.Enum.NavigationPathStatus;
+        }
+        export const InvalidStart: InvalidStart;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/NavigationPathStatus#Canceled)
+         */
+        export interface Canceled extends globalThis.EnumItem {
+            Name: "Canceled";
+            Value: 3;
+            EnumType: typeof globalThis.Enum.NavigationPathStatus;
+        }
+        export const Canceled: Canceled;
+        export function GetEnumItems(this: globalThis.Enum): Array<globalThis.Enum.NavigationPathStatus>;
+        export function FromName(this: globalThis.Enum, name: string): globalThis.Enum.NavigationPathStatus | undefined;
+        export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.NavigationPathStatus | undefined;
+    }
+    export type NavigationPathStatus = NavigationPathStatus.Complete | NavigationPathStatus.Partial | NavigationPathStatus.InvalidStart | NavigationPathStatus.Canceled;
     /**
      * Records the CSG combination operation — Union or Intersection — that previously merged multiple `NegateOperation` parts, allowing the engine to restore the correct result type when those parts are later separated.
      *
@@ -31534,6 +31914,69 @@ declare namespace Enum {
     }
     export type ProjectionType = ProjectionType.Perspective | ProjectionType.Orthographic;
     /**
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/PromptAccountLinkResult)
+     */
+    export namespace PromptAccountLinkResult {
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/PromptAccountLinkResult#ExternalFlowStarted)
+         */
+        export interface ExternalFlowStarted extends globalThis.EnumItem {
+            Name: "ExternalFlowStarted";
+            Value: 0;
+            EnumType: typeof globalThis.Enum.PromptAccountLinkResult;
+        }
+        export const ExternalFlowStarted: ExternalFlowStarted;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/PromptAccountLinkResult#InExperienceFlowClosed)
+         */
+        export interface InExperienceFlowClosed extends globalThis.EnumItem {
+            Name: "InExperienceFlowClosed";
+            Value: 1;
+            EnumType: typeof globalThis.Enum.PromptAccountLinkResult;
+        }
+        export const InExperienceFlowClosed: InExperienceFlowClosed;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/PromptAccountLinkResult#DeviceIneligible)
+         */
+        export interface DeviceIneligible extends globalThis.EnumItem {
+            Name: "DeviceIneligible";
+            Value: 2;
+            EnumType: typeof globalThis.Enum.PromptAccountLinkResult;
+        }
+        export const DeviceIneligible: DeviceIneligible;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/PromptAccountLinkResult#PlayerIneligible)
+         */
+        export interface PlayerIneligible extends globalThis.EnumItem {
+            Name: "PlayerIneligible";
+            Value: 3;
+            EnumType: typeof globalThis.Enum.PromptAccountLinkResult;
+        }
+        export const PlayerIneligible: PlayerIneligible;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/PromptAccountLinkResult#ExperienceIneligible)
+         */
+        export interface ExperienceIneligible extends globalThis.EnumItem {
+            Name: "ExperienceIneligible";
+            Value: 4;
+            EnumType: typeof globalThis.Enum.PromptAccountLinkResult;
+        }
+        export const ExperienceIneligible: ExperienceIneligible;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/PromptAccountLinkResult#Failed)
+         */
+        export interface Failed extends globalThis.EnumItem {
+            Name: "Failed";
+            Value: 5;
+            EnumType: typeof globalThis.Enum.PromptAccountLinkResult;
+        }
+        export const Failed: Failed;
+        export function GetEnumItems(this: globalThis.Enum): Array<globalThis.Enum.PromptAccountLinkResult>;
+        export function FromName(this: globalThis.Enum, name: string): globalThis.Enum.PromptAccountLinkResult | undefined;
+        export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.PromptAccountLinkResult | undefined;
+    }
+    export type PromptAccountLinkResult = PromptAccountLinkResult.ExternalFlowStarted | PromptAccountLinkResult.InExperienceFlowClosed | PromptAccountLinkResult.DeviceIneligible | PromptAccountLinkResult.PlayerIneligible | PromptAccountLinkResult.ExperienceIneligible | PromptAccountLinkResult.Failed;
+    /**
      * Describes the result of a `AvatarCreationService:PromptCreateAvatarAssetAsync()` call.
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/PromptCreateAssetResult)
@@ -32313,6 +32756,8 @@ declare namespace Enum {
      */
     export namespace PurchaseOption {
         /**
+         * **Deprecated:** Timed options are deprecated. `MarketplaceService:PromptBulkPurchase()` throws an error when a line item uses this option.
+         *
          * A timed ownership option. The `Value` field specified the duration in seconds.
          *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/PurchaseOption#TimedOption)
@@ -35134,6 +35579,8 @@ declare namespace Enum {
         }
         export const Premium: Premium;
         /**
+         * **Deprecated:** Timed options are deprecated. `AvatarEditorService:SearchCatalogAsync()` returns empty results for this filter.
+         *
          * Previously returned only items that have timed options available.
          *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/SalesTypeFilter#TimedOptions)
@@ -37238,6 +37685,60 @@ declare namespace Enum {
     }
     export type SizeConstraint = SizeConstraint.RelativeXY | SizeConstraint.RelativeXX | SizeConstraint.RelativeYY;
     /**
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/SlimEligibilityProblemType)
+     */
+    export namespace SlimEligibilityProblemType {
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/SlimEligibilityProblemType#Unknown)
+         */
+        export interface Unknown extends globalThis.EnumItem {
+            Name: "Unknown";
+            Value: 0;
+            EnumType: typeof globalThis.Enum.SlimEligibilityProblemType;
+        }
+        export const Unknown: Unknown;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/SlimEligibilityProblemType#PartNotAnchored)
+         */
+        export interface PartNotAnchored extends globalThis.EnumItem {
+            Name: "PartNotAnchored";
+            Value: 1;
+            EnumType: typeof globalThis.Enum.SlimEligibilityProblemType;
+        }
+        export const PartNotAnchored: PartNotAnchored;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/SlimEligibilityProblemType#HasHumanoid)
+         */
+        export interface HasHumanoid extends globalThis.EnumItem {
+            Name: "HasHumanoid";
+            Value: 2;
+            EnumType: typeof globalThis.Enum.SlimEligibilityProblemType;
+        }
+        export const HasHumanoid: HasHumanoid;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/SlimEligibilityProblemType#CsgMissingAssetId)
+         */
+        export interface CsgMissingAssetId extends globalThis.EnumItem {
+            Name: "CsgMissingAssetId";
+            Value: 3;
+            EnumType: typeof globalThis.Enum.SlimEligibilityProblemType;
+        }
+        export const CsgMissingAssetId: CsgMissingAssetId;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/SlimEligibilityProblemType#AncestorIsSlimEnabled)
+         */
+        export interface AncestorIsSlimEnabled extends globalThis.EnumItem {
+            Name: "AncestorIsSlimEnabled";
+            Value: 4;
+            EnumType: typeof globalThis.Enum.SlimEligibilityProblemType;
+        }
+        export const AncestorIsSlimEnabled: AncestorIsSlimEnabled;
+        export function GetEnumItems(this: globalThis.Enum): Array<globalThis.Enum.SlimEligibilityProblemType>;
+        export function FromName(this: globalThis.Enum, name: string): globalThis.Enum.SlimEligibilityProblemType | undefined;
+        export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.SlimEligibilityProblemType | undefined;
+    }
+    export type SlimEligibilityProblemType = SlimEligibilityProblemType.Unknown | SlimEligibilityProblemType.PartNotAnchored | SlimEligibilityProblemType.HasHumanoid | SlimEligibilityProblemType.CsgMissingAssetId | SlimEligibilityProblemType.AncestorIsSlimEnabled;
+    /**
      * Determines the color-coding mode used by the SLIM debug tint overlay in the Developer Console.
      *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/SlimTintMode)
@@ -38241,6 +38742,42 @@ declare namespace Enum {
         export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.StudioAction | undefined;
     }
     export type StudioAction = StudioAction.Undo | StudioAction.Redo | StudioAction.SelectAll | StudioAction.DeleteSelected | StudioAction.DuplicateSelection | StudioAction.ClearSelection | StudioAction.ZoomExtents | StudioAction.Copy | StudioAction.Cut | StudioAction.Paste;
+    /**
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/StudioCameraMode)
+     */
+    export namespace StudioCameraMode {
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/StudioCameraMode#Adaptive)
+         */
+        export interface Adaptive extends globalThis.EnumItem {
+            Name: "Adaptive";
+            Value: 0;
+            EnumType: typeof globalThis.Enum.StudioCameraMode;
+        }
+        export const Adaptive: Adaptive;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/StudioCameraMode#FirstPerson)
+         */
+        export interface FirstPerson extends globalThis.EnumItem {
+            Name: "FirstPerson";
+            Value: 1;
+            EnumType: typeof globalThis.Enum.StudioCameraMode;
+        }
+        export const FirstPerson: FirstPerson;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/StudioCameraMode#Orbit)
+         */
+        export interface Orbit extends globalThis.EnumItem {
+            Name: "Orbit";
+            Value: 2;
+            EnumType: typeof globalThis.Enum.StudioCameraMode;
+        }
+        export const Orbit: Orbit;
+        export function GetEnumItems(this: globalThis.Enum): Array<globalThis.Enum.StudioCameraMode>;
+        export function FromName(this: globalThis.Enum, name: string): globalThis.Enum.StudioCameraMode | undefined;
+        export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.StudioCameraMode | undefined;
+    }
+    export type StudioCameraMode = StudioCameraMode.Adaptive | StudioCameraMode.FirstPerson | StudioCameraMode.Orbit;
     /**
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/StudioCaptureBufferStatus)
      */
@@ -41105,6 +41642,42 @@ declare namespace Enum {
     }
     export type SwipeDirection = SwipeDirection.Right | SwipeDirection.Left | SwipeDirection.Up | SwipeDirection.Down | SwipeDirection.None;
     /**
+     * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/SyncConflictResolution)
+     */
+    export namespace SyncConflictResolution {
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/SyncConflictResolution#Abort)
+         */
+        export interface Abort extends globalThis.EnumItem {
+            Name: "Abort";
+            Value: 0;
+            EnumType: typeof globalThis.Enum.SyncConflictResolution;
+        }
+        export const Abort: Abort;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/SyncConflictResolution#KeepStudio)
+         */
+        export interface KeepStudio extends globalThis.EnumItem {
+            Name: "KeepStudio";
+            Value: 1;
+            EnumType: typeof globalThis.Enum.SyncConflictResolution;
+        }
+        export const KeepStudio: KeepStudio;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/SyncConflictResolution#KeepDisk)
+         */
+        export interface KeepDisk extends globalThis.EnumItem {
+            Name: "KeepDisk";
+            Value: 2;
+            EnumType: typeof globalThis.Enum.SyncConflictResolution;
+        }
+        export const KeepDisk: KeepDisk;
+        export function GetEnumItems(this: globalThis.Enum): Array<globalThis.Enum.SyncConflictResolution>;
+        export function FromName(this: globalThis.Enum, name: string): globalThis.Enum.SyncConflictResolution | undefined;
+        export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.SyncConflictResolution | undefined;
+    }
+    export type SyncConflictResolution = SyncConflictResolution.Abort | SyncConflictResolution.KeepStudio | SyncConflictResolution.KeepDisk;
+    /**
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/SystemThemeValue)
      */
     export namespace SystemThemeValue {
@@ -42230,11 +42803,33 @@ declare namespace Enum {
             EnumType: typeof globalThis.Enum.TestCaseStatus;
         }
         export const Skipped: Skipped;
+        /**
+         * The run was cancelled before the test finished. Doesn't count as a failure.
+         *
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/TestCaseStatus#Cancelled)
+         */
+        export interface Cancelled extends globalThis.EnumItem {
+            Name: "Cancelled";
+            Value: 4;
+            EnumType: typeof globalThis.Enum.TestCaseStatus;
+        }
+        export const Cancelled: Cancelled;
+        /**
+         * The test needs something the current environment can't provide, so it didn't run. Doesn't count as a failure.
+         *
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/TestCaseStatus#Unsupported)
+         */
+        export interface Unsupported extends globalThis.EnumItem {
+            Name: "Unsupported";
+            Value: 5;
+            EnumType: typeof globalThis.Enum.TestCaseStatus;
+        }
+        export const Unsupported: Unsupported;
         export function GetEnumItems(this: globalThis.Enum): Array<globalThis.Enum.TestCaseStatus>;
         export function FromName(this: globalThis.Enum, name: string): globalThis.Enum.TestCaseStatus | undefined;
         export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.TestCaseStatus | undefined;
     }
-    export type TestCaseStatus = TestCaseStatus.Pass | TestCaseStatus.Fail | TestCaseStatus.TimedOut | TestCaseStatus.Skipped;
+    export type TestCaseStatus = TestCaseStatus.Pass | TestCaseStatus.Fail | TestCaseStatus.TimedOut | TestCaseStatus.Skipped | TestCaseStatus.Cancelled | TestCaseStatus.Unsupported;
     /**
      * The outcome of a run started by `TestService:RunTestsAsync()`.
      *
@@ -42291,10 +42886,14 @@ declare namespace Enum {
     }
     export type TestRunStatus = TestRunStatus.Pass | TestRunStatus.Fail | TestRunStatus.NoTests | TestRunStatus.Skipped;
     /**
+     * Determines which text channels the default chat window displays.
+     *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/TextChannelDisplayMode)
      */
     export namespace TextChannelDisplayMode {
         /**
+         * Displays messages from every text channel in the default chat window.
+         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/TextChannelDisplayMode#AllTextChannels)
          */
         export interface AllTextChannels extends globalThis.EnumItem {
@@ -42304,6 +42903,8 @@ declare namespace Enum {
         }
         export const AllTextChannels: AllTextChannels;
         /**
+         * Displays only default channels (general, system, team, and whisper) in the default chat window.
+         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/TextChannelDisplayMode#DefaultTextChannels)
          */
         export interface DefaultTextChannels extends globalThis.EnumItem {
@@ -42651,11 +43252,20 @@ declare namespace Enum {
             EnumType: typeof globalThis.Enum.TextInputType;
         }
         export const NewPasswordShown: NewPasswordShown;
+        /**
+         * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/TextInputType#AlphanumericCode)
+         */
+        export interface AlphanumericCode extends globalThis.EnumItem {
+            Name: "AlphanumericCode";
+            Value: 11;
+            EnumType: typeof globalThis.Enum.TextInputType;
+        }
+        export const AlphanumericCode: AlphanumericCode;
         export function GetEnumItems(this: globalThis.Enum): Array<globalThis.Enum.TextInputType>;
         export function FromName(this: globalThis.Enum, name: string): globalThis.Enum.TextInputType | undefined;
         export function FromValue(this: globalThis.Enum, value: number): globalThis.Enum.TextInputType | undefined;
     }
-    export type TextInputType = TextInputType.Default | TextInputType.NoSuggestions | TextInputType.Number | TextInputType.Email | TextInputType.Phone | TextInputType.Password | TextInputType.PasswordShown | TextInputType.Username | TextInputType.OneTimePassword | TextInputType.NewPassword | TextInputType.NewPasswordShown;
+    export type TextInputType = TextInputType.Default | TextInputType.NoSuggestions | TextInputType.Number | TextInputType.Email | TextInputType.Phone | TextInputType.Password | TextInputType.PasswordShown | TextInputType.Username | TextInputType.OneTimePassword | TextInputType.NewPassword | TextInputType.NewPasswordShown | TextInputType.AlphanumericCode;
     /**
      * Controls the truncation of text when using the `TextTruncate` property.
      *
@@ -44077,10 +44687,14 @@ declare namespace Enum {
     }
     export type TweenStatus = TweenStatus.Canceled | TweenStatus.Completed;
     /**
+     * The intensity of a `UIBlur` effect.
+     *
      * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/UIBlurStrength)
      */
     export namespace UIBlurStrength {
         /**
+         * The weakest blur intensity.
+         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/UIBlurStrength#Light)
          */
         export interface Light extends globalThis.EnumItem {
@@ -44090,6 +44704,8 @@ declare namespace Enum {
         }
         export const Light: Light;
         /**
+         * A blur intensity between `Light` and `Heavy`.
+         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/UIBlurStrength#Medium)
          */
         export interface Medium extends globalThis.EnumItem {
@@ -44099,6 +44715,8 @@ declare namespace Enum {
         }
         export const Medium: Medium;
         /**
+         * The strongest blur intensity.
+         *
          * [Creator Hub](https://create.roblox.com/docs/reference/engine/enums/UIBlurStrength#Heavy)
          */
         export interface Heavy extends globalThis.EnumItem {

@@ -26,6 +26,7 @@ interface Services {
     AudioFocusService: AudioFocusService;
     AuroraScriptService: AuroraScriptService;
     AuroraService: AuroraService;
+    AuthService: AuthService;
     AvatarChatService: AvatarChatService;
     AvatarCreationService: AvatarCreationService;
     AvatarEditorService: AvatarEditorService;
@@ -197,6 +198,7 @@ interface Services {
     PluginGuiService: PluginGuiService;
     PluginManagementService: PluginManagementService;
     PluginPolicyService: PluginPolicyService;
+    PluginService: PluginService;
     PolicyService: PolicyService;
     PopLatencyService: PopLatencyService;
     Preloaded: Preloaded;
@@ -335,6 +337,7 @@ interface CreatableInstances {
     AlignPosition: AlignPosition;
     AngularVelocity: AngularVelocity;
     Animation: Animation;
+    AnimationBinding: AnimationBinding;
     AnimationConstraint: AnimationConstraint;
     AnimationController: AnimationController;
     AnimationGraphDefinition: AnimationGraphDefinition;
@@ -515,6 +518,7 @@ interface CreatableInstances {
     MotorFeature: MotorFeature;
     NavigationGenerator: NavigationGenerator;
     NavigationLink: NavigationLink;
+    NavigationMeshConfiguration: NavigationMeshConfiguration;
     NavigationModifier: NavigationModifier;
     NegateOperation: NegateOperation;
     NoCollisionConstraint: NoCollisionConstraint;
@@ -536,6 +540,7 @@ interface CreatableInstances {
     PitchShiftSoundEffect: PitchShiftSoundEffect;
     Plane: Plane;
     PlaneConstraint: PlaneConstraint;
+    PlayerRole: PlayerRole;
     PluginAction: PluginAction;
     PluginCapabilities: PluginCapabilities;
     PointLight: PointLight;
@@ -776,6 +781,7 @@ interface Instances extends Services, CreatableInstances {
     MetaBreakpointContext: MetaBreakpointContext;
     Mouse: Mouse;
     MultipleDocumentInterfaceInstance: MultipleDocumentInterfaceInstance;
+    NavigationPathFollower: NavigationPathFollower;
     NetworkMarker: NetworkMarker;
     NetworkPeer: NetworkPeer;
     NetworkReplicator: NetworkReplicator;
@@ -900,9 +906,11 @@ interface Objects extends Instances {
     TerrainReadOperation: TerrainReadOperation;
     TerrainWriteOperation: TerrainWriteOperation;
     TestCase: TestCase;
+    TestDiscovery: TestDiscovery;
     TestExecutionContext: TestExecutionContext;
     TestFailure: TestFailure;
     TestResult: TestResult;
+    TestRunRequest: TestRunRequest;
     TestRunResult: TestRunResult;
     TestSuite: TestSuite;
     VideoCapture: VideoCapture;
@@ -1363,6 +1371,19 @@ interface Animation extends Instance {
      * @deprecated
      */
     readonly _nominal_Animation: unique symbol;
+}
+/**
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AnimationBinding)
+ */
+interface AnimationBinding extends Instance {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_AnimationBinding: unique symbol;
 }
 /**
  * Represents all types of animation data that the Roblox animation system can consume.
@@ -2400,6 +2421,21 @@ interface AuroraService extends Instance {
      * @deprecated
      */
     readonly _nominal_AuroraService: unique symbol;
+}
+/**
+ * - **Tags**: NotCreatable, Service, NotReplicated
+ *
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AuthService)
+ */
+interface AuthService extends Instance {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_AuthService: unique symbol;
 }
 /**
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/AvatarAbilityRules)
@@ -9336,6 +9372,19 @@ interface NavigationLink extends Instance {
     readonly _nominal_NavigationLink: unique symbol;
 }
 /**
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationMeshConfiguration)
+ */
+interface NavigationMeshConfiguration extends Instance {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_NavigationMeshConfiguration: unique symbol;
+}
+/**
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationModifier)
  */
 interface NavigationModifier extends Instance {
@@ -9347,6 +9396,21 @@ interface NavigationModifier extends Instance {
      * @deprecated
      */
     readonly _nominal_NavigationModifier: unique symbol;
+}
+/**
+ * - **Tags**: NotCreatable, NotReplicated
+ *
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/NavigationPathFollower)
+ */
+interface NavigationPathFollower extends Instance {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_NavigationPathFollower: unique symbol;
 }
 /**
  * - **Tags**: NotCreatable, Service, NotReplicated
@@ -10602,8 +10666,6 @@ interface ParticleEmitter extends Instance {
 /**
  * A special object that emits customizable 2D particles from a `GuiObject`.
  *
- * - **Tags**: NotBrowsable
- *
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter2D)
  */
 interface ParticleEmitter2D extends Instance {
@@ -11259,6 +11321,21 @@ interface PlayerHydrationService extends Instance {
      * @deprecated
      */
     readonly _nominal_PlayerHydrationService: unique symbol;
+}
+/**
+ * - **Tags**: NotBrowsable
+ *
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PlayerRole)
+ */
+interface PlayerRole extends Instance {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_PlayerRole: unique symbol;
 }
 /**
  * A container for client-side scripts to be run inside `Player` objects within the `Players` service.
@@ -12059,6 +12136,21 @@ interface PluginPolicyService extends Instance {
      * @deprecated
      */
     readonly _nominal_PluginPolicyService: unique symbol;
+}
+/**
+ * - **Tags**: NotCreatable, Service, NotReplicated
+ *
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/PluginService)
+ */
+interface PluginService extends Instance {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_PluginService: unique symbol;
 }
 /**
  * A toolbar created by `Plugin:CreateToolbar()` that groups `PluginToolbarButtons` in the Studio ribbon.
@@ -17999,6 +18091,8 @@ interface UIComponent extends UIBase {
     readonly _nominal_UIComponent: unique symbol;
 }
 /**
+ * Applies a background blur effect to the parent `GuiObject`.
+ *
  * - **Tags**: NotBrowsable
  *
  * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/UIBlur)
@@ -19318,6 +19412,21 @@ interface TestCase extends RBXObject {
     readonly _nominal_TestCase: unique symbol;
 }
 /**
+ * - **Tags**: NotCreatable, NotReplicated
+ *
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestDiscovery)
+ */
+interface TestDiscovery extends RBXObject {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_TestDiscovery: unique symbol;
+}
+/**
  * Passed to a running test's callback to control how the test runs.
  *
  * - **Tags**: NotCreatable, NotReplicated
@@ -19367,6 +19476,21 @@ interface TestResult extends RBXObject {
      * @deprecated
      */
     readonly _nominal_TestResult: unique symbol;
+}
+/**
+ * - **Tags**: NotCreatable, NotReplicated
+ *
+ * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/TestRunRequest)
+ */
+interface TestRunRequest extends RBXObject {
+    /**
+     * **DO NOT USE!**
+     *
+     * This field exists to force TypeScript to recognize this as a nominal type
+     * @hidden
+     * @deprecated
+     */
+    readonly _nominal_TestRunRequest: unique symbol;
 }
 /**
  * The outcome of a test run started by `TestService:RunTestsAsync()`.
