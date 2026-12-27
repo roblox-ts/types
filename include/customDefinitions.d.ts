@@ -926,7 +926,7 @@ interface RemoteFunction<ServerToClient extends Callback = Callback, ClientToSer
 	 * However, as long as client data is validated, the return type is in the server's control.
 	 */
 	OnServerInvoke: ((player: Player, ...args: Array<unknown>) => ReturnType<ClientToServer>) | undefined;
-	InvokeClient(this: RemoteFunction, player: Player, ...args: Parameters<ServerToClient>): LuaTuple<unknown[]>;
+	InvokeClient(this: RemoteFunction, player: Player, ...args: Parameters<ServerToClient>): LuaTuple<Array<unknown>>;
 	InvokeServer(this: RemoteFunction, ...args: Parameters<ClientToServer>): ReturnType<ClientToServer>;
 }
 
