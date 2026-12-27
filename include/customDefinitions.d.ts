@@ -871,8 +871,8 @@ interface PolicyService extends Instance {
 	GetPolicyInfoForPlayerAsync(this: PolicyService, player: Player): PolicyInfo;
 }
 
-interface RemoteEvent<T extends Callback = Callback> extends BaseRemoteEvent {
-	readonly OnClientEvent: RBXScriptSignal<T>;
+interface RemoteEvent<ServerToClient extends Callback = Callback, ClientToServer extends Callback = ServerToClient> extends BaseRemoteEvent {
+	readonly OnClientEvent: RBXScriptSignal<ServerToClient>;
 	/** The reason we DON'T allow you to use `Parameters<T>` here is because you can't trust data from the client. Please type-check and sanity-check all values received from the client. E.g. if you are expecting a number from the client, you should check whether the received value is indeed a number and you might also want to make sure it isn't a `NaN` value. See example code:
 	 * ```ts
 	 * (new Instance("RemoteEvent") as RemoteEvent<(num: number) => void>).OnServerEvent.Connect((plr, num) => {
@@ -885,13 +885,13 @@ interface RemoteEvent<T extends Callback = Callback> extends BaseRemoteEvent {
 	 * ```
 	 */
 	readonly OnServerEvent: RBXScriptSignal<(player: Player, ...args: Array<unknown>) => void>;
-	FireAllClients(this: RemoteEvent, ...args: Parameters<T>): void;
-	FireClient(this: RemoteEvent, player: Player, ...args: Parameters<T>): void;
-	FireServer(this: RemoteEvent, ...args: Parameters<T>): void;
+	FireAllClients(this: RemoteEvent, ...args: Parameters<ServerToClient>): void;
+	FireClient(this: RemoteEvent, player: Player, ...args: Parameters<ServerToClient>): void;
+	FireServer(this: RemoteEvent, ...args: Parameters<ClientToServer>): void;
 }
 
-interface UnreliableRemoteEvent<T extends Callback = Callback> extends BaseRemoteEvent {
-	readonly OnClientEvent: RBXScriptSignal<T>;
+interface UnreliableRemoteEvent<ServerToClient extends Callback = Callback, ClientToServer extends Callback = ServerToClient> extends BaseRemoteEvent {
+	readonly OnClientEvent: RBXScriptSignal<ServerToClient>;
 	/** The reason we DON'T allow you to use `Parameters<T>` here is because you can't trust data from the client. Please type-check and sanity-check all values received from the client. E.g. if you are expecting a number from the client, you should check whether the received value is indeed a number and you might also want to make sure it isn't a `NaN` value. See example code:
 	 * ```ts
 	 * (new Instance("UnreliableRemoteEvent") as UnreliableRemoteEvent<(num: number) => void>).OnServerEvent.Connect((plr, num) => {
@@ -904,27 +904,30 @@ interface UnreliableRemoteEvent<T extends Callback = Callback> extends BaseRemot
 	 * ```
 	 */
 	readonly OnServerEvent: RBXScriptSignal<(player: Player, ...args: Array<unknown>) => void>;
-	FireAllClients(this: UnreliableRemoteEvent, ...args: Parameters<T>): void;
-	FireClient(this: UnreliableRemoteEvent, player: Player, ...args: Parameters<T>): void;
-	FireServer(this: UnreliableRemoteEvent, ...args: Parameters<T>): void;
+	FireAllClients(this: UnreliableRemoteEvent, ...args: Parameters<ServerToClient>): void;
+	FireClient(this: UnreliableRemoteEvent, player: Player, ...args: Parameters<ServerToClient>): void;
+	FireServer(this: UnreliableRemoteEvent, ...args: Parameters<ClientToServer>): void;
 }
 
-interface RemoteFunction<T extends Callback = Callback> extends Instance {
-	OnClientInvoke: T | undefined;
+interface RemoteFunction<ServerToClient extends Callback = Callback, ClientToServer extends Callback = ServerToClient> extends Instance {
+	OnClientInvoke: ServerToClient | undefined;
 	/** The reason we DON'T allow you to use `Parameters<T>` here is because you can't trust data from the client. Please type-check and sanity-check all values received from the client. E.g. if you are expecting a number from the client, you should check whether the received value is indeed a number and you might also want to make sure it isn't a `NaN` value. See example code:
 	 * ```ts
-	 * (new Instance("RemoteFunction") as RemoteFunction<(num: number) => void>).OnServerInvoke = (plr, num) => {
+	 * (new Instance("RemoteFunction") as RemoteFunction<(num: number) => string>).OnServerInvoke = (plr, num) => {
 	 *     if (typeIs(num, "number") && num === num) {
 	 *         print(`Yay! Valid number: ${num}`);
+	 *         return tostring(num);
 	 *     } else {
 	 *         print(`Bad argument received from ${plr.Name}! Exploit or bug?`);
+	 *         return "";
 	 *     }
 	 * };
 	 * ```
+	 * However, as long as client data is validated, the return type is in the server's control.
 	 */
-	OnServerInvoke: ((player: Player, ...args: Array<unknown>) => void) | undefined;
-	InvokeClient(this: RemoteFunction, player: Player, ...args: Parameters<T>): unknown;
-	InvokeServer(this: RemoteFunction, ...args: Parameters<T>): ReturnType<T>;
+	OnServerInvoke: ((player: Player, ...args: Array<unknown>) => ReturnType<ClientToServer>) | undefined;
+	InvokeClient(this: RemoteFunction, player: Player, ...args: Parameters<ServerToClient>): LuaTuple<unknown[]>;
+	InvokeServer(this: RemoteFunction, ...args: Parameters<ClientToServer>): ReturnType<ClientToServer>;
 }
 
 interface RunService extends Instance {
