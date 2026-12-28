@@ -871,7 +871,10 @@ interface PolicyService extends Instance {
 	GetPolicyInfoForPlayerAsync(this: PolicyService, player: Player): PolicyInfo;
 }
 
-interface RemoteEvent<ServerToClient extends Callback = Callback, ClientToServer extends Callback = ServerToClient> extends BaseRemoteEvent {
+interface RemoteEvent<
+	ServerToClient extends Callback = Callback,
+	ClientToServer extends Callback = ServerToClient,
+> extends BaseRemoteEvent {
 	readonly OnClientEvent: RBXScriptSignal<ServerToClient>;
 	/** The reason we DON'T allow you to use `Parameters<T>` here is because you can't trust data from the client. Please type-check and sanity-check all values received from the client. E.g. if you are expecting a number from the client, you should check whether the received value is indeed a number and you might also want to make sure it isn't a `NaN` value. See example code:
 	 * ```ts
@@ -890,7 +893,10 @@ interface RemoteEvent<ServerToClient extends Callback = Callback, ClientToServer
 	FireServer(this: RemoteEvent, ...args: Parameters<ClientToServer>): void;
 }
 
-interface UnreliableRemoteEvent<ServerToClient extends Callback = Callback, ClientToServer extends Callback = ServerToClient> extends BaseRemoteEvent {
+interface UnreliableRemoteEvent<
+	ServerToClient extends Callback = Callback,
+	ClientToServer extends Callback = ServerToClient,
+> extends BaseRemoteEvent {
 	readonly OnClientEvent: RBXScriptSignal<ServerToClient>;
 	/** The reason we DON'T allow you to use `Parameters<T>` here is because you can't trust data from the client. Please type-check and sanity-check all values received from the client. E.g. if you are expecting a number from the client, you should check whether the received value is indeed a number and you might also want to make sure it isn't a `NaN` value. See example code:
 	 * ```ts
@@ -909,7 +915,10 @@ interface UnreliableRemoteEvent<ServerToClient extends Callback = Callback, Clie
 	FireServer(this: UnreliableRemoteEvent, ...args: Parameters<ClientToServer>): void;
 }
 
-interface RemoteFunction<ServerToClient extends Callback = Callback, ClientToServer extends Callback = ServerToClient> extends Instance {
+interface RemoteFunction<
+	ServerToClient extends Callback = Callback,
+	ClientToServer extends Callback = ServerToClient,
+> extends Instance {
 	OnClientInvoke: ServerToClient | undefined;
 	/** The reason we DON'T allow you to use `Parameters<T>` here is because you can't trust data from the client. Please type-check and sanity-check all values received from the client. E.g. if you are expecting a number from the client, you should check whether the received value is indeed a number and you might also want to make sure it isn't a `NaN` value. See example code:
 	 * ```ts
