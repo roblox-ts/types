@@ -16,3 +16,13 @@ interface GlobalSettings extends GenericSettings {
 	RenderSettings: RenderSettings;
 	Studio: Studio;
 }
+
+// Selection is only generated for PluginSecurity, so its None-security event is omitted.
+interface Selection {
+	/**
+	 * Fires when the objects selected in Roblox Studio change.
+	 *
+	 * [Creator Hub](https://create.roblox.com/docs/reference/engine/classes/Selection#SelectionChanged)
+	 */
+	readonly SelectionChanged: RBXScriptSignal<() => void>;
+}
