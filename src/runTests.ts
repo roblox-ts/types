@@ -30,8 +30,9 @@ const tick = green("✓");
 const cross = red("✗");
 
 const ROOT = path.join(__dirname, "..");
-const ROBLOX_DTS = path.join(INCLUDE_FOLDER_PATH, "roblox.d.ts");
-const CASES_DIR = path.join(ROOT, "tests");
+const isPluginSuite = process.argv.includes("--plugin");
+const ROBLOX_DTS = isPluginSuite ? path.join(ROOT, "plugin.d.ts") : path.join(INCLUDE_FOLDER_PATH, "roblox.d.ts");
+const CASES_DIR = path.join(ROOT, isPluginSuite ? "tests/plugin" : "tests");
 
 const caseFiles = fs
 	.readdirSync(CASES_DIR)
